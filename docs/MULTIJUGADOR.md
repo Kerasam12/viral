@@ -8,7 +8,7 @@
 
 > [Marcador, perfils i adjunts](INTERFICIE-I-ADJUNTS.md) · Les estadístiques són al capdamunt. Els caps poden activar fotos i vídeos des de la sala existent.
 
-> [Fita 10 · Arrels OS i primera partida](FITA-10.md) · Premeu **Prova una ronda** per practicar sense publicar. Durant el joc, **Crear** porta directament a la resposta.
+> [Fita 10 · Arrels OS i primera partida](FITA-10.md) · Premeu **Prova una ronda** per practicar sense publicar. Durant el joc, **Respon** porta directament a la decisió.
 
 > [Fita 9 · Narrativa i equilibri](FITA-9.md) · En partides de 5 a 8 rondes, obriu **Què ha passat després?** per veure com repercuteixen les decisions anteriors. Els caps no han de fer cap pas extra.
 
@@ -47,7 +47,7 @@ Mantingueu l’ordinador encès, sense suspensió i amb el terminal obert. El ll
 
 1. El primer cap tria **Soc cap**, introdueix la clau i un àlies fictici i prem **Partida ràpida**. Per a una prova trieu tres rondes. El valor inicial és de sis rondes.
 2. Amb **Convida un cap**, mostreu el QR privat al segon cap. Ha d’acceptar-lo en un navegador independent amb un àlies diferent. Cada invitació dura dos minuts i és d’un sol ús. Repetiu-ho si hi ha més caps.
-3. Amb **ArrelsLive**, obriu la invitació en un altre dispositiu o perfil de navegador. Projecteu només aquesta vista. Si el projector és al mateix ordinador, feu servir una finestra privada separada del panell. Les pestanyes del mateix perfil comparteixen sessió.
+3. Prem **Obre el projector** i **Mostra ArrelsLive aquí** per veure la projecció sobre el panell. Per continuar gestionant la sala mentre es projecta, escaneja el QR en un altre dispositiu abans de fer servir la invitació local. Cada invitació és d’un sol ús.
 4. Cada equip escaneja el **QR públic** o entra a **Uneix-te** amb el codi de sis caràcters. Tria un nom fictici i una especialització. Si el perfil està ocupat, el servidor n’assigna un de lliure. Es pot canviar abans de començar.
 5. Cada equip té un mòbil principal. Amb **Convida ajudant** pot sumar fins a quatre dispositius que proposen textos. Només el principal publica. Amb dos equips i dos caps connectats ja podeu començar.
 

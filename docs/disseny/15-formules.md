@@ -41,7 +41,7 @@ Els valors anteriors són requisits. Les corbes, tarifes, probabilitats i altres
 
 ## Liquidació
 
-Al saldo disponible, sumar els ingressos i restar el [cost de vida](18-economia.md) de 400 € + 2 € per mil seguidors en el pilot. Els ingressos de comunitat i el cost usen els mateixos seguidors inicials. Liquidar els euros en cèntims i aplicar el límit de zero al final. No restar de nou les compres.
+Al saldo disponible, sumar els ingressos i restar el [cost de vida](18-economia.md) de 1.000 € + 2 € per mil seguidors en el pilot. Els ingressos de comunitat i el cost usen els mateixos seguidors inicials. Liquidar els euros en cèntims i aplicar el límit de zero al final. No restar de nou les compres.
 
 ## Exemple verificable
 

@@ -1,5 +1,16 @@
 # 22 · Panell dels caps
 
+## Interfície de la sala web
+
+[Marcador dels caps al mòbil](../imatges/caps-marcador.png) · [Controls de ronda](../imatges/caps-controls.png)
+
+La barra de navegació queda visible en desplaçar-se. Durant la creació i la revisió, **Marcador** porta a les cinc mètriques públiques de cada equip, **Controls** al comandament de ronda i **Cua** a la primera publicació assignada al cap. El número de la cua és personal. Si és zero, la drecera porta al missatge d’espera. **Obre el projector** genera una invitació privada.
+
+Durant la creació hi ha un sol rellotge a la secció de controls, al costat del recompte d’enviaments. Des d’allà es pot fer una pausa, afegir un minut o tancar els enviaments. La notícia comparteix il·lustració i consigna amb el canal dels participants. A la cua, la fitxa identifica l’equip amb l’avatar, el nom i l’especialització.
+
+Les propostes de taules i distribució en diverses columnes dels apartats següents són referències de disseny.
+
+
 > [Marcador compacte, adjunts i enquestes](../MARCADOR-I-ENQUESTES.md) · Els indicadors ocupen dues files i els equips poden demanar adjunts des del torn.
 
 > [Marcador, perfils i adjunts](../INTERFICIE-I-ADJUNTS.md) · Les estadístiques són al capdamunt. Els caps poden activar fotos i vídeos des de la sala existent.

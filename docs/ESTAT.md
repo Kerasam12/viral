@@ -1,12 +1,71 @@
 # Estat de Viral!
 
+## Campanyes a la bústia
+
+Les [20 empreses](disseny/19-campanyes.md) expliquen què fan i què demanen abans que l’equip triï. L’editor conserva les instruccions i permet afegir la marca i #publi sense esborrar el text. Els caps reben el mateix encàrrec per valorar-lo. Les ofertes antigues conserven el text pactat i mostren el sector si encara no tenen descripció.
+
+El resum privat de cada ronda separa la liquidació de la campanya del balanç general. Mostra la mitjana dels caps i explica cada requisit incomplert.
+
+Verificat amb 120 proves automàtiques, la compilació, TypeScript, lint, la demo, la versió HTML, el multijugador i l’assaig de sis rondes. El [mode de prova](MODE-PROVA.md) comprova en una pantalla de 360 px la consulta, la selecció, la menció sense perdre l’esborrany i l’ajornament.
+
+## Variacions públiques a ArrelsLive
+
+ArrelsLive separa el total i la variació en dues línies. El panell dels caps i el mòbil també reserven espai per al canvi i abrevien les quantitats grans. A la primera recepció del balanç, les barres passen del valor anterior al nou. Les proves de navegador comproven la direcció, la separació de les xifres i el moviment reduït.
+
+El [balanç de ronda](disseny/23-arrelslive.md#balanç-de-cada-ronda) acompanya els totals de seguidors, likes, popularitat, polèmica i premis. La prova de xarxa comprova la primera resolució, el manteniment del balanç en canviar de ronda i les diferències de tres rondes amb quatre equips. Amb nou equips i variacions simulades, els 45 indicadors caben a 720p, 768p i 1080p.
+
+## Panell dels caps i ArrelsLive
+
+El [panell dels caps](disseny/22-panell-caps.md) i [ArrelsLive](disseny/23-arrelslive.md) comparteixen la paleta i el paisatge d’Arrels Social. La cua de cada cap és accessible des de la barra fixa. El rellotge, la pausa, l’ampliació del temps i el tancament s’han agrupat. El projector mostra l’avatar, l’estat i les cinc mètriques públiques de cada equip.
+
+**Comprovació visual.** Panell a 360, 390 i 1.366 px. Projecció del vestíbul i la primera notícia amb nou equips a 1.280 × 720, 1.366 × 768 i 1.920 × 1.080. Les 27 barres i els 18 comptadors hi caben sense desplaçament. Pendent de comprovar a la sala física del cau.
+
+**Proves reproduïbles.** `npm run test:prova` comprova els accessos de la barra, el rellotge únic i el marcador públic. Després de `npm run build`, executeu per separat `npm run test:xarxa`, `npm run test:social` i `npm run assaig` amb els perfils ficticis.
+
+
+> [Revisió vigent de disseny i implementació](PENDENTS.md) · Cinc millores prioritàries i diferències que resten respecte del disseny original.
+
+## Canal dels participants
+
+La [pantalla d’Arrels Social](ARRELS-SOCIAL.md) integra perfil, rellotge, vuit mètriques, notícia, decisió i editor en una columna. La navegació substitueix la graella d’aplicacions i la barra inferior de la sala web. El mur s’obre directament després de la revisió. El panell dels caps, el projector i la partida portable mantenen les seves vistes pròpies.
+
+Per reproduir la verificació, executeu `npm run test:prova` i, després de compilar, `npm run test:xarxa`, `npm run test:social` i `npm run assaig` per separat. Comproveu amb mòbils físics la lectura dels comptadors i el teclat de l’editor abans de l’activitat.
+
+## ArrelsLive, botiga i controls de prova
+
+Els dotze articles de la botiga tenen dibuixos propis de píxel art a la web i al fitxer portable. ArrelsLive amplia el marcador i reforça les barres amb segments i colors diferents per mètrica.
+[Veure els dotze dibuixos](imatges/botiga-pixel.png) · [Marcador de nou equips a 1.366 × 768](imatges/arrelslive-barres.png)
+
+
+El projector destaca les cinc mètriques públiques de cada equip amb xifres grans i barres. Els controls de prova ocupen un espai propi i la vista projectada del cap no porta selector. La botiga de la sala en xarxa obre una finestra superposada amb el saldo i els dotze articles del mateix equip. El descompte és immediat i l’activació correspon a la ronda següent. [Disseny del projector](disseny/23-arrelslive.md) · [Catàleg d’articles](disseny/17-botiga.md) · [Guia de col·laboracions](COAUTORIA-I-REPUBLICACIONS.md)
+
+**Verificat.** La prova de navegador obre la botiga des del canal d’Arrels Social, compra el Radar Arrels, comprova el saldo i l’activació a la ronda 2, i conserva l’esborrany de l’equip. La finestra es tanca amb **Tanca** o **Esc**. S’han comprovat els 45 indicadors de nou equips a 1.280 × 720, 1.366 × 768 i 1.440 × 810. El selector de rols queda fora de la projecció. Queda pendent llegir-la amb el projector físic del cau.
+
+## Accés directe al projector i pas entre rondes
+
+**Obre el projector** permet obrir ArrelsLive sobre el panell de la mateixa partida. La pantalla ja és visible al vestíbul i mostra el codi, els cinc indicadors públics sota cada equip i els totals de connexió. Els equips veuen el rebut o l’estat del torn mentre s’avalua i l’accés al mur quan es resol. El cap té l’avanç de ronda al capdamunt. [Guia del multijugador](MULTIJUGADOR.md)
+
+**Verificat.** `npm run test:prova` comprova el projector des del vestíbul amb un dispositiu simulat, amb cinc indicadors públics per equip, recompte de connexions, lectura de vídeo autoritzada i pas automàtic de revisió a mur. També s’han superat les 119 proves, la compilació, la prova social i els recorreguts local i portàtil. Queda pendent comprovar la lectura des del fons amb el projector del cau.
+
+## Mode de prova complet en un ordinador
+
+La sala de prova arrenca amb sis rondes, quatre equips, dos caps, un ajudant per equip i ArrelsLive. Es poden seleccionar fins a nou equips i quatre caps, obrir les opcions avançades de la temporada i iniciar amb adjunts activats o desactivats. La portada ofereix una foto i un vídeo sintètics quan FFmpeg i ffprobe estan disponibles per al vídeo. La pestanya principal permet alternar de rol. Per controlar la projecció en paral·lel, escaneja el QR privat amb el dispositiu del projector. [Guia del mode de prova](MODE-PROVA.md)
+
+**Verificat.** `npm run test:prova` comprova la proposta d’un ajudant, la privacitat d’ArrelsLive, el projector en una finestra independent, la personalització del temps i una sala de nou equips i quatre caps. Han passat les 119 proves, la compilació, les proves de xarxa i multimèdia i l’assaig general de sis rondes.
+
+## Mur simplificat i publicació multimèdia
+
+**Inici** mostra primer les peces més recents. El canal propi i les històries tenen accessos directes, els filtres queden plegats i les targetes prioritzen les accions socials. A cada ronda el mòbil principal pot triar **Text**, **Foto** o **Vídeo**. Tornar a text conserva la tria i l’esborrany. Els adjunts s’activen per sala amb els permisos dels caps. [Guia del mur](ARRELS-SOCIAL.md)
+
+**Verificat.** `npm run test:prova` comprova dos equips i dos caps en dues rondes amb text, foto i vídeo sintètics, el rebuig d’un fitxer massa gran i la recuperació amb text. Passa pel mur a 360 i 390 px i comprova comentaris, reaccions, coautoria, republicació, històries i gala. `npm test` supera 119 proves. També han passat la demostració, el lint, TypeScript, la compilació, `npm run test:social`, `npm run test:xarxa` i les proves del joc local compilat i portàtil. Queda pendent l’assaig amb participants, les càmeres dels mòbils físics i la Wi-Fi del cau.
+
 > [Coautoria i republicacions](COAUTORIA-I-REPUBLICACIONS.md) · Dos canals poden compartir una secundària. El mur mostra l’autoria original en republicar.
 
 **Coautoria i republicacions verificades.** `npm test` passa 119 proves. `npm run test:prova` crea dos caps i dos equips en una pestanya, comprova la invitació amb un mem adjunt, l’acceptació, la cua de revisió, l’autoria al mur i la retirada de la republicació. La prova del servidor comprova el repartiment dels likes, el límit de publicacions i que repetir o retirar la republicació actualitza un sol senyal. Les proves de xarxa, multimèdia i de la web compilada han passat. L’assaig general ha acabat a la gala amb 40 participants simulats. Queda pendent provar les opcions amb els mòbils del cau durant una partida presencial.
 
 > [Fita 12 · Arrels Social i formats de publicació](ARRELS-SOCIAL-FITA-12.md) · Comunicats, mems i un mur amb ordre recomanat o cronològic.
 
-> [Mode de prova en un sol navegador](MODE-PROVA.md) · Executa `npm run prova` per crear dos caps i dos equips i canviar de rol en una pestanya.
+> [Mode de prova en un sol navegador](MODE-PROVA.md) · Executa `npm run prova` per triar la durada, els caps i els equips i alternar també entre ajudants i ArrelsLive.
 
 > [Històries i fotos de perfil](HISTORIES-I-PERFILS.md) · Les històries caduquen en tancar la ronda. El principal pot triar una foto pròpia quan els adjunts estan activats.
 

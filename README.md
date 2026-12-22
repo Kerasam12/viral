@@ -1,10 +1,14 @@
 # Viral! · Una xarxa social fictícia per al cau
 
+> [Mur simplificat i publicació a cada ronda](docs/ARRELS-SOCIAL.md) · Trieu **Text**, **Foto** o **Vídeo** a l’editor i consulteu les peces més recents a **Inici**.
+
+> [Millores acordades i funcionalitats pendents](docs/PENDENTS.md) · Mur, editor multimèdia, projector, gala i avanç durant la revisió.
+
 > [Coautoria i republicacions](docs/COAUTORIA-I-REPUBLICACIONS.md) · Dos canals poden compartir una secundària. El mur mostra l’autoria original en republicar.
 
 > [Fita 12 · Arrels Social i formats de publicació](docs/ARRELS-SOCIAL-FITA-12.md) · Comunicats, mems i un mur amb ordre recomanat o cronològic.
 
-> [Mode de prova en un sol navegador](docs/MODE-PROVA.md) · Executa `npm run prova` per crear dos caps i dos equips i canviar de rol en una pestanya.
+> [Mode de prova en un sol navegador](docs/MODE-PROVA.md) · Executa `npm run prova` per triar la durada, els caps i els equips i alternar també entre ajudants i ArrelsLive.
 
 > [Històries i fotos de perfil](docs/HISTORIES-I-PERFILS.md) · Les històries caduquen en tancar la ronda. El principal pot triar una foto pròpia quan els adjunts estan activats.
 

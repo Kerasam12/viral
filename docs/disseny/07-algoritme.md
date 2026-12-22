@@ -22,6 +22,6 @@ Fer servir els [valors de simulació](15-formules.md) i el [càlcul viral](38-ca
 
 ## Mur mixt d’Arrels Social
 
-El mur mixt combina publicacions públiques no retirades d’ArrelsX, ArrelsGram i ArrelsTok. Ordenar-les per actualitat, popularitat, viralitat i atzar. Els filtres de secció mantenen el mateix ordre relatiu. Excloure històries caducades, peces retirades i esborranys.
+El mur mixt combina publicacions públiques no retirades d’ArrelsX, ArrelsGram i ArrelsTok. **Inici** obre el mur en ordre cronològic, amb la publicació més nova primer. Per activar la selecció per actualitat, popularitat, viralitat i atzar, obriu **Filtres i ordre** i trieu **Per a tu**. Els filtres de secció mantenen l’ordre relatiu. Les històries tenen una vista pròpia i continuen disponibles al canal dels autors. El mur exclou històries caducades, peces retirades i esborranys.
 
 **Pesos proposats.** 40% actualitat, 25% popularitat, 25% viralitat i 10% atzar. Els quatre factors es normalitzen de 0 a 1. L’actualitat és 1 a la ronda actual, 0,5 a l’anterior i 0 abans. La popularitat és el percentatge dividit per 100. La viralitat és 1 si la peça és viral en qualsevol sentit i 0 si no. Desar el sorteig per ronda i peça per mantenir l’ordre en recarregar. En empat, primer la publicació més recent.

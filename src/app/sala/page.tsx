@@ -1,15 +1,15 @@
 "use client";
-import {
-	Avatar,
-	AvatarPicker,
-	Desktop,
-	Dock,
-	Practice,
-	Landscape,
-} from "../arrels";
+import { Avatar, AvatarPicker, openShop, Practice } from "../arrels";
 
 import {
 	ArrowRight,
+	ChartColumn,
+	Target,
+	ShoppingBag,
+	Inbox,
+	PenLine,
+	BadgeCheck,
+	Clock3,
 	Camera,
 	Radio,
 	RefreshCw,
@@ -27,12 +27,25 @@ import type { Cmd, View } from "../../server/sala";
 import { Tags } from "../etiquetes";
 import { Debate, Shortlist, Why } from "../feedback";
 import { Advanced, Bag, Give, Spotlight, validSettings } from "../regals";
-import { Bulletin, Developments, Proof, Tools } from "../season";
+import {
+	CampaignBalance,
+	CampaignBrief,
+	SponsorHint,
+	Bulletin,
+	Developments,
+	Proof,
+	ShopCatalog,
+	Tools,
+} from "../season";
 import { Directory, Studio, Thread } from "../veus";
 import { type Attachment, Card, Player, ProfilePhoto, Upload } from "./social";
 import { TestRoleBar } from "../prova/controls";
 import "./sala.css";
 import "./directe.css";
+import "./canal.css";
+import "./realitzacio.css";
+import { useBalanceMotion } from "./balanc";
+import { Serra } from "./serra";
 import { Metrics, WrittenFormat } from "../arrels";
 import { Broadcast, Console } from "./directe";
 
@@ -349,7 +362,220 @@ function MediaSetup({ v, send }: { v: View; send: Send }) {
 	);
 }
 const draftKey = (v: View | null) =>
-	v?.practice ? `viral-draft-prova-${v.code}-${v.me}` : "viral-draft";
+	v?.practice ? `viral-draft-prova-${v.code}-${v.me}-${v.role}` : "viral-draft";
+
+function ShopScreen({
+	embedded = false,
+	v,
+	send,
+	room,
+	team,
+}: {
+	v: View | null;
+	send: Send;
+	embedded?: boolean;
+	room: string | null;
+	team: string | null;
+}) {
+	const own =
+		v?.role === "principal" && v.code === room && String(v.me) === team;
+	const channel = own ? v.teams[v.me] : undefined;
+	const box = own ? v.box : undefined;
+	const locked =
+		!v || !channel
+			? undefined
+			: v.phase !== "creacio" || v.paused
+				? "La botiga obre durant la creació de la ronda."
+				: channel.posts.length || channel.uploading || channel.skipped
+					? "Aquest torn ja s’ha enviat o tancat. Podreu tornar a comprar a la propera ronda."
+					: undefined;
+	const [receipt, setReceipt] = useState("");
+	return (
+		<section className="panel wide shopScreen">
+			{!embedded && (
+				<div className="spread">
+					<h1>Botiga Arrels</h1>
+					<a className="link" href="/sala">
+						Torna a la partida
+					</a>
+				</div>
+			)}
+			{channel && box ? (
+				<>
+					<p className="shopContext">
+						{channel.name} · Ronda {(v?.round ?? 0) + 1}
+					</p>
+					{receipt && (
+						<p className="brief" role="status">
+							Compra confirmada · {receipt}
+						</p>
+					)}
+					<ShopCatalog
+						box={box}
+						locked={locked}
+						gallery
+						buy={async (choice) => {
+							if (
+								await send("buy", {
+									choice,
+									version: channel.version,
+									target: v?.me,
+								})
+							) {
+								setReceipt(
+									box.shop.find((item) => item.id === choice)?.nom ?? "",
+								);
+							}
+						}}
+					/>
+				</>
+			) : (
+				<p>
+					Obre la botiga des del mòbil principal del teu equip en una partida de
+					cinc rondes o més.
+				</p>
+			)}
+		</section>
+	);
+}
+
+function ChannelWindow({
+	id,
+	title,
+	children,
+}: {
+	id: string;
+	title: string;
+	children: React.ReactNode;
+}) {
+	return (
+		<dialog
+			className="gameWindow channelWindow"
+			data-app={id}
+			aria-label={title}
+		>
+			<div className="windowBar">
+				<h2>{title}</h2>
+				<button
+					type="button"
+					onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+				>
+					Tanca
+				</button>
+			</div>
+			<div className="windowBody">{children}</div>
+		</dialog>
+	);
+}
+function ChannelNav({ v }: { v: View }) {
+	const team = v.teams[v.me];
+	const writing = v.phase === "creacio" && !team.skipped && !v.box?.pause;
+	const tools =
+		writing &&
+		v.role === "principal" &&
+		!team.posts.length &&
+		!v.box?.task &&
+		v.box;
+	const mail = tools
+		? tools.offers.length +
+			Number(!!tools.letter) +
+			(v.inventory?.challenges.filter(
+				(c) => c.to === v.me && c.status === "pendent",
+			).length ?? 0)
+		: 0;
+	function visit(id: string) {
+		const node = document.querySelector<HTMLElement>(
+			`.channelApp [data-app="${id}"]`,
+		);
+		if (node instanceof HTMLDialogElement) return node.showModal();
+		if (node instanceof HTMLDetailsElement) node.open = true;
+		const target = node?.querySelector("summary") ?? node;
+		target?.focus({ preventScroll: true });
+		target?.scrollIntoView({ block: "start" });
+	}
+	return (
+		<>
+			<nav className="channelNav" aria-label="El meu canal">
+				<button
+					type="button"
+					data-icon="missions"
+					onClick={() => visit("missions")}
+				>
+					<Target />
+					Missions {team.done ?? 0}/5
+				</button>
+				<button type="button" onClick={() => visit("stats")}>
+					<ChartColumn />
+					Evolució
+				</button>
+				{writing &&
+					(!team.posts.length ||
+						(v.role === "principal" &&
+							!v.box?.task &&
+							(team.usedSlots ?? team.posts.length) < 3)) && (
+						<button
+							type="button"
+							data-icon="create"
+							onClick={() => visit("create")}
+						>
+							<PenLine />
+							{team.posts.length ? "Afegir" : "Respon"}
+						</button>
+					)}
+				{tools && (
+					<>
+						<button type="button" onClick={() => visit("tools")}>
+							<Inbox />
+							Bústia{mail > 0 && <b>{mail}</b>}
+						</button>
+						<button
+							type="button"
+							data-icon="shop"
+							aria-haspopup="dialog"
+							onClick={openShop}
+						>
+							<ShoppingBag />
+							Botiga
+						</button>
+					</>
+				)}
+			</nav>
+			<ChannelWindow id="missions" title="Missions">
+				<progress
+					max={5}
+					value={team.done ?? 0}
+					aria-label="Missions completades"
+				/>
+				{team.missions && team.missions.length < 5 && (
+					<small>
+						En teniu {team.missions.length} de disponibles. Les altres es
+						desbloquejaran durant la partida.
+					</small>
+				)}
+				{team.missions?.map((a) => (
+					<p className="quest" key={a.text}>
+						<span role="img" aria-label={a.done ? "Completada" : "Pendent"}>
+							{a.done ? "✓" : "○"}
+						</span>
+						{a.text}
+					</p>
+				))}
+			</ChannelWindow>
+			<ChannelWindow id="stats" title="Evolució del canal">
+				<StatHistory team={team} />
+				{team.values.map((x) => (
+					<p className="exactRow" key={x.key}>
+						{labels[x.key as keyof typeof labels]}
+						<b>
+							{exactCount.format(x.value)}
+							{x.key === "diners" ? " €" : ""}
+						</b>
+					</p>
+				))}
+			</ChannelWindow>
+		</>
+	);
+}
 function Editor({ v, send }: { v: View; send: Send }) {
 	const t = v.teams[v.me],
 		main = v.role === "principal",
@@ -405,6 +631,8 @@ function Editor({ v, send }: { v: View; send: Send }) {
 					: undefined,
 		};
 	});
+	const selectedOffer =
+		main && !extra ? v.box?.offers.find((o) => o.id === plan.offer) : undefined;
 	const [attachment, attach] = useState<Attachment>({ pending: false });
 	const [coauthor, setCoauthor] = useState<number | undefined>();
 	const [story, setStory] = useState(false);
@@ -449,40 +677,47 @@ function Editor({ v, send }: { v: View; send: Send }) {
 				</p>
 			)}
 			<fieldset disabled={t.uploading}>
-				{main && !extra && v.inventory && !v.box?.task && (
-					<Bag
-						data={v.inventory}
-						teams={v.teams}
-						i={v.me}
-						round={v.round}
-						count={v.count}
-						use={(activation) =>
-							send("activate", { activation, version: t.version })
-						}
-						reply={(accept) => send("answer", { accept, version: t.version })}
-					/>
-				)}
-				{main && !extra && v.box && (
-					<Tools
-						box={v.box}
-						i={v.me}
-						teams={v.teams}
-						plan={plan}
-						set={(p) => {
-							setPlan(p);
-							change(draft, p);
-						}}
-						decline={(choice) => {
-							send("decline", { choice, version: t.version });
-							setPlan({ ...plan, offer: undefined });
-							change(draft, { ...plan, offer: undefined });
-						}}
-						buy={(choice) => send("buy", { choice, version: t.version })}
-					/>
+				{main && !extra && v.box?.task && <p className="brief">{v.box.task}</p>}
+				{main && !extra && v.box && !v.box.task && (
+					<ChannelWindow id="tools" title="Bústia i col·laboracions">
+						{main && !extra && v.inventory && !v.box?.task && (
+							<Bag
+								data={v.inventory}
+								teams={v.teams}
+								i={v.me}
+								round={v.round}
+								count={v.count}
+								use={(activation) =>
+									send("activate", { activation, version: t.version })
+								}
+								reply={(accept) =>
+									send("answer", { accept, version: t.version })
+								}
+							/>
+						)}
+						{main && !extra && v.box && (
+							<Tools
+								box={v.box}
+								i={v.me}
+								teams={v.teams}
+								plan={plan}
+								set={(p) => {
+									setPlan(p);
+									change(draft, p);
+								}}
+								decline={(choice) => {
+									send("decline", { choice, version: t.version });
+									if (plan.offer !== choice) return;
+									setPlan({ ...plan, offer: undefined });
+									change(draft, { ...plan, offer: undefined });
+								}}
+							/>
+						)}
+					</ChannelWindow>
 				)}
 				{!extra && (
 					<h2 tabIndex={-1} id="crea-publicacio" data-app="create">
-						{main ? "Què fareu?" : "Proposeu una resposta"}
+						{main ? "Trieu la vostra resposta" : "Proposeu una resposta"}
 					</h2>
 				)}
 				{!extra &&
@@ -527,34 +762,7 @@ function Editor({ v, send }: { v: View; send: Send }) {
 						</button>
 					))}
 			</fieldset>
-			{main && !v.media && (
-				<section
-					className="mediaState"
-					id={extra ? "adjunt-secundari" : "adjunt-principal"}
-					data-app={extra ? undefined : "media"}
-					tabIndex={-1}
-				>
-					<Camera size={19} />
-					<div>
-						<b>Fotos i vídeos</b>
-						<p role="status">
-							{v.mediaRequested
-								? "Petició enviada als caps. Mentrestant, podeu publicar text."
-								: "Els adjunts estan desactivats en aquesta sala."}
-						</p>
-						{!v.mediaRequested && (
-							<button
-								className="link"
-								type="button"
-								onClick={() => send("requestMedia")}
-							>
-								Demana activar adjunts
-							</button>
-						)}
-					</div>
-				</section>
-			)}
-			{v.media && main && (
+			{main && (
 				<section
 					className="composerMedia"
 					id={
@@ -564,39 +772,24 @@ function Editor({ v, send }: { v: View; send: Send }) {
 					}
 					data-app={extra && replacement === undefined ? undefined : "media"}
 					tabIndex={-1}
-					aria-label="Adjunta una foto o un vídeo"
 				>
-					<h3>
-						Foto o vídeo <small>Opcional</small>
-					</h3>
-					{draft.poll ? (
-						<p>Torneu al text per adjuntar una foto o un vídeo.</p>
-					) : (
-						<Upload
-							v={v}
-							change={(a) => {
-								if (!a.file) permit(false);
-								if (!a.kind) setStory(false);
-								if (a.kind !== "foto") setMem(false);
-								if (a.kind) setOfficial(false);
-								attach(a);
-							}}
-						/>
-					)}
-					{attachment.kind && (
-						<label className="tick">
-							<input
-								type="checkbox"
-								checked={story}
-								disabled={t.uploading}
-								onChange={(event) => {
-									setStory(event.target.checked);
-									if (event.target.checked) setMem(false);
-								}}
-							/>{" "}
-							Publica com a història · desapareix en tancar la ronda
-						</label>
-					)}
+					<h3>Nova publicació</h3>
+					<Upload
+						v={v}
+						blocked={!!draft.poll}
+						request={() => send("requestMedia")}
+						change={(a) => {
+							if (!a.file) permit(false);
+							if (!a.kind) setStory(false);
+							if (a.kind !== "foto") setMem(false);
+							if (a.kind) {
+								setOfficial(false);
+								if (draft.writtenBonus)
+									change({ ...draft, writtenBonus: false });
+							}
+							attach(a);
+						}}
+					/>
 				</section>
 			)}
 			<fieldset disabled={t.uploading}>
@@ -632,82 +825,139 @@ function Editor({ v, send }: { v: View; send: Send }) {
 					</label>
 				)}
 
-				{attachment.kind === "foto" && (
-					<div className="editorialOptions">
-						<label className="tick">
-							<input
-								type="checkbox"
-								checked={mem}
-								onChange={(event) => {
-									setMem(event.target.checked);
-									if (event.target.checked) setStory(false);
-								}}
-							/>{" "}
-							Converteix la foto en un mem
-						</label>
-						{mem && (
-							<label>
-								Text sobre la imatge
+				{selectedOffer && (
+					<SponsorHint
+						offer={selectedOffer}
+						body={draft.body}
+						limit={limit}
+						write={(body) => change({ ...draft, body })}
+					/>
+				)}
+				{draft.body.length > limit && (
+					<small>Escurça el peu o continua només amb text.</small>
+				)}
+				<label>
+					{draft.poll
+						? "Pregunta de l’enquesta"
+						: official
+							? "Text del comunicat oficial"
+							: attachment.kind === "foto"
+								? "Peu de foto"
+								: attachment.kind === "video"
+									? "Resum del vídeo"
+									: limit === 600
+										? "Guió o descripció"
+										: "El vostre tuit"}
+					<textarea
+						required
+						maxLength={limit}
+						value={draft.body}
+						onChange={(e) => change({ ...draft, body: e.target.value })}
+					/>
+				</label>
+				<small>
+					{draft.body.length}/{limit} ·{" "}
+					{attachment.kind
+						? "Afegiu una descripció breu."
+						: "Feu servir només dades fictícies."}
+				</small>
+				{main && (
+					<details
+						className="postVariants"
+						open={draft.poll || official || story || mem ? true : undefined}
+					>
+						<summary>Altres formats</summary>
+						{attachment.kind && (
+							<label className="tick">
 								<input
-									maxLength={72}
-									value={overlay}
-									onChange={(event) => setOverlay(event.target.value)}
-								/>
+									type="checkbox"
+									checked={story}
+									onChange={(event) => {
+										setStory(event.target.checked);
+										if (event.target.checked) setMem(false);
+									}}
+								/>{" "}
+								Publica com a història · desapareix en tancar la ronda
 							</label>
 						)}
-					</div>
-				)}
-				{main && !attachment.kind && !draft.poll && (
-					<label className="tick">
-						<input
-							type="checkbox"
-							checked={official}
-							onChange={(event) => {
-								setOfficial(event.target.checked);
-								if (event.target.checked)
-									change({ ...draft, writtenBonus: false });
-							}}
-						/>{" "}
-						Publica un comunicat oficial
-					</label>
-				)}
-				{main && !attachment.kind && !official && (
-					<button
-						type="button"
-						className="link"
-						aria-pressed={!!draft.poll}
-						onClick={() =>
-							change({
-								...draft,
-								poll: draft.poll ? undefined : ["", ""],
-								writtenBonus: false,
-							})
-						}
-					>
-						{draft.poll ? "Torna al text" : "Fes una enquesta"}
-					</button>
-				)}
-				{draft.poll && (
-					<div className="pollEditor">
-						{draft.poll.map((option, i) => (
-							<label key={String(i)}>
-								Opció {i + 1}
+						{attachment.kind === "foto" && (
+							<div className="editorialOptions">
+								<label className="tick">
+									<input
+										type="checkbox"
+										checked={mem}
+										onChange={(event) => {
+											setMem(event.target.checked);
+											if (event.target.checked) setStory(false);
+										}}
+									/>{" "}
+									Converteix la foto en un mem
+								</label>
+								{mem && (
+									<label>
+										Text sobre la imatge
+										<input
+											maxLength={72}
+											value={overlay}
+											onChange={(event) => setOverlay(event.target.value)}
+										/>
+									</label>
+								)}
+							</div>
+						)}
+						{!attachment.kind && !draft.poll && (
+							<label className="tick">
 								<input
-									type="text"
-									maxLength={60}
-									value={option}
-									onChange={(event) =>
-										change({
-											...draft,
-											poll: draft.poll?.map((value, k) =>
-												k === i ? event.target.value : value,
-											),
-										})
-									}
-								/>
+									type="checkbox"
+									checked={official}
+									onChange={(event) => {
+										setOfficial(event.target.checked);
+										if (event.target.checked)
+											change({ ...draft, writtenBonus: false });
+									}}
+								/>{" "}
+								Publica un comunicat oficial
 							</label>
-						))}
-					</div>
+						)}
+						{!attachment.kind && !official && (
+							<button
+								type="button"
+								className="link"
+								aria-pressed={!!draft.poll}
+								onClick={() =>
+									change({
+										...draft,
+										poll: draft.poll ? undefined : ["", ""],
+										writtenBonus: false,
+									})
+								}
+							>
+								{draft.poll ? "Torna al text" : "Fes una enquesta"}
+							</button>
+						)}
+						{draft.poll && (
+							<div className="pollEditor">
+								{draft.poll.map((option, i) => (
+									<label key={String(i)}>
+										Opció {i + 1}
+										<input
+											type="text"
+											maxLength={60}
+											value={option}
+											onChange={(event) =>
+												change({
+													...draft,
+													poll: draft.poll?.map((value, k) =>
+														k === i ? event.target.value : value,
+													),
+												})
+											}
+										/>
+									</label>
+								))}
+							</div>
+						)}
+					</details>
 				)}
 				{replacement === undefined && attachment.pending && attachment.file && (
 					<label className="tick">
@@ -745,30 +995,6 @@ function Editor({ v, send }: { v: View; send: Send }) {
 								: "Escriu un guió o una descripció"}
 						</button>
 					)}
-				{draft.body.length > limit && (
-					<small>Escurça el peu o continua només amb text.</small>
-				)}
-				<label>
-					{draft.poll
-						? "Pregunta de l’enquesta"
-						: official
-							? "Text del comunicat oficial"
-							: attachment.kind === "foto"
-								? "Peu de foto"
-								: attachment.kind === "video"
-									? "Resum del vídeo"
-									: limit === 600
-										? "Guió o descripció"
-										: "El vostre tuit"}
-					<textarea
-						maxLength={limit}
-						value={draft.body}
-						onChange={(e) => change({ ...draft, body: e.target.value })}
-					/>
-				</label>
-				<small>
-					{draft.body.length}/{limit} · Feu servir només dades fictícies.
-				</small>
 				<button
 					type="button"
 					className="cta"
@@ -781,6 +1007,10 @@ function Editor({ v, send }: { v: View; send: Send }) {
 							(draft.poll.some((option) => !option.trim()) ||
 								draft.poll[0].trim().toLocaleLowerCase("ca") ===
 									draft.poll[1].trim().toLocaleLowerCase("ca"))) ||
+						(!!selectedOffer &&
+							!draft.body
+								.toLowerCase()
+								.includes(selectedOffer.empresa.toLowerCase())) ||
 						!draft.choice ||
 						!draft.body.trim() ||
 						!!v.paused
@@ -889,7 +1119,7 @@ function Editor({ v, send }: { v: View; send: Send }) {
 				</p>
 			))}
 			{main && (t.usedSlots ?? t.posts.length) < 3 && (
-				<details>
+				<details data-app="create">
 					<summary>Afegeix una secundària</summary>
 					{form}
 				</details>
@@ -910,7 +1140,7 @@ function Review({ v, send }: { v: View; send: Send }) {
 
 	if (!queue.length)
 		return (
-			<p className="brief">
+			<p className="brief" tabIndex={-1} id="review-queue">
 				{v.ready
 					? "No tens cap peça pendent."
 					: "Esperant les altres valoracions."}
@@ -919,7 +1149,10 @@ function Review({ v, send }: { v: View; send: Send }) {
 	const { p, t, target } = queue[0];
 	return (
 		<section tabIndex={-1} id="review-queue" className="post">
-			<div className="kicker">Per valorar · {queue.length}</div>
+			<div className="reviewBy">
+				<Avatar index={t.avatar} photo={t.photo} />
+				<div className="kicker">Per valorar · {queue.length}</div>
+			</div>
 			<h2>
 				{t.name} · {t.profileName} · {p.choice}
 			</h2>
@@ -940,7 +1173,7 @@ function Review({ v, send }: { v: View; send: Send }) {
 			{v.full && !p.item && (
 				<>
 					<small>
-						{p.brief?.task} {p.brief?.offer?.encarrec} {p.brief?.reply}{" "}
+						{p.brief?.task} {p.brief?.reply}{" "}
 						{p.brief?.partner && `Amb ${p.brief.partner}`}
 					</small>
 					{p.brief?.proof && (
@@ -953,6 +1186,7 @@ function Review({ v, send }: { v: View; send: Send }) {
 							{p.brief.proof}
 						</label>
 					)}
+					{p.brief?.offer && <CampaignBrief offer={p.brief.offer} />}
 					{p.brief?.offer && (
 						<label className="tick">
 							<input
@@ -1046,8 +1280,10 @@ function RoomScreen({
 	v,
 	send,
 	offline,
+	mediaEndpoint,
 }: {
 	v: View;
+	mediaEndpoint?: string;
 	send: Send;
 	offline: boolean;
 }) {
@@ -1061,7 +1297,17 @@ function RoomScreen({
 		wall = v.phase === "mur",
 		end = v.phase === "final";
 	const [filter, setFilter] = useState(0);
-	const [recent, setRecent] = useState(false);
+	const channelRef = useRef<HTMLElement>(null);
+	const balanceRef = useBalanceMotion(v, wall ? v.round + 1 : 0);
+	useEffect(() => {
+		if (
+			v.phase !== "vestibul" &&
+			channelRef.current &&
+			channelRef.current.getBoundingClientRect().top < 0
+		)
+			window.scrollTo(0, 0);
+	}, [v.phase]);
+	const [recent, setRecent] = useState(true);
 	const [myFeed, setMyFeed] = useState(false);
 	const channel = (p: Team["posts"][number]) =>
 		!filter ||
@@ -1076,6 +1322,7 @@ function RoomScreen({
 						(p) =>
 							!p.hidden &&
 							channel(p) &&
+							(!p.story || filter === 4 || myFeed) &&
 							(!myFeed ||
 								k === v.me ||
 								p.coauthor === v.me ||
@@ -1106,7 +1353,7 @@ function RoomScreen({
 	useEffect(() => {
 		if (!wall) {
 			setFilter(0);
-			setRecent(false);
+			setRecent(true);
 			setMyFeed(false);
 		}
 	}, [wall]);
@@ -1121,7 +1368,7 @@ function RoomScreen({
 		0,
 		Math.ceil((v.paused || v.deadline - v.now - elapsed) / 1000),
 	);
-	if (live && !lobby)
+	if (live)
 		return (
 			<Broadcast
 				v={v}
@@ -1129,49 +1376,157 @@ function RoomScreen({
 				now={v.now + elapsed}
 				left={left}
 				offline={offline}
+				mediaEndpoint={mediaEndpoint}
+				lobbyCode={
+					lobby ? <QR url={`${location.origin}/sala#${v.code}`} /> : undefined
+				}
 			/>
 		);
 	const join = `${location.origin}/sala#${v.code}`;
 	const invite = (choice: string, target?: number) =>
 		send("invite", { choice, target });
+	const spotlights = wall
+		? v.spotlights.map((x) => (
+				<Spotlight code={x.code} key={x.people.join("-")}>
+					{x.refs.map((y) => (
+						<blockquote key={y.team}>
+							<b>
+								R{y.round + 1} · {v.teams[y.team].name}
+							</b>
+							<p>{y.body}</p>
+							<Player p={{ ...y, item: -2 }} target={y.team} />
+						</blockquote>
+					))}
+					{x.people.map((i) => {
+						const p = v.teams[i].posts.find((p) => p.item === 0);
+						return p && !p.hidden ? (
+							<div key={i}>
+								<b>{v.teams[i].name}</b>
+								<p>{p.body}</p>
+								<Player p={p} target={i} />
+							</div>
+						) : null;
+					})}
+				</Spotlight>
+			))
+		: [];
 	return (
 		<section
+			ref={team ? channelRef : undefined}
 			className={
 				cap
 					? "panel wide controlRoom"
 					: live
 						? "panel wide live"
-						: feed
-							? "panel wide camp"
+						: team && !lobby
+							? "panel wide channelApp"
 							: "panel wide"
 			}
 		>
-			<div className="spread">
-				<div className="kicker">
-					{live
-						? "ArrelsLive"
-						: cap
-							? `Cap · ${v.alias}`
-							: `${team.name} · ${v.role}`}
+			{team && !lobby ? (
+				<div className="channelHead">
+					<details className="profileDesk" data-app="profile">
+						<summary className="channelProfile">
+							<Avatar index={team.avatar} photo={team.photo} />
+							<div>
+								<b>{team.name}</b>
+								<small>
+									{team.profileName} · {main ? "Principal" : "Ajudant"}
+								</small>
+							</div>
+						</summary>
+						<div className="profileBody">
+							Sala {v.code}
+							{main && writing && (
+								<>
+									<ProfilePhoto v={v} send={send} />
+									<button
+										type="button"
+										className="link"
+										onClick={() => invite("ajudant")}
+									>
+										Convida ajudant · {v.devices}/5
+									</button>
+								</>
+							)}
+						</div>
+					</details>
+					<div className="roundChip">
+						<small>
+							Ronda {v.round + 1}/{v.count}
+						</small>
+						{writing && (
+							<b className="clock">
+								<Clock3 size={15} />
+								{v.paused
+									? "Pausa"
+									: Math.floor(left / 60) +
+										":" +
+										String(left % 60).padStart(2, "0")}
+							</b>
+						)}
+					</div>
 				</div>
-				<b>{v.code}</b>
-			</div>
+			) : (
+				<div className={cap ? "staffIdentity" : "spread"}>
+					<div className="kicker">
+						{cap ? v.alias : `${team.name} · ${v.role}`}
+					</div>
+					{cap && !lobby && (
+						<span>
+							Ronda {v.round + 1}/{v.count}
+						</span>
+					)}
+					<b>{v.code}</b>
+				</div>
+			)}
+			{cap && (
+				<nav className="staffNav" aria-label="Panell dels caps">
+					{!lobby && (
+						<a href="#marcador">
+							<ChartColumn />
+							Marcador
+						</a>
+					)}
+					<a href="#controls-ronda">
+						<Clock3 />
+						Controls
+					</a>
+					{(writing || review) && (
+						<a href="#review-queue">
+							<Inbox />
+							Cua ·{" "}
+							{v.teams.reduce(
+								(n, t) => n + t.posts.filter((p) => p.assigned).length,
+								0,
+							)}
+						</a>
+					)}
+					{lobby && (
+						<a href="#team-list">
+							<UsersRound />
+							Equips
+						</a>
+					)}
+					<button type="button" onClick={() => invite("pantalla")}>
+						<Radio />
+						Obre el projector
+					</button>
+				</nav>
+			)}
 			{!lobby && (cap || team) && (
 				<section
 					className="topMetrics"
+					ref={balanceRef}
+					id="marcador"
 					aria-label="Estadístiques de la partida"
 				>
-					<div className="spread">
-						<h2>{cap ? "Estadístiques dels equips" : "El vostre canal"}</h2>
-						{cap && (
-							<a href="#controls-ronda" className="link">
-								Controls de ronda ↓
-							</a>
-						)}
-						{team && (
-							<span className="missionTotal">{team.done ?? 0}/5 missions</span>
-						)}
-					</div>
+					{cap && (
+						<div className="spread">
+							<h2>Estadístiques dels equips</h2>
+							<small>{v.teams.length} equips</small>
+						</div>
+					)}
 					{cap ? (
 						<div className="teamMetrics">
 							{v.teams.map((t) => (
@@ -1192,9 +1547,50 @@ function RoomScreen({
 					)}
 				</section>
 			)}
+			{cap && wall && (
+				<div className="roundActions">
+					<button type="button" className="cta" onClick={() => send("next")}>
+						{v.round + 1 === v.count ? "Obre la gala" : "Ronda següent"}
+					</button>
+				</div>
+			)}
 			{cap && (
 				<div id="controls-ronda" tabIndex={-1}>
-					<Console v={v} send={send} now={v.now + elapsed} left={left} />
+					<Console v={v} send={send} now={v.now + elapsed} left={left}>
+						{writing && cap && (
+							<div className="roundButtons">
+								<div className="tabs">
+									<button
+										type="button"
+										onClick={() => send(v.paused ? "resume" : "pause")}
+									>
+										{v.paused ? "Reprèn" : "Pausa"}
+									</button>
+									<button
+										type="button"
+										disabled={!!v.paused}
+										onClick={() => send("extend")}
+									>
+										+1 minut
+									</button>
+								</div>
+								<button
+									type="button"
+									className="cta"
+									disabled={!!v.paused}
+									onClick={() => {
+										if (
+											v.teams.every((t) => t.posts.length || t.skipped) ||
+											confirm("Falten equips. Tanquem igualment?")
+										)
+											send("close");
+									}}
+								>
+									Tanca els enviaments
+								</button>
+							</div>
+						)}
+					</Console>
 					{!lobby && writing && <MediaSetup v={v} send={send} />}
 				</div>
 			)}
@@ -1269,74 +1665,65 @@ function RoomScreen({
 				</>
 			) : (
 				<>
-					<div className="spread">
-						<b>
-							Ronda {v.round + 1} de {v.count}
-						</b>
-						{writing && (
-							<b className="clock">
-								{v.paused ? "Pausa · " : ""}
-								{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
-							</b>
-						)}
-					</div>
-					{writing && team && (
-						<details className="profileDesk" data-app="profile">
-							<summary className="channelProfile">
-								<Avatar index={team.avatar} photo={team.photo} />
-								<div>
-									<b>{team.name}</b>
-									<small>{team.profileName}</small>
-								</div>
-								<b className="missionTotal">{team.done ?? 0}/5 missions</b>
-							</summary>
-							{main && <ProfilePhoto v={v} send={send} />}
-						</details>
+					{team && (
+						<ChannelNav key={v.code + v.phase + v.round + team.name} v={v} />
 					)}
-					<div className={feed ? "campBanner" : undefined}>
-						{feed && <Landscape />}
-						<h1 tabIndex={-1} data-app={writing ? "news" : undefined}>
-							{writing
-								? v.title
-								: wall && !live
-									? "Arrels Social"
-									: phases[v.phase]}
-						</h1>
-					</div>
-					{wall && (
+					{writing || (review && cap) ? (
+						<article className="dispatch" data-app="news">
+							<div className="dispatchArt">
+								<span>
+									Arrels Notícies <BadgeCheck size={16} />
+								</span>
+								<Serra />
+							</div>
+							<div className="dispatchCopy">
+								<h1>{v.title}</h1>
+								<p>{v.summary}</p>
+								<div className="challenge">
+									<PenLine size={17} />
+									<strong>{v.challenge}</strong>
+								</div>
+							</div>
+						</article>
+					) : (
+						<div className={feed ? "feedHeading" : undefined}>
+							<h1 tabIndex={-1} data-app={writing ? "news" : undefined}>
+								{writing
+									? v.title
+									: wall && !live
+										? "Arrels Social"
+										: phases[v.phase]}
+							</h1>
+						</div>
+					)}
+					{team && review && (
+						<section className="roundHandoff" aria-label="Pas següent">
+							<strong>
+								{team.uploading
+									? "L’adjunt s’està enviant"
+									: team.skipped
+										? "Heu descansat aquesta ronda"
+										: team.posts.length
+											? "Publicació rebuda"
+											: "Enviaments tancats"}
+							</strong>
+							<p>
+								Els caps estan valorant les peces. Quan acaben, el mur s’obre
+								sol.
+							</p>
+						</section>
+					)}
+					{wall && !feed && (
 						<>
 							<small>
 								Previsió fins que es tanqui el mur. Les reaccions dels equips
 								poden canviar el resultat.
 							</small>
-							{!feed && <Debate text={v.debate} />}
+							<Debate text={v.debate} />
 						</>
 					)}
-					{wall &&
-						v.spotlights.map((x) => (
-							<Spotlight code={x.code} key={x.people.join("-")}>
-								{x.refs.map((y) => (
-									<blockquote key={y.team}>
-										<b>
-											R{y.round + 1} · {v.teams[y.team].name}
-										</b>
-										<p>{y.body}</p>
-										<Player p={{ ...y, item: -2 }} target={y.team} />
-									</blockquote>
-								))}
-								{x.people.map((i) => {
-									const p = v.teams[i].posts.find((p) => p.item === 0);
-									return p && !p.hidden ? (
-										<div key={i}>
-											<b>{v.teams[i].name}</b>
-											<p>{p.body}</p>
-											<Player p={p} target={i} />
-										</div>
-									) : null;
-								})}
-							</Spotlight>
-						))}
-					{wall && !live && (
+					{wall && !feed && spotlights}
+					{wall && !live && !feed && (
 						<div className="channels">
 							{[
 								"Per a tu",
@@ -1357,80 +1744,15 @@ function RoomScreen({
 						</div>
 					)}
 					{wall && !feed && !filter && <Thread v={v} send={send} />}
-					{(writing || review) && (
+					{(writing || (review && cap)) && (
 						<>
 							<Bulletin news={v.bulletin} />
 							<Developments items={v.developments} />
-							<p>{v.summary}</p>
-							<div className="brief roundBrief">
-								<strong>Què heu de fer?</strong>
-								<p>{v.challenge}</p>
-							</div>
-							{writing &&
-								team &&
-								!team.posts.length &&
-								!team.skipped &&
-								!v.box?.pause && (
-									<p className="roundSteps">
-										{main
-											? "Trieu una resposta, prepareu la publicació i envieu-la abans que acabi el temps."
-											: "Prepareu una proposta perquè el mòbil principal la pugui enviar."}
-									</p>
-								)}
 						</>
 					)}
-					{writing &&
-						main &&
-						!team.posts.length &&
-						!team.skipped &&
-						!v.box?.pause && (
-							<a className="roundMediaLink" href="#adjunt-principal">
-								<Camera size={17} aria-hidden="true" />{" "}
-								{v.media
-									? "Adjunta una foto o un vídeo"
-									: "Fotos i vídeos · demana accés"}
-							</a>
-						)}
-
-					{writing &&
-						team &&
-						!team.posts.length &&
-						!team.skipped &&
-						!v.box?.pause && (
-							<a
-								className="roundMediaLink roundCreateLink"
-								href="#crea-publicacio"
-							>
-								Prepara la resposta <ArrowRight size={17} />
-							</a>
-						)}
-					{writing && team && (
-						<Desktop
-							done={team.done ?? 0}
-							mail={v.box && v.box.offers.length + Number(!!v.box.letter)}
-						/>
-					)}
 					{wall &&
+						!feed &&
 						v.report?.map((x, k) => <small key={x + String(k)}>{x}</small>)}
-					{feed && <Why lines={team.explanations} />}
-					{team && (
-						<details data-app="missions">
-							<summary>Missions · {team.done}/5</summary>
-							{team.missions?.map((a) => (
-								<p key={a.text}>
-									{a.done ? "✓ " : ""}
-									{a.text}
-								</p>
-							))}
-						</details>
-					)}
-					{team && (
-						<details>
-							<summary>Valors exactes i evolució</summary>
-							<Stats t={team} />
-							<StatHistory team={team} />
-						</details>
-					)}
 					{main &&
 						writing &&
 						v.coauthorOffers.map((offer) => (
@@ -1510,39 +1832,6 @@ function RoomScreen({
 							remove={(item) => send("withdraw", { item })}
 						/>
 					)}
-					{writing && cap && (
-						<>
-							<div className="tabs">
-								<button
-									type="button"
-									onClick={() => send(v.paused ? "resume" : "pause")}
-								>
-									{v.paused ? "Reprèn" : "Pausa"}
-								</button>
-								<button
-									type="button"
-									disabled={!!v.paused}
-									onClick={() => send("extend")}
-								>
-									+1 minut
-								</button>
-							</div>
-							<button
-								type="button"
-								className="cta"
-								disabled={!!v.paused}
-								onClick={() => {
-									if (
-										v.teams.every((t) => t.posts.length || t.skipped) ||
-										confirm("Falten equips. Tanquem igualment?")
-									)
-										send("close");
-								}}
-							>
-								Tanca els enviaments
-							</button>
-						</>
-					)}
 					{cap && (writing || review) && (
 						<Review
 							key={
@@ -1585,17 +1874,6 @@ function RoomScreen({
 								Resol la ronda
 							</button>
 						</>
-					)}
-					{review && !cap && !team?.uploading && (
-						<p>
-							Els caps estan valorant les publicacions. El mur s’obrirà
-							automàticament.
-						</p>
-					)}
-					{wall && cap && (
-						<button type="button" className="cta" onClick={() => send("next")}>
-							{v.round + 1 === v.count ? "Obre la gala" : "Ronda següent"}
-						</button>
 					)}
 					{cap && v.phase === "gala" && (
 						<p>
@@ -1658,26 +1936,17 @@ function RoomScreen({
 					)}
 				</>
 			)}
-			{writing && team && <Dock />}
-			{(cap || (main && !wall)) && (
+
+			{(cap || (main && lobby)) && (
 				<div className="tools">
 					{cap ? (
-						<>
-							<button
-								type="button"
-								className="link"
-								onClick={() => invite("cap")}
-							>
-								Convida un cap
-							</button>
-							<button
-								type="button"
-								className="link"
-								onClick={() => invite("pantalla")}
-							>
-								<Radio size={17} /> ArrelsLive
-							</button>
-						</>
+						<button
+							type="button"
+							className="link"
+							onClick={() => invite("cap")}
+						>
+							Convida un cap
+						</button>
 					) : (
 						<button
 							type="button"
@@ -1690,30 +1959,88 @@ function RoomScreen({
 				</div>
 			)}
 			{feed && (
-				<div className="feed">
-					<div className="feedOrder">
-						<b>
-							{timeline.length}{" "}
-							{timeline.length === 1 ? "publicació" : "publicacions"}
-						</b>
+				<div className="feed" id="mur-publicacions" tabIndex={-1}>
+					<CampaignBalance result={v.campaignResult} />
+					<nav className="feedNav" aria-label="Seccions d’Arrels Social">
 						<button
 							type="button"
-							className="link"
-							aria-pressed={recent}
-							onClick={() => setRecent(!recent)}
+							aria-pressed={!myFeed && filter !== 4}
+							onClick={() => {
+								setMyFeed(false);
+								setFilter(0);
+							}}
 						>
-							Més recents
+							Inici
 						</button>
 						<button
 							type="button"
-							className="link"
 							aria-pressed={myFeed}
-							onClick={() => setMyFeed(!myFeed)}
+							onClick={() => {
+								setMyFeed(!myFeed);
+								setFilter(0);
+							}}
 						>
 							El meu canal
 						</button>
-					</div>
-					{!timeline.length && <p>No hi ha publicacions en aquesta secció.</p>}
+						{v.teams.some((t) => t.posts.some((p) => p.story && !p.hidden)) && (
+							<button
+								type="button"
+								aria-pressed={filter === 4}
+								onClick={() => {
+									setMyFeed(false);
+									setFilter(filter === 4 ? 0 : 4);
+								}}
+							>
+								Històries
+							</button>
+						)}
+					</nav>
+					{filter !== 4 && !myFeed && (
+						<details className="feedFilters">
+							<summary>
+								Filtres i ordre{filter > 0 ? " · Filtre actiu" : ""}
+							</summary>
+							<div className="channels">
+								{["Tot", "ArrelsX", "ArrelsGram", "ArrelsTok"].map(
+									(name, j) => (
+										<button
+											type="button"
+											key={name}
+											aria-pressed={filter === j}
+											onClick={() => setFilter(j)}
+										>
+											{name}
+										</button>
+									),
+								)}
+							</div>
+							<div className="channels">
+								<button
+									type="button"
+									aria-pressed={recent}
+									onClick={() => setRecent(true)}
+								>
+									Més recents
+								</button>
+								<button
+									type="button"
+									aria-pressed={!recent}
+									onClick={() => setRecent(false)}
+								>
+									Per a tu
+								</button>
+							</div>
+						</details>
+					)}
+					{!timeline.length && (
+						<p className="feedEmpty">
+							{myFeed
+								? "Les peces que publiqueu o compartiu apareixeran aquí."
+								: filter
+									? "Encara no hi ha publicacions en aquesta secció."
+									: "Encara no hi ha publicacions dels equips en aquesta ronda."}
+						</p>
+					)}
 					{timeline.map(({ t, k, p }) => (
 						<Card
 							key={`${v.round}-${t.name}-${p.item}`}
@@ -1723,20 +2050,30 @@ function RoomScreen({
 							send={send}
 						/>
 					))}
-					{!filter && <Thread v={v} send={send} />}
+					{!filter && !myFeed && <Thread v={v} send={send} />}
 					<Directory v={v} />
 					<details>
 						<summary>Classificació i canvis de la ronda</summary>
+						<p>El marcador es consolida quan es tanca el mur.</p>
+						{v.report?.map((x, k) => (
+							<p key={x + String(k)}>{x}</p>
+						))}
 						{v.teams.map((t) => (
 							<article key={t.name}>
 								<b>{t.name}</b>
-								<Stats t={t} />
+								<Stats t={t} publicOnly />
 								{t.impact && <p>{t.impact}</p>}
 								<Why lines={t.explanations} />
 							</article>
 						))}
 					</details>
-					<Debate text={v.debate} />
+					{(v.debate || v.spotlights.length > 0) && (
+						<details>
+							<summary>Pregunta de debat i moments destacats</summary>
+							<Debate text={v.debate} />
+							{spotlights}
+						</details>
+					)}
 				</div>
 			)}
 			{(cap || live || lobby || end) && (
@@ -1975,20 +2312,31 @@ function RoomScreen({
 	);
 }
 export default function Network() {
+	const [watching, watch] = useState(false);
 	const [cleanup, reportCleanup] = useState("");
 	const [v, set] = useState<View | null>(null),
 		[loaded, load] = useState(false),
 		[error, fail] = useState(""),
 		[offline, disconnect] = useState(false),
 		[busy, wait] = useState(false),
-		[url, show] = useState("");
+		[url, show] = useState(""),
+		[projectionInvite, setProjectionInvite] = useState(false);
+	const projectorEndpoint = "/api/sala?projector=1";
+	const inProjection = () =>
+		new URLSearchParams(location.search).get("projector") === "1";
+	const projected = loaded && inProjection();
+	const shop = loaded ? new URLSearchParams(location.search) : undefined;
+	const shopping = shop?.get("shop") === "1";
+	const attemptedInvite = useRef(false);
 	const state = useRef<View | null>(null),
 		lock = useRef(false),
 		seq = useRef(0),
 		dialog = useRef<HTMLDialogElement>(null);
 	async function send(op: string, fields: Partial<Cmd> = {}) {
-		const sync = op === "sync";
-		if (lock.current || (!loaded && !sync)) return false;
+		const sync = op === "sync",
+			projector = inProjection();
+		if (lock.current || (!loaded && !sync && !(projector && op === "enter")))
+			return false;
 		if (!sync) {
 			lock.current = true;
 			wait(true);
@@ -2001,7 +2349,7 @@ export default function Network() {
 				"-",
 			);
 			const request = () =>
-				fetch("/api/sala", {
+				fetch(projector ? projectorEndpoint : "/api/sala", {
 					method: "POST",
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify({
@@ -2027,6 +2375,7 @@ export default function Network() {
 			if (seq.current !== n) return false;
 			disconnect(false);
 			if (data.error) {
+				if (projector && op === "enter") load(true);
 				fail(data.error);
 				return false;
 			}
@@ -2057,13 +2406,17 @@ export default function Network() {
 				dialog.current?.close();
 				show("");
 			}
-			if (next && location.hash)
-				history.replaceState(null, "", location.pathname);
+			if (next && location.hash && (op === "enter" || op === "join"))
+				history.replaceState(null, "", location.pathname + location.search);
 			state.current = next;
 			set(next);
 			load(true);
 			if (data.invite) {
-				show(`${location.origin}/sala#${next?.code}.${data.invite}`);
+				const screen = fields.choice === "pantalla";
+				setProjectionInvite(screen);
+				show(
+					`${location.origin}/sala${screen ? "?projector=1" : ""}#${next?.code}.${data.invite}`,
+				);
 				dialog.current?.showModal();
 			}
 			return true;
@@ -2078,7 +2431,14 @@ export default function Network() {
 		}
 	}
 	const syncRef = useRef<() => Promise<boolean>>(async () => false);
-	syncRef.current = () => send("sync");
+	syncRef.current = () => {
+		const [code, ticket] = location.hash.slice(1).split(".");
+		if (inProjection() && ticket && !attemptedInvite.current) {
+			attemptedInvite.current = true;
+			return send("enter", { code, ticket });
+		}
+		return send("sync");
+	};
 	useEffect(() => {
 		let pending = false;
 		const sync = async () => {
@@ -2101,10 +2461,28 @@ export default function Network() {
 		};
 	}, [v?.role]);
 	return (
-		<div className="network">
+		<div
+			className={
+				v &&
+				(v.role === "principal" || v.role === "ajudant") &&
+				v.phase !== "vestibul" &&
+				!shopping
+					? "network participant"
+					: v?.role === "cap"
+						? "network staffApp"
+						: "network"
+			}
+		>
 			<header>
 				<a className="brand" href="/">
-					<UsersRound /> Arrels OS
+					<UsersRound />{" "}
+					{v &&
+					(v.role === "principal" || v.role === "ajudant") &&
+					v.phase !== "vestibul"
+						? "Arrels Social"
+						: v?.role === "cap"
+							? "Arrels · Caps"
+							: "Arrels OS"}
 				</a>
 				<button
 					type="button"
@@ -2115,7 +2493,7 @@ export default function Network() {
 					<RefreshCw size={18} />
 				</button>
 			</header>
-			{v?.practice && <TestRoleBar role={v.role} alias={v.alias} team={v.me} />}
+			{v?.practiceRoles && !shopping && <TestRoleBar roles={v.practiceRoles} />}
 			{offline ? (
 				<p role="alert">
 					Sense connexió · Comprova el rebut quan torni la xarxa.
@@ -2135,36 +2513,115 @@ export default function Network() {
 				<fieldset disabled={busy || offline}>
 					{!loaded ? (
 						<p>Connectant amb Arrels…</p>
+					) : shopping ? (
+						<ShopScreen
+							v={v}
+							send={send}
+							room={shop.get("room")}
+							team={shop.get("team")}
+						/>
 					) : v ? (
-						<RoomScreen v={v} send={send} offline={offline} />
+						<RoomScreen
+							v={v}
+							send={send}
+							offline={offline}
+							mediaEndpoint={projected ? projectorEndpoint : undefined}
+						/>
+					) : projected ? (
+						<section className="panel">
+							<h1>ArrelsLive</h1>
+							<p>
+								Obre una invitació nova des de «Obre el projector» al panell
+								d’un cap.
+							</p>
+						</section>
 					) : (
 						<Lobby v={null} send={send} />
 					)}
 				</fieldset>
 			</main>
-			<dialog ref={dialog} onClose={() => show("")}>
-				<div className="inside">
-					<h2>Invitació privada</h2>
-					<p>Un sol ús · 2 minuts. Mostra-la només a la persona indicada.</p>
-					{url && (
-						<>
-							<QR url={url} />
-							<input
-								aria-label="Enllaç privat"
-								readOnly
-								value={url}
-								onFocus={(e) => e.target.select()}
-							/>
-						</>
+			{!shopping && v?.role === "principal" && v.box && (
+				<dialog
+					className="gameWindow"
+					id="arrels-shop"
+					aria-labelledby="shop-title"
+					key={`${v.code}:${v.me}:${v.round}`}
+				>
+					<div className="windowBar">
+						<h2 id="shop-title">Botiga Arrels</h2>
+						<button
+							type="button"
+							onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+						>
+							Tanca
+						</button>
+					</div>
+					{(offline || error) && (
+						<p role="alert">{offline ? "Sense connexió" : error}</p>
 					)}
-					<button
-						type="button"
-						className="cta"
-						onClick={() => dialog.current?.close()}
-					>
-						Tanca
-					</button>
-				</div>
+					<fieldset disabled={busy || offline}>
+						<ShopScreen
+							embedded
+							v={v}
+							send={send}
+							room={v.code}
+							team={String(v.me)}
+						/>
+					</fieldset>
+				</dialog>
+			)}
+			<dialog
+				ref={dialog}
+				className={watching ? "gameWindow liveWindow" : undefined}
+				aria-label={watching ? "ArrelsLive" : "Invitació privada"}
+				onClose={() => {
+					show("");
+					watch(false);
+				}}
+			>
+				{watching && url ? (
+					<>
+						<div className="windowBar">
+							<h2>ArrelsLive</h2>
+							<button type="button" onClick={() => dialog.current?.close()}>
+								Tanca
+							</button>
+						</div>
+						<iframe title="Projector ArrelsLive" src={url} allowFullScreen />
+					</>
+				) : (
+					<div className="inside">
+						<h2>Invitació privada</h2>
+						<p>Un sol ús · 2 minuts. Mostra-la només a la persona indicada.</p>
+						{url && (
+							<>
+								<QR url={url} />
+								{projectionInvite && (
+									<button
+										type="button"
+										className="projectionLink"
+										onClick={() => watch(true)}
+									>
+										Mostra ArrelsLive aquí
+									</button>
+								)}
+								<input
+									aria-label="Enllaç privat"
+									readOnly
+									value={url}
+									onFocus={(e) => e.target.select()}
+								/>
+							</>
+						)}
+						<button
+							type="button"
+							className="cta"
+							onClick={() => dialog.current?.close()}
+						>
+							Tanca
+						</button>
+					</div>
+				)}
 			</dialog>
 		</div>
 	);

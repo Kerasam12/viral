@@ -50,7 +50,14 @@ const tasks = {
 	confiança: "Escriviu una disculpa i doneu el 50% del saldo en enviar-la.",
 	polèmica: "Publiqueu una disculpa explicant com reparareu el dany.",
 };
+export type CampaignResult = {
+	brand: string;
+	amount: number;
+	average: number | null;
+	reasons: string[];
+};
 type Channel = {
+	campaignResult?: CampaignResult;
 	offers: Offer[];
 	inbox?: string;
 	seen: string[];
@@ -515,6 +522,7 @@ export function finish(g: Game, h: Round, limit: number, alt: boolean[]) {
 		const has = (id: string) => active(a, r, id),
 			logs: string[] = [];
 		a.log = logs;
+		delete a.campaignResult;
 		const consume = (id: string) => {
 			if (!has(id)) return false;
 			a.items = a.items.filter((x) => x.id !== id || x.start > r);
@@ -664,11 +672,19 @@ export function finish(g: Game, h: Round, limit: number, alt: boolean[]) {
 				}
 				const o = a.offers.find((x) => x.id === plan.offer);
 				if (o) {
-					const ok =
-						p.sponsor === true &&
-						!!visible &&
-						q >= 5 &&
-						p.body.toLowerCase().includes(o.marca.empresa.toLowerCase());
+					const reasons: string[] = [];
+					if (!visible) reasons.push("La publicació no era visible al mur.");
+					if (!p.body.toLowerCase().includes(o.marca.empresa.toLowerCase()))
+						reasons.push("Falta el nom de la marca al text o al peu.");
+					if (visible && q < 5)
+						reasons.push(
+							"La mitjana dels dos caps no arriba al mínim de 5 sobre 10.",
+						);
+					if (visible && p.sponsor !== true)
+						reasons.push(
+							"Cap dels dos caps ha confirmat que la peça compleixi l’encàrrec i respongui al dilema.",
+						);
+					const ok = reasons.length === 0;
 					const result = resol(
 						decideix(o, String(i), r + 1, true, old.credibilitat),
 						r + 1,
@@ -683,13 +699,19 @@ export function finish(g: Game, h: Round, limit: number, alt: boolean[]) {
 								(ok && consume("O09") ? 2 : 1) +
 								result.altres * (!ok && consume("O06") ? 0.5 : 1),
 						) / 100;
+					const beforeCampaign = v.diners;
 					cash(amount);
+					a.campaignResult = {
+						brand: o.marca.empresa,
+						amount: Math.round((v.diners - beforeCampaign) * 100) / 100,
+						average: p.grades.length === 2 ? q : null,
+						reasons,
+					};
 					v.polemica +=
 						result.polemica +
 						(ok && pId === 5 ? 5 : 0) +
 						(ev === "E04" && !/publicitat|#publi/i.test(p.body) ? 10 : 0);
 					v.credibilitat += result.credibilitat;
-					logs.push(`${o.marca.empresa} · ${amount} €`);
 				}
 				const x = letter(a);
 				if (x && plan.reply) {

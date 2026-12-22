@@ -1,5 +1,28 @@
 # 17 · Botiga Arrels
 
+## Botiga sobre la partida
+
+A la pantalla del mòbil principal, **Botiga** obre una finestra sobre la partida. Prem **Tanca** o **Esc** per recuperar l’esborrany. Es pot veure el saldo, els articles i l’inventari. El servidor descompta el preu en confirmar la compra i l’article entra en vigor a la ronda següent. Es compra durant la creació abans de confirmar o passar el torn, i han de quedar rondes per jugar. Cal tancar la botiga abans de canviar de rol. La partida compartida de `VIRAL.html` integra la botiga al seu torn.
+
+Cada article té una il·lustració de píxel art pròpia. La finestra de la botiga i la versió portable comparteixen els [dibuixos SVG](../../src/app/shop-art.tsx), integrats al joc per funcionar sense connexions externes.
+
+| Article | Preu fictici | Identificador per a la imatge |
+|---|---:|---|
+| Càmera Arrels Pro | 900 € | `camera` |
+| Cotxe Arrels Turbo | 2.200 € | `cotxe` |
+| Radar Arrels | 350 € | `radar1` |
+| Radar Arrels Plus | 600 € | `radar2` |
+| Anell de llum Arrels | 550 € | `llum` |
+| Micròfon Arrels | 650 € | `micro` |
+| Trípode Arrels | 700 € | `tripode` |
+| Motxilla Arrels Duo | 500 € | `motxilla` |
+| Auriculars Arrels | 450 € | `auriculars` |
+| Gabinet Arrels | 800 € | `gabinet` |
+| Agenda Arrels | 600 € | `agenda` |
+| Cartell Arrels | 400 € | `cartell` |
+
+Els objectes especials i els regals tenen el seu propi [catàleg](40-objectes.md).
+
 [Índex](README.md) · [Diners i estadístiques](03-estadistiques.md) · [Catàleg JSON](../../content/botiga.json)
 
 ## Què s’ha acordat

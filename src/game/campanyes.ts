@@ -1,5 +1,5 @@
 // Només per al servidor. Enviar al canal exclusivament la projecció vistaEquip.
-type Marca={id:string,empresa:string,sector:string,baseEUR:number,preferits:string[],format:string,encarrec:string,intern:{risc:string,credibilitat:number,polemica:number}}
+type Marca={id:string,empresa:string,sector:string,activitat?:string,baseEUR:number,preferits:string[],format:string,encarrec:string,intern:{risc:string,credibilitat:number,polemica:number}}
 type Cat={empreses:Marca[],probabilitatExtra:number,probabilitatDespesa:number,despeses:{motiu:string,euros:number}[]}
 type Canal={equip:string,perfil:string,seguidors:number,credibilitat:number,coeficientPatrocini:number}
 type Oferta={id:string,equip:string,marca:Marca,rebuda:number,importCentims:number,estat:'pendent'|'acceptada'|'rebutjada'|'complerta'|'incomplerta',ronda?:number}
@@ -23,7 +23,7 @@ function propietari(o:Oferta,equip:string){if(o.equip!==equip)throw Error('Ofert
 export function vistaEquip(o:Oferta,equip:string){
  propietari(o,equip)
  const {empresa,format,encarrec}=o.marca
- return {id:o.id,empresa,format,encarrec,importCentims:o.importCentims,rebuda:o.rebuda,estat:o.estat}
+ return {id:o.id,empresa,activitat:o.marca.activitat ?? o.marca.sector,format,encarrec,importCentims:o.importCentims,rebuda:o.rebuda,estat:o.estat}
 }
 export function decideix(o:Oferta,equip:string,r:number,accepta:boolean,credibilitat:number):Oferta{
  propietari(o,equip)

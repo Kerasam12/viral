@@ -1,0 +1,424 @@
+/* El canal és una sola columna tant al mur com durant la decisió. */
+:is(.participant, .staffApp, .television) {
+	--wine: #49152f;
+	--berry: #a71646;
+	--paper: #fffaf1;
+	--gold: #ffda61;
+	--rule: #ead4d6;
+}
+:is(.participant, .staffApp) {
+	background: linear-gradient(150deg, #fbd7dc, #f7e6d9);
+	min-height: 100dvh;
+}
+:is(.participant, .staffApp) > header {
+	max-width: 640px;
+	padding: 6px 16px;
+	background: var(--wine);
+	color: var(--paper);
+}
+:is(.participant, .staffApp) .brand {
+	font-size: 22px;
+}
+:is(.participant, .staffApp) .brand svg {
+	color: var(--gold);
+	width: 23px;
+}
+:is(.participant, .staffApp) header .smallbtn {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+}
+.network:is(.participant, .staffApp) main {
+	padding: 0;
+	min-height: 0;
+}
+.participant main > fieldset {
+	width: min(100%, 640px);
+}
+.network .channelApp {
+	width: 100%;
+	max-width: none;
+	padding: 0 16px 40px;
+	background: var(--paper);
+	border: none;
+	border-radius: 0;
+	box-shadow: 0 18px 48px #54172f18;
+	min-height: calc(100dvh - 56px);
+	font-size: 16px;
+}
+.channelHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0 -16px;
+	padding: 10px 16px 12px;
+	border-top: 1px solid #ffffff25;
+	color: var(--paper);
+	background: var(--wine);
+}
+.channelHead .profileDesk {
+	margin: 0;
+	flex: 1;
+	min-width: 0;
+}
+.channelHead .channelProfile {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 0;
+	color: inherit;
+}
+.channelHead .channelProfile::after {
+	content: "⌄";
+	color: var(--gold);
+}
+.channelHead .channelProfile small {
+	color: #f6c6d3;
+	font-size: 12px;
+}
+.channelHead .gameAvatar,
+.channelApp .socialCard .by > span {
+	border: 2px solid var(--gold);
+	border-radius: 50%;
+	flex: none;
+}
+.profileBody {
+	padding: 12px;
+	margin-top: 10px;
+	border-radius: 12px;
+	background: var(--paper);
+	color: var(--wine);
+}
+.roundChip {
+	text-align: right;
+	flex: none;
+}
+.roundChip :where(small) {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: #ffcfda;
+}
+.channelHead .clock {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 4px;
+	background: none;
+	color: var(--gold);
+	font: 800 21px var(--title);
+	font-variant-numeric: tabular-nums;
+	padding: 0;
+}
+.channelApp .topMetrics {
+	background: var(--wine);
+	color: var(--paper);
+	margin: 0 -16px;
+	border: 0;
+	padding: 0 10px 12px;
+	border-radius: 0;
+}
+.channelApp .metricsCompact {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0;
+}
+.channelApp .metricsCompact > div:is(.metricBar, .metricCount) {
+	background: none;
+	padding: 5px 6px;
+	border-radius: 0;
+}
+.channelApp .metricsCompact > div:nth-child(n + 5) {
+	border-top: 1px solid #ffffff22;
+	margin-top: 4px;
+}
+.channelApp .metricsCompact > div > small {
+	color: #ffdbe1;
+	font-size: clamp(10px, 2.9vw, 13px);
+}
+.channelApp .metricsCompact > div > b {
+	color: #fff9eb;
+	font: 800 clamp(16px, 4vw, 20px) var(--title);
+}
+.channelApp .metricsCompact .metricCount b {
+	color: var(--gold);
+}
+.channelApp .metricsCompact .statTrack {
+	height: 8px;
+	background: #ffffff31;
+	border-radius: 2px;
+}
+.channelApp .metricsCompact .statFill {
+	background: var(--gold);
+}
+.channelApp [data-stat="polemica"] .statFill {
+	background: #ff5464;
+}
+.channelApp [data-stat="salutMental"] .statFill {
+	background: #ff9bc4;
+}
+.channelApp [data-stat="credibilitat"] .statFill {
+	background: #ffecd2;
+}
+.channelNav {
+	display: flex;
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	justify-content: space-evenly;
+	gap: 0;
+	margin: 0 -16px 16px;
+	padding: 5px 3px;
+	background: var(--paper);
+	border-bottom: 1px solid var(--rule);
+	box-shadow: 0 5px 12px #48132f0a;
+}
+.channelNav button {
+	flex: 1;
+	position: relative;
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: 3px;
+	min-height: 52px;
+	background: none;
+	border: none;
+	font-size: clamp(10px, 2.8vw, 13px);
+	color: var(--wine);
+	padding: 2px;
+	white-space: nowrap;
+}
+.channelNav button:hover {
+	color: var(--berry);
+	background: #ffe9eb;
+	border-radius: 10px;
+}
+.channelNav :where(svg) {
+	width: 21px;
+	height: 21px;
+}
+.channelNav [data-icon="create"] {
+	color: var(--berry);
+}
+.channelNav [data-icon="create"] svg {
+	background: var(--berry);
+	color: white;
+	padding: 5px;
+	width: 34px;
+	height: 28px;
+	border-radius: 10px;
+}
+.channelNav :where(b) {
+	position: absolute;
+	top: 0;
+	left: 56%;
+	color: white;
+	background: #ba163e;
+	padding: 1px 5px;
+	border-radius: 20px;
+}
+.channelApp [data-app="create"] {
+	scroll-margin-top: 78px;
+}
+.network :is(.channelApp, .controlRoom) .dispatch {
+	background: #fff;
+	padding: 0;
+	border-radius: 16px;
+	border: 1px solid #e6c6cd;
+	overflow: hidden;
+	box-shadow: 0 4px 0 #eecad1;
+	margin: 0 0 20px;
+}
+.dispatchArt {
+	position: relative;
+	background: linear-gradient(100deg, #ffb5b1, #ff7686);
+	height: 60px;
+	display: flex;
+	align-items: center;
+}
+.dispatchArt > :where(svg) {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	height: 100%;
+}
+.dispatchArt :where(span) {
+	display: flex;
+	gap: 5px;
+	align-items: center;
+	position: relative;
+	z-index: 1;
+	font-weight: 850;
+	font-size: 13px;
+	padding-left: 16px;
+	color: var(--wine);
+}
+.dispatchCopy {
+	padding: 16px;
+}
+.network :is(.channelApp, .controlRoom) .dispatch h1 {
+	font: 900 clamp(24px, 5vw, 32px) / 1.07 var(--title);
+	color: var(--wine);
+	margin: 0 0 10px;
+	letter-spacing: -0.035em;
+}
+.dispatchCopy p {
+	margin: 0;
+	line-height: 1.45;
+}
+.challenge {
+	display: flex;
+	align-items: flex-start;
+	gap: 9px;
+	color: var(--wine);
+	border-top: 1px solid var(--rule);
+	padding-top: 12px;
+	margin-top: 14px;
+	font-size: 15px;
+}
+.challenge :where(svg) {
+	flex: none;
+	margin-top: 3px;
+	color: var(--berry);
+}
+.channelApp h2[data-app] {
+	font: 850 20px var(--title);
+	margin: 16px 0 10px;
+}
+.channelApp .option {
+	border: 1px solid #e2bdc7;
+	background: white;
+	border-radius: 12px;
+	padding: 12px;
+	box-shadow: none;
+	margin: 8px 0;
+	gap: 12px;
+	font-size: 15px;
+}
+.channelApp .option :where(b) {
+	background: #ffe1e7;
+	color: var(--wine);
+	border-radius: 9px;
+	padding: 6px 10px;
+}
+.channelApp .option[aria-pressed="true"] {
+	background: #ffe6e9;
+	border-color: var(--berry);
+	box-shadow: inset 3px 0 var(--berry);
+	color: var(--wine);
+}
+.channelApp .option[aria-pressed="true"] b {
+	background: var(--berry);
+	color: white;
+}
+.channelApp .option :where(small) {
+	color: #754055;
+}
+.channelApp .composerMedia {
+	margin-top: 18px;
+}
+.channelApp .upload {
+	border: 0;
+	background: none;
+	padding: 0;
+}
+.channelApp .feedHeading {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	overflow: hidden;
+}
+.channelApp .feedNav {
+	margin: 0 -16px;
+	padding: 0;
+	border-bottom: 1px solid var(--rule);
+}
+.network .channelApp .feedNav button {
+	flex: 1;
+	padding: 0;
+	background: none;
+	color: #744259;
+	border: 0;
+	border-radius: 0;
+	font-size: 14px;
+}
+.network .channelApp .feedNav button[aria-pressed="true"]:enabled {
+	background: none;
+	color: var(--berry);
+	box-shadow: inset 0 -3px var(--berry);
+}
+.channelApp .feedFilters {
+	font-size: 14px;
+	margin: 10px 0;
+}
+.channelApp .socialCard {
+	background: white;
+	color: var(--ink);
+	margin: 0 -16px;
+	padding: 18px 16px;
+	border: 0;
+	border-top: 1px solid var(--rule);
+	border-radius: 0;
+}
+.channelApp .socialCard :is(small, .link) {
+	color: #784157;
+}
+.channelApp .socialCard .socialCopy {
+	font-size: 16px;
+	margin: 8px 0 12px;
+}
+.channelApp .socialCard .postActions button {
+	background: #fff1f4;
+	color: var(--wine);
+	border-color: transparent;
+	min-height: 44px;
+}
+.network .channelApp .socialCard .postActions button[aria-pressed="true"] {
+	color: white;
+	background: var(--berry);
+}
+.network dialog.channelWindow {
+	width: min(94vw, 540px);
+}
+.windowBody {
+	padding: 16px;
+}
+.windowBody progress {
+	width: 100%;
+	accent-color: var(--berry);
+}
+.windowBody .quest,
+.windowBody .exactRow {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	border-bottom: 1px solid var(--rule);
+	margin: 0;
+	padding: 12px 0;
+}
+.windowBody .exactRow {
+	justify-content: space-between;
+}
+.quest :where(span) {
+	color: var(--berry);
+	font-weight: 900;
+}
+.network .testRoles nav {
+	display: block;
+}
+.network .testRoleGrid {
+	grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+}
+@media (max-width: 400px) {
+	.dispatchArt > svg {
+		height: 46px;
+	}
+	.channelApp .metricsCompact > div:is(.metricBar, .metricCount) {
+		padding-inline: 4px;
+	}
+	.channelApp .socialCard .postActions button {
+		font-size: 12px;
+		padding: 5px;
+	}
+}

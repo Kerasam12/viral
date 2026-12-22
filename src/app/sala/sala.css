@@ -301,10 +301,6 @@
 	.network .channels button {
 		flex: 1 1 36%;
 	}
-	.network :where(.upload) .channels button {
-		flex: 1;
-		font-size: 13px;
-	}
 	.network .respond button {
 		min-width: 100px;
 	}
@@ -331,17 +327,6 @@
 .network .camp .socialCard {
 	box-shadow: 0 4px 10px #133e3112;
 }
-.network .camp .channels {
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: 3px;
-	margin: 12px 0;
-}
-.network .camp .channels button {
-	font-size: clamp(10px, 2.85vw, 15px);
-	padding: 4px 0;
-	border-radius: 10px;
-}
 .network .channels button[aria-pressed="true"]:enabled {
 	background: #086348;
 	color: white;
@@ -354,9 +339,6 @@
 	.network .camp {
 		padding: 18px 12px;
 	}
-	.network .camp .channels {
-		grid-template-columns: 1fr 0.9fr 1.24fr 1.02fr 1fr;
-	}
 	.network .camp .respond button {
 		padding: 6px 3px;
 		font-size: 12px;
@@ -368,33 +350,84 @@
 	border-color: #e6a3b2;
 	background: #fff6f1;
 }
-.network .upload .channels {
-	width: 100%;
+.network .formatChoices {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	margin: 4px 0 8px;
+	gap: 8px;
+	margin: 8px 0 12px;
 }
-.network .upload .channels button {
-	border-color: #e6a3b2;
+.network .formatChoices button,
+.network .feedNav button {
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border: 1px solid #e6a3b2;
+	border-radius: 10px;
 	background: #fff;
 	color: #651638;
+	font-weight: 750;
 }
-.network .upload .channels button[aria-pressed="true"]:enabled {
-	border-color: #aa1739;
-	background: #aa1739;
-	color: white;
+.network .formatChoices button[aria-pressed="true"]:enabled,
+.network .feedNav button[aria-pressed="true"]:enabled {
+	border-color: #86183f;
+	background: #86183f;
+	color: #fff;
 }
-.network .upload .nativeCapture {
-	padding-top: 10px;
-	border-top: 1px solid #e6a3b2;
+.network .formatChoices button:disabled {
+	border-color: #d3bfc5;
+	background: #f5edef;
+	color: #61535a;
 }
-.network .upload input::file-selector-button {
-	min-height: 36px;
-	background: #ffcf36;
-	color: #351528;
-	border: 1px solid #86183f;
-	border-radius: 8px;
-	padding: 4px 8px;
+.profilePhoto input {
+	max-width: 100%;
+}
+.fileChoices {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.network .upload .fileChoice {
+	display: grid;
+	place-items: center;
+	position: relative;
+	min-height: 50px;
+	margin: 0;
+	padding: 6px 8px;
+	border: 1px solid #c97891;
+	border-radius: 10px;
+	background: #fff;
+	color: #651638;
+	text-align: center;
+	font-size: 14px;
+}
+.network .upload .fileChoice:focus-within {
+	outline: 2px solid #86183f;
+	outline-offset: 2px;
+}
+.network .upload .fileChoice input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+}
+.network .upload .fileChoice:has(input:disabled) {
+	opacity: 0.6;
+}
+.network .upload .fileChoice input:disabled {
+	cursor: default;
+}
+.network .mediaAvailability p {
+	margin: 0;
+	font-size: 14px;
+}
+.postVariants {
+	margin: 10px 0;
 }
 
 .statHistory ol {
@@ -418,13 +451,7 @@
 	margin: 12px 0;
 	background: #fff4f3;
 }
-.mediaState {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.mediaSetup svg,
-.mediaState svg {
+.mediaSetup svg {
 	flex: none;
 	color: #86183f;
 	vertical-align: middle;
@@ -503,9 +530,6 @@
 	padding: 8px 12px;
 	border-radius: 12px;
 }
-.profilePhoto input {
-	max-width: 100%;
-}
 .storyStamp {
 	display: inline-block;
 	border-radius: 7px;
@@ -519,21 +543,55 @@
 	color: white;
 	margin-inline-start: 5px;
 }
-.feedOrder {
+.network .feedHeading h1 {
+	margin: 12px 0 4px;
+}
+.feedNav {
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	flex-wrap: wrap;
 	gap: 8px;
-	font-size: 13px;
-	padding: 4px 1px;
+	padding: 8px 0;
 }
-.feedOrder :where(button) {
-	min-height: 40px;
-	color: #086348;
+.network .feed .feedNav button {
+	padding: 0 12px;
 }
-.feedOrder :where(button)[aria-pressed="true"] {
-	text-decoration: underline;
-	text-underline-offset: 3px;
+.feedFilters {
+	margin: 0 0 12px;
+}
+.feedFilters .channels {
+	margin: 8px 0;
+}
+.feedEmpty {
+	padding: 14px;
+	border: 1px dashed #aac2b7;
+	border-radius: 12px;
+}
+.socialLikes {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 8px 0;
+}
+.network .postActions {
+	gap: 6px;
+	margin: 6px 0;
+}
+.network .socialCard .postActions button {
+	justify-content: center;
+	background: #f2f6f1;
+}
+.postMore > summary,
+.commentTemplates > summary {
+	min-height: 44px;
+	align-content: center;
+}
+.postComments {
+	margin: 10px 0;
+	padding: 0 8px;
+	border-inline-start: 2px solid #c0d5c7;
+}
+.postComments .commentTemplates {
+	margin: 4px 0;
 }
 .socialCard .by :where(small) {
 	display: block;
@@ -593,6 +651,158 @@
 	padding-bottom: 5px;
 	border-bottom: 1px solid #e4d7cc;
 }
-.feedOrder {
+
+.roundActions {
+	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 12px 0;
 }
+.network .roundActions .cta {
+	width: auto;
+	margin: 0;
+}
+.roundHandoff {
+	border: 1px solid #d6abb8;
+	border-radius: 12px;
+	background: #fff3f5;
+	color: #651638;
+	padding: 12px 14px;
+	margin: 12px 0;
+}
+.network .roundHandoff p {
+	margin: 4px 0;
+}
+.roundHandoff .link {
+	display: inline-flex;
+	align-items: center;
+}
+.projectionLink {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 44px;
+	margin: 10px 0;
+	border-radius: 8px;
+	background: #86183f;
+	color: #fff;
+	font-weight: 800;
+}
+
+.shopTabLink {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	gap: 8px;
+	color: #651638;
+	font-weight: 800;
+}
+.shopBalance {
+	padding: 12px 0;
+	font-size: 1.15rem;
+}
+.shopContext {
+	margin-block: 0 8px;
+}
+.shopItems {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+	gap: 12px;
+}
+.network .shopScreen .shopItems article {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	gap: 12px;
+	background: #fffaf1;
+	border: 1px solid #deb5c2;
+	border-radius: 14px;
+	padding: 12px;
+}
+.shopArt {
+	display: grid;
+	place-items: center;
+	min-height: 75px;
+	border-radius: 8px;
+	background: #f7dce6;
+	color: #86183f;
+}
+.shopItemInfo,
+.shopInventory {
+	display: grid;
+	gap: 5px;
+}
+.network .gameWindow .windowBar button {
+	min-height: 44px;
+	background: #ffda51;
+	color: #331027;
+	border: 0;
+	border-radius: 10px;
+	padding: 0 16px;
+	font-weight: 850;
+}
+.network .shopScreen .shopItems button {
+	min-height: 44px;
+	border: 1px solid #86183f;
+	border-radius: 8px;
+	background: #86183f;
+	color: #fff;
+}
+.network .shopScreen .shopItems button:disabled {
+	background: #f1e7eb;
+	color: #61535a;
+	border-color: #cab8bf;
+}
+.shopInventory {
+	margin-top: 16px;
+}
+.shopItems .shopArt {
+	background: radial-gradient(#89194719 1px, transparent 1px) 0 0 / 10px 10px, #ffe2eb;
+	border: 2px solid #46213c;
+	border-radius: 10px;
+	padding: 8px;
+}
+.shopItems article:nth-child(3n + 2) .shopArt { background-color: #ffecad; }
+.shopItems article:nth-child(3n) .shopArt { background-color: #d3f4ee; }
+.shopArt svg { filter: drop-shadow(0 5px 0 #46213c28); }
+
+body:has(.network dialog[open]) { overflow: hidden; }
+.network dialog.gameWindow {
+	width: min(840px, 94vw);
+	max-width: 94vw;
+	max-height: 92dvh;
+	margin: auto;
+	padding: 0;
+	border-radius: 20px;
+	overscroll-behavior: contain;
+}
+.gameWindow::backdrop { background: #210f20ad; }
+.gameWindow .windowBar {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 16px;
+	background: #48132f;
+	color: white;
+}
+.network .windowBar h2 { margin: 0; color: inherit; font-size: clamp(20px, 4vw, 28px); }
+.network .gameWindow .shopScreen {
+	margin: 0;
+	padding: 16px;
+	width: 100%;
+	max-width: none;
+	border: 0;
+	box-shadow: none;
+}
+.network dialog.liveWindow[open] {
+	display: flex;
+	flex-direction: column;
+	width: 94vw;
+	height: 92dvh;
+}
+.liveWindow iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+.network .gameWindow fieldset { width: 100%; }

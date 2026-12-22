@@ -1,5 +1,7 @@
 # VIRAL! · Document de disseny del joc
 
+> [Fil de treball vigent i pendents](../PENDENTS.md) · Cinc millores acordades, criteris d’acceptació i distància respecte del pilot.
+
 > [Comparació dels 46 capítols amb el pilot](../AUDITORIA.md). Les fitxes descriuen el disseny i també contenen propostes. Consulteu l’auditoria per identificar el que funciona avui.
 
 > [Fita 10 · Arrels OS i primera partida](../FITA-10.md) · Premeu **Prova una ronda** per practicar sense publicar. Durant el joc, **Crear** porta directament a la resposta.
@@ -142,7 +144,7 @@ Les decisions confirmades tenen prioritat sobre les propostes, els exemples i le
 - **65–67.** Les compres compten per a les missions, han de deixar saldo positiu i la càmera millora només la qualitat efectiva per als likes.
 - **Economia.** Tots els canals paguen un cost cada ronda que creix amb els seguidors. Els ingressos addicionals per seguidors han de superar la despesa addicional.
 
-- **68–69.** Dificultat C. Cost de 400 € més 2 € per mil seguidors. Imprevistos i resum privat amb barres.
+- **68–69.** Dificultat C. Cost de 1.000 € més 2 € per mil seguidors. Imprevistos i resum privat amb barres.
 - **70–73.** Ofertes privades aleatòries, remunerades segons el sector i l’audiència. Dues o tres especialitzacions preferides per empresa. Tots els canals reben ofertes controvertides. Sense competència i amb acceptació ajornable.
 - **74–76.** La publicitat s’integra en la resposta global. El risc queda ocult. L’incompliment implica perdre el cobrament, credibilitat i diners. Una sola ronda per contracte.
 

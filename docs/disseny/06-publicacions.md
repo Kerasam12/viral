@@ -32,6 +32,14 @@ En una ronda activa, cada equip presenta una peça principal vinculada al dilema
 
 **Proposta tècnica.** Reservar les places principal, secundària 1 i secundària 2 al servidor per evitar duplicats entre mòbils. Una col·laboració consumeix una plaça de cada canal. Una història caducada desapareix del mur, però se’n conserva el registre de puntuació. Una republicació enllaça l’original i no en duplica els likes acumulats.
 
+## Text, foto o vídeo a cada ronda
+
+Durant cada ronda activa, **Crear** mostra **Text**, **Foto** i **Vídeo** al mateix nivell a l’editor de la principal i de les secundàries. El format suggerit per la carta identifica la bonificació, quan n’hi ha. Els encàrrecs de recuperació i els patrocinis acceptats continuen indicant el requisit propi i l’alternativa escrita aplicable.
+
+El cap habilita els adjunts una vegada per sala amb l’autorització del cau. A partir d’aquí, es poden fer servir cada ronda sense demanar permís de nou. En una sala de text, els controls indiquen que els adjunts estan desactivats i el text continua disponible. Mantenir els límits vigents, permetre triar fitxer o càmera, mostrar una previsualització i diferenciar **Pujant**, **Rebut** i **Error**. Conservar el text i la tria si es canvia de format o falla una pujada. El fitxer portàtil conserva el flux escrit.
+
+Acceptació amb el mode de prova: enviar text, fotografia i vídeo en rondes diferents i una peça secundària amb adjunt. Comprovar el rebut després de reconnectar i que es pot completar la ronda amb text si una càrrega falla.
+
 ### Vídeos especials acordats
 
 - Crisi de confiança. Cal un vídeo de disculpa pública i una donació del 50% dels diners del joc.

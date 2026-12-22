@@ -1,0 +1,566 @@
+/* Panell dels caps */
+.network.staffApp > header {
+	max-width: 980px;
+}
+.staffApp .controlRoom {
+	--edge: clamp(12px, 2vw, 22px);
+	padding: 0 var(--edge) 32px;
+	border: none;
+	border-radius: 0;
+	box-shadow: 0 12px 40px #49152f16;
+	background: var(--paper);
+	font-size: 16px;
+}
+.staffIdentity,
+.staffNav,
+.controlRoom .topMetrics {
+	margin-inline: calc(-1 * var(--edge));
+}
+.staffIdentity {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px var(--edge);
+	gap: 8px;
+	background: var(--wine);
+	color: var(--paper);
+	border-top: 1px solid #ffffff26;
+	font-size: 14px;
+	font-weight: 750;
+}
+.staffIdentity .kicker {
+	color: #ffd2dd;
+	line-height: 1.2;
+	max-width: 45%;
+	overflow-wrap: anywhere;
+}
+.staffIdentity b {
+	color: var(--gold);
+	letter-spacing: 0.1em;
+}
+.staffNav {
+	background: var(--paper);
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	justify-content: space-evenly;
+	gap: 0;
+	padding: 5px 0;
+	border-bottom: 1px solid var(--rule);
+}
+.staffNav :is(a, button) {
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	border: 0;
+	background: none;
+	text-decoration: none;
+	color: var(--wine);
+	font-size: clamp(11px, 2.7vw, 14px);
+	font-weight: 800;
+	gap: 4px;
+	padding: 4px;
+	min-height: 50px;
+	flex: auto;
+}
+.staffNav :where(svg) {
+	width: 21px;
+	height: 21px;
+}
+.staffNav button {
+	color: var(--berry);
+}
+.staffNav :is(a, button):hover {
+	background: #ffe5ec;
+	border-radius: 10px;
+}
+.controlRoom :is(#marcador, #controls-ronda, #team-list, #review-queue) {
+	scroll-margin-top: 74px;
+}
+.staffApp .controlRoom .topMetrics {
+	background: var(--wine);
+	padding: 14px var(--edge) 18px;
+	color: var(--paper);
+	border: 0;
+	border-radius: 0;
+	margin-block: 0 14px;
+}
+.controlRoom .topMetrics .spread {
+	margin: 0 0 12px;
+}
+.controlRoom .topMetrics h2 {
+	font: 850 20px var(--title);
+	color: inherit;
+	margin: 0;
+}
+.controlRoom .topMetrics .spread small {
+	color: var(--gold);
+	font-weight: 800;
+}
+.controlRoom .teamMetrics {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px), 1fr));
+	gap: 8px;
+}
+.controlRoom .teamMetrics article {
+	background: #ffffff0b;
+	border: 1px solid #ffffff24;
+	border-radius: 14px;
+	padding: 10px;
+}
+.controlRoom .channelProfile .gameAvatar,
+.controlRoom .reviewBy .gameAvatar {
+	border-radius: 50%;
+	border: 2px solid var(--gold);
+}
+.controlRoom .teamMetrics .channelProfile > :where(div) {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.controlRoom .teamMetrics .channelProfile small {
+	color: #ffcbda;
+}
+.controlRoom .teamMetrics .metricsCompact {
+	grid-template-columns: 1.12fr 0.86fr 1.18fr 1.05fr 0.8fr;
+	gap: 5px;
+}
+.controlRoom .metricsCompact > :is(.metricCount, .metricBar) {
+	background: none;
+	padding: 2px 0;
+}
+.controlRoom .metricsCompact :is(.metricCount, .metricBar) b {
+	color: var(--paper);
+	font: 800 clamp(14px, 3.8vw, 19px) var(--title);
+	gap: 2px;
+}
+.controlRoom .metricsCompact .metricCount b {
+	color: var(--gold);
+}
+.controlRoom .metricsCompact > div > :where(small) {
+	color: #ffdae6;
+	font-size: clamp(10px, 2.65vw, 12px);
+}
+.controlRoom .statTrack {
+	height: 7px;
+	background: #ffffff30;
+	border-radius: 2px;
+}
+.controlRoom .statFill {
+	background: var(--gold);
+}
+.controlRoom [data-stat="polemica"] .statFill {
+	background: #ff5464;
+}
+.controlRoom .director {
+	margin: 12px 0;
+}
+.controlRoom .opsGuide {
+	background: #ffe0e4;
+	color: var(--wine);
+	margin: 0 0 8px;
+	padding: 12px;
+	border-radius: 12px;
+}
+.controlRoom .opsGuide button {
+	background: white;
+	color: var(--berry);
+	border: 1px solid #e8adbf;
+}
+.controlRoom .opsTime {
+	font-style: normal;
+	font-size: 17px;
+	font-weight: 850;
+	color: var(--wine);
+	background: var(--gold);
+	border: none;
+}
+.controlRoom .roundButtons {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+}
+.controlRoom .roundButtons .tabs {
+	margin: 0;
+	flex: 1 1 200px;
+	gap: 8px;
+}
+.controlRoom .roundButtons .tabs button {
+	background: white;
+	color: var(--wine);
+	border: 1px solid #dbb2bf;
+}
+.controlRoom .cta,
+.controlRoom .roundButtons .cta {
+	margin: 10px 0;
+	background: var(--berry);
+	color: white;
+	box-shadow: none;
+	border: 0;
+	border-radius: 12px;
+	font-size: 16px;
+}
+.controlRoom .roundButtons .cta {
+	margin: 0;
+	flex: 1 1 200px;
+}
+.controlRoom .ops > div {
+	background: white;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	color: var(--wine);
+	gap: 4px;
+}
+.controlRoom .ops > div:last-child {
+	color: var(--gold);
+	background: var(--wine);
+}
+.controlRoom .ops > div :where(svg) {
+	width: 19px;
+	height: 19px;
+}
+.controlRoom .ops :where(small) {
+	font-size: 13px;
+}
+.controlRoom .desk,
+.controlRoom .mediaSetup,
+.controlRoom .giftPanel,
+.controlRoom .teams > article,
+.controlRoom .post {
+	border: 1px solid var(--rule);
+	border-radius: 14px;
+	background: white;
+	padding: 12px;
+	color: var(--wine);
+}
+.controlRoom .desk summary {
+	min-height: 40px;
+}
+.controlRoom .post {
+	margin: 14px 0;
+	box-shadow: 0 4px #efd1d5;
+}
+.reviewBy {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.staffApp .controlRoom .grades button {
+	border: 1px solid #ddafbc;
+	background: #fff2f5;
+	color: var(--wine);
+	border-radius: 12px;
+	box-shadow: none;
+}
+.controlRoom .grades button:hover:enabled {
+	background: var(--gold);
+}
+.controlRoom .join {
+	border: 1px solid var(--rule);
+	border-radius: 16px;
+}
+@media (max-width: 410px) {
+	.controlRoom .metricsCompact .metricCount :where(svg) {
+		display: none;
+	}
+	.controlRoom .teamMetrics article {
+		padding: 8px;
+	}
+	.controlRoom .ops b {
+		font-size: 14px;
+	}
+}
+
+/* Emissió pública */
+.network .television {
+	background:
+		radial-gradient(ellipse at 15% 65%, #75183e, transparent 58%), var(--wine);
+	padding: 2vh 2vw;
+	gap: 1.8vh;
+}
+.network .television .tvTop b {
+	background: none;
+	padding: 0;
+	box-shadow: none;
+	color: var(--paper);
+	letter-spacing: -0.03em;
+}
+.tvTop b :where(svg) {
+	color: var(--gold);
+	width: 1.2em;
+	height: 1.2em;
+}
+.television .tvFullscreen {
+	background: #ffffff0e;
+	color: var(--paper);
+	border: 1px solid #ffffff55;
+	border-radius: 12px;
+}
+.television .tvFocus {
+	background: linear-gradient(155deg, #8e204b, #45132e);
+	border-color: #ffffff30;
+	padding: 2vh 1.4vw;
+}
+.tvScenery {
+	background: linear-gradient(105deg, #ffbac0, #ff778a);
+	width: 100%;
+	height: clamp(48px, 10vh, 140px);
+	position: absolute;
+	top: 0;
+	left: 0;
+	overflow: hidden;
+}
+.tvScenery svg {
+	height: 100%;
+	float: right;
+}
+.television .tvFocus[data-scenic="true"] {
+	padding-top: calc(10vh + 14px);
+}
+.television .tvLegend {
+	background: var(--gold);
+	padding-block: 1.15vh;
+	color: var(--wine);
+}
+.television .tvTableHead {
+	background: var(--wine);
+	color: var(--paper);
+}
+.television .tvTableHead svg {
+	color: var(--gold);
+}
+.television .tvTable {
+	--team-columns: minmax(0, 1.82fr) repeat(5, minmax(0, 1fr));
+	--board-padding: clamp(9px, 1vw, 22px);
+}
+.television .tvTeamName {
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.6vw;
+	align-items: center;
+}
+.television .tvTeamName .gameAvatar {
+	grid-row: span 2;
+	width: clamp(26px, 4.6vh, 52px);
+	height: clamp(26px, 4.6vh, 52px);
+	border: 2px solid #ffd45b;
+	border-radius: 50%;
+	overflow: hidden;
+}
+.tvTeamName .gameAvatar :where(svg) {
+	width: 65%;
+	height: 65%;
+}
+.network .television .tvTeamName b {
+	font-size: clamp(13px, 1.56vw, 34px);
+}
+.television .tvMetric {
+	--bar: #8d2350;
+}
+.television [data-metric="popularitat"] {
+	--bar: #e89815;
+}
+.television [data-metric="polemica"] {
+	--bar: #ee354a;
+}
+.television [data-metric="premis"] {
+	--bar: #ffca28;
+}
+.television .tvMetric meter {
+	border: 1px solid #68304a80;
+	border-radius: 4px;
+	background-color: #f0dfe4;
+}
+.television .tvTeam.onAir {
+	--team-row: #ffefb5;
+	box-shadow: inset 5px 0 var(--berry);
+}
+.television .tvFoot b:first-child {
+	background: #b61340;
+	border-radius: 100px;
+}
+@media (max-width: 1080px) and (min-width: 721px) {
+	.television .tvTeamName .gameAvatar {
+		display: none;
+	}
+	.television .tvTeamName {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 720px) {
+	.tvScenery {
+		display: none;
+	}
+	.television .tvFocus[data-scenic="true"] {
+		padding: 8px;
+	}
+	.television .tvTeamName {
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 8px;
+	}
+	.network .television .tvTop b {
+		font-size: 14px;
+	}
+	.television .tvFoot {
+		gap: 4px;
+	}
+	.television .tvPresence {
+		flex-shrink: 1;
+	}
+}
+
+.controlRoom .opsGuide {
+	animation: none;
+}
+.staffApp > :is([role="status"], [role="alert"]) {
+	z-index: 6;
+}
+@media (min-width: 721px) {
+	.television .tvFoot > span:not(.tvPresence) {
+		white-space: normal;
+		line-height: 1.2;
+		font-size: clamp(12px, 1.08vw, 24px);
+		letter-spacing: 0;
+		text-align: center;
+		text-wrap: balance;
+	}
+	.television .tvFoot .tvPresence {
+		font-size: clamp(11px, 1vw, 22px);
+		letter-spacing: 0;
+	}
+}
+
+.television .tvMetric {
+	container-type: inline-size;
+}
+.tvReading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2px;
+	font-variant-numeric: tabular-nums;
+}
+.tvReading:has(.tvChange) strong {
+	font-size: min(2.9vh, 17cqw);
+	letter-spacing: -0.03em;
+}
+.tvChange {
+	display: inline-block;
+	font-size: min(2.1vh, 13cqw);
+	line-height: 1.2;
+	font-weight: 900;
+	letter-spacing: -0.025em;
+	white-space: nowrap;
+	padding: 0.1em 0.3em;
+	border-radius: 0.4em;
+	background: #eee5e9;
+	color: #645263;
+}
+.tvChange[data-direction="1"] {
+	background: #d7f4e3;
+	color: #075336;
+}
+.tvChange[data-direction="-1"] {
+	background: #ffdae0;
+	color: #9b1231;
+}
+.tvLegend .tvBalance {
+	letter-spacing: 0;
+	font-size: clamp(11px, 1.3vw, 26px);
+}
+@media (max-width: 720px) {
+	.tvReading:has(.tvChange) {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.tvReading:has(.tvChange) strong {
+		font-size: clamp(12px, 20cqw, 17px);
+	}
+	.tvChange {
+		font-size: clamp(11px, 17cqw, 14px);
+	}
+	.network .television .tvTable:has(.tvChange) .tvTeam {
+		min-height: 118px;
+	}
+	.tvLegend:has(.tvBalance) span:last-child {
+		display: none;
+	}
+}
+
+/* El canvi ocupa una línia pròpia, independent de la llargada del total. */
+.television .tvReading:has(.tvChange) {
+	display: grid;
+	justify-content: start;
+	justify-items: start;
+	gap: clamp(2px, 0.4vh, 6px);
+}
+.television .tvReading:has(.tvChange) strong {
+	font-size: min(3.2vh, 21cqw);
+	letter-spacing: 0;
+}
+.television .tvChange {
+	font-size: min(2.15vh, 16cqw);
+	padding: 0.08em 0.45em;
+	letter-spacing: 0;
+}
+.tvTable:has(.tvChange) .tvMetric {
+	gap: clamp(3px, 0.55vh, 7px);
+}
+@media (min-width: 721px) {
+	.television .tvTable[data-dense="true"]:has(.tvChange) .tvMetric {
+		--height: clamp(8px, 1.35vh, 18px);
+		gap: 0.35vh;
+	}
+	.tvTable[data-dense="true"] .tvReading:has(.tvChange) {
+		gap: 0.2vh;
+	}
+	.tvTable[data-dense="true"] .tvReading:has(.tvChange) strong {
+		font-size: min(2.45vh, 20cqw);
+	}
+	.tvTable[data-dense="true"] .tvChange {
+		font-size: min(1.95vh, 16cqw);
+		line-height: 1.04;
+	}
+}
+@media (max-width: 720px) {
+	.television .tvReading:has(.tvChange) strong {
+		font-size: clamp(12px, 20cqw, 17px);
+	}
+	.television .tvChange {
+		font-size: clamp(11px, 17cqw, 14px);
+	}
+}
+.network .topMetrics .statFill {
+	transition: none;
+}
+.network .topMetrics .metricsCompact > div > :is(.up, .down) {
+	display: table;
+	padding: 2px 5px;
+	margin-top: 6px;
+	border-radius: 5px;
+	font-weight: 850;
+	font-size: clamp(11px, 2.9vw, 14px);
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: #075336;
+	background: #d7f4e3;
+}
+.network .topMetrics .metricsCompact > div > .down {
+	color: #9b1231;
+	background: #ffdae0;
+}
+.network .topMetrics .metricsCompact > div > b {
+	margin-block: 3px;
+}
+.network .topMetrics .metricsCompact .statTrack {
+	margin-top: 5px;
+}
+@media (max-width: 480px) {
+	.network .topMetrics .metricsCompact .metricCount b svg {
+		display: none;
+	}
+}
+.television .tvTable .tvMetric:not(:has(meter)) {
+	align-content: center;
+}

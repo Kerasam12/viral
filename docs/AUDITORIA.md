@@ -1,5 +1,7 @@
 # VIRAL! · Auditoria després de la fita 10
 
+> [Revisió actualitzada del pilot](PENDENTS.md) · Consulteu-la per als pendents vigents. La comparació de la fita 10 es conserva més avall.
+
 > Informe històric de la fita 10. Les correccions i les decisions posteriors es documenten a la [fita 11](FITA-11.md).
 
 21 de desembre de 2026 · [Casos reproduïbles i proves](AUDITORIA-CASOS.md) · [Disseny original](disseny/README.md) · [Guia del pilot](GUIA-RAPIDA.md)

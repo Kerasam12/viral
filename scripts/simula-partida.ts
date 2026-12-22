@@ -16,7 +16,7 @@ const random = () => {
 	n = (Math.imul(n, 1664525) + 1013904223) >>> 0;
 	return n / 4294967296;
 };
-const runs = 100,
+const runs = process.argv.includes("--economia") ? 2000 : 100,
 	teams = 8,
 	dist = Array(11).fill(0),
 	missions = Array(6).fill(0);
@@ -27,6 +27,9 @@ let gifts = 0,
 	letters = 0,
 	contracts = 0,
 	ties = 0;
+const noCampaigns = process.argv.includes("--sense-campanyes");
+const balances = Array.from({ length: 6 }, () => ({ sum: 0, zeros: 0 }));
+let everZero = 0;
 for (let m = 0; m < runs; m++) {
 	let g: Game = createGame(
 		Array.from({ length: teams }, (_, i) => ({
@@ -37,6 +40,7 @@ for (let m = 0; m < runs; m++) {
 		random,
 		true,
 	);
+	const reachedZero = new Set<number>();
 	for (let r = 0; r < 6; r++) {
 		const season = g.season;
 		assert.ok(season);
@@ -56,7 +60,7 @@ for (let m = 0; m < runs; m++) {
 				);
 			const o = choices(g, i);
 			const offer =
-				!a.crisis && random() < 0.6
+				!a.crisis && random() < 0.6 && !noCampaigns
 					? a.offers.find((x) => x.estat === "pendent")
 					: undefined;
 			const skip = quiet || (!a.crisis && !offer && random() < 0.05);
@@ -94,8 +98,16 @@ for (let m = 0; m < runs; m++) {
 			);
 			assert.equal(t.done.length, new Set(t.done).size);
 		}
+		g.teams.forEach((team, index) => {
+			balances[r].sum += Math.round(team.stats.diners * 100);
+			if (team.stats.diners === 0) {
+				balances[r].zeros++;
+				reachedZero.add(index);
+			}
+		});
 		g = advance(g, { type: "next" }, g.revision);
 	}
+	everZero += reachedZero.size;
 	assert.equal(g.phase, "gala");
 	assert.equal(new Set(g.deck).size, 6);
 	g = advance(
@@ -141,5 +153,18 @@ El motor resol les sis rondes i la gala. G14 obre la partida. Es tria uniformeme
 
 És una prova del motor amb decisions inventades. No mesura la dificultat percebuda, el temps dels caps ni el comportament del Wi-Fi. El simulador antic d’objectes parteix d’oportunitats prefixades i no és directament comparable.
 `;
-writeFileSync("docs/SIMULACIO-PARTIDA.md", report);
-console.log(report);
+if (process.argv.includes("--economia")) {
+	const count = runs * teams;
+	console.table(
+		balances.map(({ sum, zeros }, index) => ({
+			ronda: index + 1,
+			mitjana: sum / (100 * count),
+			zeros,
+			percent: (100 * zeros) / count,
+		})),
+	);
+	console.log({ count, everZero, contracts });
+} else {
+	writeFileSync("docs/SIMULACIO-PARTIDA.md", report);
+	console.log(report);
+}

@@ -23,6 +23,18 @@ Durant els quatre minuts de creació no s’introdueixen girs inesperats. El cap
 
 Proposta tècnica: en arribar a 00:00, bloquejar canvis de decisió i conservar l’últim esborrany rebut. Deixar acabar les càrregues iniciades a temps. Una reconnexió recupera l’hora límit comuna. El cap pot registrar una resposta presencial si falla la xarxa.
 
+## Què veu l’equip entre rondes
+
+El pilot mostra **Pas següent** amb un missatge que distingeix enviament rebut, càrrega pendent, descans i tancament sense peça. Quan el cap resol, l’equip veu l’accés al mur i un avís de qui obre la ronda següent o la gala. Els detalls de la classificació i les preguntes de debat queden plegats. Els caps tenen **Ronda següent** o **Obre la gala** al capdamunt del panell quan el mur ja és obert.
+
+## Els participants avancen durant la revisió · propera iteració
+
+Quan el principal confirma que ha acabat d’enviar o que l’equip descansa, el mòbil passa a **Ronda enviada** i proposa l’acció següent. Quan acaba el temps de creació, tots els equips poden entrar al **Debat** de la ronda mentre els caps revisen les peces. El debat pot mostrar la pregunta, el mur de peces que ja es poden veure segons la moderació i, si escau, un esborrany de preparació de la ronda següent. Els equips que encara tenen una pujada confirmada veuen el rebut pendent i el marge vigent. Les peces retirades i els esborranys privats queden fora de la vista d’altres equips.
+
+La nota i el marcador de la ronda anterior es consoliden quan hi ha les dues valoracions de cada peça visible. Les reaccions que puntuen es tanquen abans de consolidar els resultats. El cap obre l’enviament puntuable del torn següent quan els resultats i les conseqüències ja estan aplicats. Fins llavors, la preparació només desa l’esborrany i permet debatre, sense activar cap tria, patrocini, compra o punt de la ronda següent. La darrera ronda porta al resum de la partida. El cap conserva pausa i reobertura.
+
+Si coincideixen un debat i una cua de notes, ArrelsLive identifica la ronda de cada activitat i els caps continuen al mateix panell. Prova a dos equips i dos caps: un equip avança mentre encara queda una nota, un altre espera un rebut, es talla la connexió i es reprèn, i la liquidació s’aplica una sola vegada.
+
 ## Proposta per al primer pilot
 
 Proposem 75 minuts i 6 rondes. Reservar 8 minuts per a la sala, 9 per ronda i 13 per a la gala final i el debat. Dels 9 minuts de cada ronda, 4 són de creació i 5 es reparteixen entre la resta de fases. Els caps poden ajustar la durada i el nombre de rondes abans de començar.

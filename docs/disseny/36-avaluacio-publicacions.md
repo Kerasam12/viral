@@ -6,6 +6,8 @@
 
 [Índex](README.md) · [Panell dels caps](22-panell-caps.md) · [Missions](08-avaluacio.md) · [Fórmules](15-formules.md)
 
+El [recorregut previst de les rondes](02-rondes.md) permet continuar el debat i preparar la fase següent mentre els caps puntuen. La cua de cada cap conserva la ronda de la peça. Durant el pilot actual, els equips accedeixen al mur quan els caps han completat i resolt la revisió.
+
 ## Què fa cada cap · 181–185 i 190
 
 Obre la peça amb el nom de l’equip, el personatge, l’encàrrec i l’opció triada. Tria **una nota entera de l’1 al 10**, marca de zero a tres etiquetes opcionals i confirma. La peça següent s’obre directament. No hi ha cap camp de comentari. La publicació al mur és independent de l’avaluació.

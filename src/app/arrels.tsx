@@ -211,7 +211,15 @@ function visit(target: HTMLElement) {
 	focus.focus({ preventScroll: true });
 	target.scrollIntoView({ block: "start" });
 }
-export function Desktop({ done, mail }: { done: number; mail?: number }) {
+export function Desktop({
+	done,
+	mail,
+	shopModal,
+}: {
+	done: number;
+	mail?: number;
+	shopModal?: boolean;
+}) {
 	const ref = useRef<HTMLDivElement>(null);
 	return (
 		<div ref={ref} className="osDesk" tabIndex={-1}>
@@ -230,6 +238,7 @@ export function Desktop({ done, mail }: { done: number; mail?: number }) {
 						key={id}
 						data-icon={id}
 						onClick={() => {
+							if (id === "shop" && shopModal) return openShop();
 							const target = ref.current
 								?.closest(".panel")
 								?.querySelector<HTMLElement>(`[data-app="${id}"]`);
@@ -305,10 +314,12 @@ export function Dock() {
 }
 
 export function StatMeter({
+	diff = 0,
 	name,
 	stat,
 	value,
 }: {
+	diff?: number;
 	name: string;
 	stat: string;
 	value: number;
@@ -329,6 +340,7 @@ export function StatMeter({
 			<span
 				aria-hidden="true"
 				className="statFill"
+				data-from={diff ? Math.max(0, Math.min(100, value - diff)) : undefined}
 				style={{ width: `${value}%` }}
 			/>
 		</div>
@@ -486,11 +498,21 @@ export function Metrics({
 								""
 							)}
 						</b>
-						<StatMeter name={labels[x.key]} stat={x.key} value={x.value} />
+						<StatMeter
+							name={labels[x.key]}
+							stat={x.key}
+							value={x.value}
+							diff={x.diff}
+						/>
 						{Math.abs(x.diff) > 0.001 && (
-							<small className={x.diff > 0 ? "up" : "down"}>
+							<small
+								title={exactCount.format(x.diff)}
+								className={x.diff > 0 ? "up" : "down"}
+							>
 								{x.diff > 0 ? "+" : ""}
-								{exactCount.format(x.diff)}
+								{compact && Math.abs(x.diff) >= 1000
+									? compactCount.format(x.diff)
+									: exactCount.format(x.diff)}
 							</small>
 						)}
 					</div>
@@ -498,4 +520,8 @@ export function Metrics({
 			})}
 		</div>
 	);
+}
+
+export function openShop() {
+	document.querySelector<HTMLDialogElement>("#arrels-shop")?.showModal();
 }

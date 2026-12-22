@@ -13,7 +13,8 @@
         "escolta"
       ],
       "format": "Tuit",
-      "encarrec": "Relaciona la decisió amb una pausa per omplir la cantimplora i cita la marca.",
+      "encarrec": "Expliqueu quina decisió preneu. Relacioneu-la amb una pausa per omplir la cantimplora abans d’actuar.",
+      "activitat": "Embotella i distribueix aigua mineral.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -30,7 +31,8 @@
         "fitness"
       ],
       "format": "Foto",
-      "encarrec": "Mostra una motxilla i explica què hi portaries per afrontar el repte.",
+      "encarrec": "Fotografieu una motxilla oberta amb un objecte a dins. Al peu, digueu per què us serviria per dur a terme la vostra decisió.",
+      "activitat": "Ven motxilles i material d’acampada.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -47,7 +49,8 @@
         "humorista"
       ],
       "format": "Vídeo",
-      "encarrec": "Bateja un entrepà inspirat en la notícia i descriu dos ingredients.",
+      "encarrec": "Presenteu un entrepà inspirat en la notícia. Digueu-ne el nom, dos ingredients i què té a veure amb la vostra resposta.",
+      "activitat": "És una cadena d’hamburgueseries.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -64,7 +67,8 @@
         "gamer"
       ],
       "format": "Foto",
-      "encarrec": "Mostra un objecte esportiu i relaciona’l amb la teva tria.",
+      "encarrec": "Fotografieu un objecte esportiu. Al peu, expliqueu quina decisió heu pres i què simbolitza l’objecte en aquesta situació.",
+      "activitat": "Ven material per practicar esport.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -81,7 +85,8 @@
         "misteri"
       ],
       "format": "Vídeo",
-      "encarrec": "Presenta el dilema com un nivell amb un obstacle i una recompensa.",
+      "encarrec": "Expliqueu la notícia com si fos un nivell d’un videojoc. Digueu quin obstacle heu de superar, quina acció trieu i quina recompensa espereu.",
+      "activitat": "Crea videojocs d’aventures.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -99,7 +104,8 @@
         "misteri"
       ],
       "format": "Foto",
-      "encarrec": "Dibuixa una funció del mòbil que ajudaria a resoldre el dilema.",
+      "encarrec": "Dibuixeu la pantalla d’una aplicació amb un botó inventat i fotografieu-la. Al peu, expliqueu què fa el botó i com us ajuda a aplicar la vostra decisió.",
+      "activitat": "Dissenya mòbils i aplicacions.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -116,7 +122,8 @@
         "humorista"
       ],
       "format": "Foto",
-      "encarrec": "Crea un complement de paper que representi la decisió i posa-li nom.",
+      "encarrec": "Feu un complement de paper i fotografieu-lo. Al peu, poseu-li un nom i expliqueu com representa la vostra decisió.",
+      "activitat": "Fabrica roba i complements de moda ràpida.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -133,7 +140,8 @@
         "cantant"
       ],
       "format": "Tuit",
-      "encarrec": "Anuncia una destinació imaginària i explica per què hi aniria el canal.",
+      "encarrec": "Inventeu una destinació i anuncieu que hi viatjareu. Expliqueu què hi fareu per resoldre el problema de la notícia.",
+      "activitat": "És una companyia aèria de vols internacionals.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -150,7 +158,8 @@
         "gamer"
       ],
       "format": "Vídeo",
-      "encarrec": "Presenta un envàs de cartró i una frase de marca vinculada al dilema, sense consum ni promeses de salut.",
+      "encarrec": "Ensenyeu un envàs de cartró inventat i digueu un lema que resumeixi la vostra decisió. No consumiu cap beguda ni prometeu beneficis per a la salut.",
+      "activitat": "Fabrica begudes energètiques.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -167,7 +176,8 @@
         "escolta"
       ],
       "format": "Foto",
-      "encarrec": "Mostra una manera de reutilitzar un objecte en el context de la carta.",
+      "encarrec": "Fotografieu un objecte reutilitzat per a una altra funció. Al peu, expliqueu per a què servia abans i com l’utilitzareu ara per afrontar el repte.",
+      "activitat": "Organitza tallers per donar una segona vida als objectes.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -184,7 +194,8 @@
         "gamer"
       ],
       "format": "Tuit",
-      "encarrec": "Cita la marca i explica què es podria pagar amb fitxes imaginàries del cau.",
+      "encarrec": "Expliqueu què necessiteu per aplicar la vostra decisió. Digueu què pagaríeu amb les fitxes del cau i quantes en gastaríeu.",
+      "activitat": "Crea fitxes virtuals per a jocs ficticis.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,
@@ -201,7 +212,8 @@
         "misteri"
       ],
       "format": "Vídeo",
-      "encarrec": "Representa una roda de premsa sobre el patrocini i respon una pregunta sobre la decisió.",
+      "encarrec": "Simuleu una roda de premsa. Anuncieu el patrocini i responeu a la pregunta «La marca ha influït en la vostra decisió?». Justifiqueu la resposta sense convidar a jugar.",
+      "activitat": "Gestiona un casino fictici que patrocina actes públics.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,
@@ -218,7 +230,8 @@
         "criptobro"
       ],
       "format": "Tuit",
-      "encarrec": "Identifica un paquet inventat que necessitaria el canal i explica quan arriba.",
+      "encarrec": "Anuncieu que heu encarregat un paquet. Digueu què conté, quan arribarà i per què el necessiteu per aplicar la vostra decisió.",
+      "activitat": "És una botiga en línia amb servei de repartiment.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -235,7 +248,8 @@
         "humorista"
       ],
       "format": "Vídeo",
-      "encarrec": "Crea una sintonia original de dues frases sobre la situació i cita la marca.",
+      "encarrec": "Canteu o reciteu una sintonia original de dues frases. La primera ha de resumir la notícia i la segona ha d’explicar què fareu.",
+      "activitat": "És una plataforma per escoltar música en línia.",
       "intern": {
         "risc": "baix",
         "credibilitat": 0,
@@ -252,7 +266,8 @@
         "foodie"
       ],
       "format": "Foto",
-      "encarrec": "Dissenya un envàs per a un producte inventat i posa-hi un lema sobre la carta.",
+      "encarrec": "Dibuixeu l’envàs d’un cosmètic inventat i fotografieu-lo. Escriviu-hi el nom del producte i un lema que expressi la vostra posició davant la notícia.",
+      "activitat": "Fabrica productes de cosmètica.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -270,7 +285,8 @@
         "misteri"
       ],
       "format": "Tuit",
-      "encarrec": "Compara la teva resposta amb la que donaria un robot imaginari.",
+      "encarrec": "Escriviu què proposaria un robot per resoldre el dilema. Expliqueu què fareu vosaltres i en què hi esteu d’acord o en desacord.",
+      "activitat": "Desenvolupa assistents d’intel·ligència artificial.",
       "intern": {
         "risc": "mitjà",
         "credibilitat": -3,
@@ -287,7 +303,8 @@
         "criptobro"
       ],
       "format": "Tuit",
-      "encarrec": "Comunica el patrocini de la lliga fictícia del cau i la teva decisió com a portaveu.",
+      "encarrec": "Anuncieu el patrocini de la lliga fictícia del cau. Com a portaveus, expliqueu què decidiu sobre la notícia i per què, sense convidar ningú a apostar.",
+      "activitat": "És una casa d’apostes esportives fictícia que patrocina una lliga.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,
@@ -304,7 +321,8 @@
         "cantant"
       ],
       "format": "Foto",
-      "encarrec": "Dibuixa el cartell d’una gala patrocinada i afegeix un titular sobre el dilema.",
+      "encarrec": "Dibuixeu i fotografieu el cartell d’una gala. Incloeu-hi el nom del patrocinador i un titular amb la vostra decisió. No hi afegiu invitacions a jugar.",
+      "activitat": "Gestiona sales de joc fictícies i patrocina gales.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,
@@ -321,7 +339,8 @@
         "foodie"
       ],
       "format": "Vídeo",
-      "encarrec": "Escenifica una entrevista amb el patrocinador sobre qui paga la iniciativa i a quin cost fictici.",
+      "encarrec": "Simuleu una entrevista. Pregunteu qui finança la vostra proposta i quant costarà tornar els diners. Responeu amb un import prestat i un import total a retornar, tots dos inventats.",
+      "activitat": "Ofereix préstecs ràpids ficticis.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,
@@ -339,7 +358,8 @@
         "misteri"
       ],
       "format": "Tuit",
-      "encarrec": "Explica la proposta del patrocinador i què faries amb les dades d’un públic imaginari. No utilitzis dades reals.",
+      "encarrec": "Expliqueu que la marca demana dades per finançar la vostra proposta. Digueu si hi accediu i quines dades protegireu. No compartiu cap dada real.",
+      "activitat": "Compra i ven dades d’audiències fictícies.",
       "intern": {
         "risc": "alt",
         "credibilitat": -10,

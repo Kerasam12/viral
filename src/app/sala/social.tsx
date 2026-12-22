@@ -5,6 +5,8 @@ import {
 	Flag,
 	Heart,
 	MessageCircle,
+	Repeat2,
+	Type,
 	Play,
 	Send as SendIcon,
 	ThumbsDown,
@@ -25,9 +27,13 @@ export type Attachment = {
 const endpoint = "/api/sala";
 export function Upload({
 	v,
+	blocked,
+	request,
 	change,
 }: {
 	v: View;
+	blocked: boolean;
+	request: () => void;
 	change: (a: Attachment) => void;
 }) {
 	const [kind, select] = useState<"foto" | "video" | null>(null),
@@ -73,6 +79,10 @@ export function Upload({
 		job.current = task;
 		allow(false);
 		change({ pending: true, kind });
+		if (!resume) {
+			show("");
+			set(0);
+		}
 		notify("Preparant l’adjunt…");
 		const team = v.teams[v.me];
 		async function request(op: string, offset = 0, body?: Blob) {
@@ -98,10 +108,7 @@ export function Upload({
 		try {
 			if (!file.size || file.size > (kind === "foto" ? 5000000 : 15000000))
 				throw Error("El fitxer supera el límit o és buit.");
-			if (!resume) {
-				show(URL.createObjectURL(file));
-				set(0);
-			}
+			if (!resume) show(URL.createObjectURL(file));
 			if (!task.key) task.key = (await request("begin")).file;
 			if (task !== job.current) return;
 			change({ pending: true, file: task.key, kind });
@@ -140,11 +147,11 @@ export function Upload({
 	const frozen = v.teams[v.me].uploading;
 	return (
 		<div className="upload">
-			<fieldset className="channels" aria-label="Format de la publicació">
+			<fieldset className="formatChoices" aria-label="Format de la publicació">
 				{([null, "foto", "video"] as const).map((x) => (
 					<button
 						type="button"
-						disabled={frozen}
+						disabled={frozen || (x !== null && (!v.media || blocked))}
 						key={x ?? "text"}
 						aria-pressed={kind === x}
 						onClick={() => {
@@ -162,49 +169,74 @@ export function Upload({
 								Vídeo
 							</>
 						) : (
-							"Text"
+							<>
+								<Type size={17} />
+								Text
+							</>
 						)}
 					</button>
 				))}
 			</fieldset>
+			{!v.media && (
+				<div className="mediaAvailability">
+					<p role="status">
+						{v.mediaRequested
+							? "Petició enviada als caps. Mentrestant, podeu publicar text."
+							: "El text està disponible. Per carregar fotos o vídeos, cal que un cap habiliti els adjunts."}
+					</p>
+					{!v.mediaRequested && (
+						<button className="link" type="button" onClick={request}>
+							Demana activar adjunts
+						</button>
+					)}
+				</div>
+			)}
+			{v.media && blocked && (
+				<p>Tanca l’enquesta amb «Torna al text» per penjar un adjunt.</p>
+			)}
 			{kind && (
 				<>
-					<label>
+					<div className="fileChoices">
+						<label className="fileChoice">
+							{kind === "foto" ? "Tria una foto" : "Tria un vídeo"}
+							<input
+								key={kind}
+								disabled={frozen}
+								type="file"
+								accept={
+									kind === "foto"
+										? "image/jpeg,image/png,image/webp"
+										: "video/mp4,video/quicktime,video/webm,.mov"
+								}
+								onChange={(e) => {
+									const f = e.target.files?.[0];
+									if (f) upload(f);
+									e.target.value = "";
+								}}
+							/>
+						</label>
+						<label className="nativeCapture fileChoice">
+							{kind === "foto"
+								? "Fes una foto amb la càmera"
+								: "Grava amb la càmera"}
+							<input
+								disabled={frozen}
+								type="file"
+								capture="environment"
+								accept={kind === "foto" ? "image/*" : "video/*"}
+								onChange={(event) => {
+									const file = event.target.files?.[0];
+									if (file) upload(file);
+									event.target.value = "";
+								}}
+							/>
+						</label>
+					</div>
+					<small>
 						{kind === "foto"
-							? "Foto · JPEG, PNG o WebP · 5 MB"
-							: "Vídeo · MP4, MOV o WebM · 20 s · 15 MB"}
-						<input
-							key={kind}
-							disabled={frozen}
-							type="file"
-							accept={
-								kind === "foto"
-									? "image/jpeg,image/png,image/webp"
-									: "video/mp4,video/quicktime,video/webm,.mov"
-							}
-							onChange={(e) => {
-								const f = e.target.files?.[0];
-								if (f) upload(f);
-								e.target.value = "";
-							}}
-						/>
-					</label>
-					<label className="nativeCapture">
-						{kind === "foto"
-							? "Fes una foto amb la càmera"
-							: "Grava amb la càmera"}
-						<input
-							disabled={frozen}
-							type="file"
-							capture="environment"
-							accept={kind === "foto" ? "image/*" : "video/*"}
-							onChange={(event) => {
-								const file = event.target.files?.[0];
-								if (file) upload(file);
-								event.target.value = "";
-							}}
-						/>
-					</label>
+							? "JPEG, PNG o WebP · Fins a 5 MB"
+							: "MP4, MOV o WebM · Fins a 20 s i 15 MB"}
+					</small>
 					{preview &&
 						(kind === "foto" ? (
 							// biome-ignore lint/performance/noImgElement: previsualització local sense enviar a cap optimitzador
@@ -221,7 +253,11 @@ export function Upload({
 						))}
 					{message && (
 						<>
-							<progress max="100" value={progress} />
+							<progress
+								aria-label="Progrés de càrrega"
+								max="100"
+								value={progress}
+							/>
 							<small aria-live="polite">{message}</small>
 						</>
 					)}
@@ -255,9 +291,11 @@ export function Upload({
 }
 export function Player({
 	broadcast,
+	mediaEndpoint = endpoint,
 	p,
 	target,
 }: {
+	mediaEndpoint?: string;
 	broadcast?: {
 		elapsed: number;
 		volume: number;
@@ -282,7 +320,7 @@ export function Player({
 		set("");
 		fail(false);
 		if (!a || !id) return;
-		fetch(endpoint, {
+		fetch(mediaEndpoint, {
 			method: "POST",
 			signal: controller.signal,
 			headers: {
@@ -310,7 +348,7 @@ export function Player({
 			controller.abort();
 			if (url) URL.revokeObjectURL(url);
 		};
-	}, [id, target, p.item, full]);
+	}, [id, target, p.item, full, mediaEndpoint]);
 	const player = useRef<HTMLVideoElement>(null),
 		[blocked, ask] = useState(false);
 	const onFail = useRef(broadcast?.onFail);
@@ -439,17 +477,24 @@ export function Card({
 	send: Send;
 }) {
 	const [body, edit] = useState("");
+	const [comments, showComments] = useState(false);
 	const cap = v.role === "cap",
 		team = v.me >= 0,
 		wall = v.phase === "mur",
 		t = v.teams[target];
 	const args = { target, item: p.item, version: t.version };
+	const rival = team && target !== v.me && p.coauthor !== v.me;
+	const canReact = rival && !v.box?.task;
+	const canRepost =
+		canReact && v.role === "principal" && !p.story && !v.teams[v.me].skipped;
+	const reopened = comments || (cap && p.comments.some((a) => a.reported));
 	if (p.hidden) return <small>Publicació retirada</small>;
 	function react(j: number) {
 		return (
 			<button
 				type="button"
 				aria-pressed={p.mine === grades[j]}
+				aria-label={reactions[j]}
 				key={grades[j]}
 				onClick={() => send("react", { ...args, grade: grades[j] })}
 			>
@@ -468,7 +513,7 @@ export function Card({
 			{p.reposts.length > 0 && (
 				<small className="repostedBy">
 					Republicat per {p.reposts.map((k) => v.teams[k].name).join(", ")} ·
-					autoria de {t.name}
+					Autoria original: {t.name}
 					{p.coauthor !== undefined ? ` i ${v.teams[p.coauthor].name}` : ""}
 				</small>
 			)}
@@ -479,7 +524,6 @@ export function Card({
 						{t.name}
 						{p.coauthor !== undefined ? ` i ${v.teams[p.coauthor].name}` : ""}
 					</b>
-					<small>{t.profileName}</small>
 					<small>
 						{p.editorial === "comunicat"
 							? "ArrelsX · Comunicat"
@@ -494,7 +538,6 @@ export function Card({
 											: p.media
 												? "ArrelsTok"
 												: "ArrelsX"}{" "}
-						· {p.item ? "Secundària" : "Principal"}
 					</small>
 				</div>
 			</div>
@@ -540,9 +583,7 @@ export function Card({
 					})}
 				</ul>
 			)}
-			<Audience data={p.audience} />
-			{wall && <Thread v={v} send={send} target={target} item={p.item} />}
-			{p.reported && <b>Avís de moderació</b>}
+			{p.reported && cap && <b>Avís de moderació</b>}
 			{cap && (
 				<button
 					type="button"
@@ -554,47 +595,43 @@ export function Card({
 			)}
 			{wall && (
 				<>
-					{team && !v.box?.task && target !== v.me && p.coauthor !== v.me && (
-						<>
-							<div className="respond">
+					{p.audience && (
+						<small className="socialLikes">
+							<Heart size={14} /> {p.audience.likes.toLocaleString("ca-ES")}{" "}
+							m’agrades del públic
+						</small>
+					)}
+					<div className="respond postActions">
+						{canReact && (
+							<>
 								{react(0)}
 								{react(1)}
-							</div>
-							<details>
-								<summary>Més reaccions</summary>
-								<div className="respond">{[2, 3, 4, 5, 6].map(react)}</div>
-							</details>
-						</>
-					)}
-					{v.role === "principal" &&
-						target !== v.me &&
-						p.coauthor !== v.me &&
-						!p.story &&
-						!v.box?.task &&
-						!v.teams[v.me].skipped && (
+							</>
+						)}
+						<button
+							type="button"
+							aria-expanded={reopened}
+							onClick={() => showComments(!comments)}
+						>
+							<MessageCircle size={16} /> Comentaris ({p.comments.length})
+						</button>
+						{canRepost && (
 							<button
 								type="button"
-								className="link"
 								aria-pressed={p.reposts.includes(v.me)}
 								onClick={() =>
 									send("repost", { ...args, accept: !p.reposts.includes(v.me) })
 								}
 							>
+								<Repeat2 size={16} />
 								{p.reposts.includes(v.me)
 									? "Retira la republicació"
 									: "Republica"}
 							</button>
 						)}
-					<small>
-						{p.totals.reduce((a, b) => a + b, 0)} reaccions dels equips
-					</small>
-					{v.role !== "pantalla" && (
-						<details
-							open={(cap && p.comments.some((a) => a.reported)) || undefined}
-						>
-							<summary>
-								<MessageCircle size={16} /> Comentaris ({p.comments.length})
-							</summary>
+					</div>
+					{reopened && (
+						<div className="postComments">
 							{p.comments.map((a) => (
 								<div className="reply" key={a.index}>
 									<b>{a.author}</b> {a.body}
@@ -615,23 +652,26 @@ export function Card({
 							))}
 							{team && !v.box?.task && !v.teams[v.me].skipped && (
 								<>
-									<select
-										aria-label="Plantilles de comentari"
-										value=""
-										onChange={(e) => edit(e.target.value)}
-									>
-										<option value="" disabled>
-											Tria una plantilla…
-										</option>
-										{[
-											"Què faríeu diferent la pròxima vegada?",
-											"Ens hi sumem!",
-											"Podeu compartir la font?",
-											"No hi estem d’acord perquè…",
-										].map((x) => (
-											<option key={x}>{x}</option>
-										))}
-									</select>
+									<details className="commentTemplates">
+										<summary>Plantilles</summary>
+										<select
+											aria-label="Plantilles de comentari"
+											value=""
+											onChange={(e) => edit(e.target.value)}
+										>
+											<option value="" disabled>
+												Tria una plantilla…
+											</option>
+											{[
+												"Què faríeu diferent la pròxima vegada?",
+												"Ens hi sumem!",
+												"Podeu compartir la font?",
+												"No hi estem d’acord perquè…",
+											].map((x) => (
+												<option key={x}>{x}</option>
+											))}
+										</select>
+									</details>
 									<textarea
 										aria-label="Comentari"
 										placeholder="Escriu un comentari…"
@@ -652,18 +692,25 @@ export function Card({
 									</button>
 								</>
 							)}
-						</details>
+						</div>
 					)}
-					{team && (
-						<button
-							type="button"
-							className="link"
-							onClick={() => send("report", args)}
-						>
-							<Flag size={14} />
-							Avisa un cap
-						</button>
-					)}
+					<details className="postMore">
+						<summary>Més opcions</summary>
+						{canReact && (
+							<div className="respond">{[2, 3, 4, 5, 6].map(react)}</div>
+						)}
+						<Audience data={p.audience} />
+						<Thread v={v} send={send} target={target} item={p.item} />
+						{team && (
+							<button
+								type="button"
+								className="link"
+								onClick={() => send("report", args)}
+							>
+								<Flag size={14} /> Avisa un cap
+							</button>
+						)}
+					</details>
 				</>
 			)}
 		</article>

@@ -1067,7 +1067,7 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	gap: 10px 0;
 	margin: 16px 0 22px;
 }
-.osApps :where(button) {
+.osApps :where(button, a) {
 	background: none;
 	border: none;
 	padding: 0;
@@ -1076,8 +1076,10 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	gap: 5px;
 	font-size: clamp(12px, 2.8vw, 14px);
 	border-radius: 12px;
+	color: inherit;
+	text-decoration: none;
 }
-.osApps :where(button span) {
+.osApps :where(button span, a span) {
 	display: grid;
 	place-items: center;
 	position: relative;
@@ -1088,17 +1090,17 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	border-radius: 13px;
 	box-shadow: inset 0 -3px #370c251e;
 }
-.osApps :where(button):nth-child(3n) :where(span) {
+.osApps :where(button, a):nth-child(3n) :where(span) {
 	background: #86183f;
 }
-.osApps :where(button):nth-child(4n + 1) :where(span) {
+.osApps :where(button, a):nth-child(4n + 1) :where(span) {
 	background: #11604a;
 }
-.osApps :where(button):nth-child(4n) :where(span) {
+.osApps :where(button, a):nth-child(4n) :where(span) {
 	background: #ffcf36;
 	color: #351528;
 }
-.osApps :where(button b) {
+.osApps :where(button b, a b) {
 	position: absolute;
 	top: -6px;
 	right: -7px;
@@ -1107,7 +1109,7 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	border-radius: 16px;
 	min-width: 23px;
 }
-.panel:not(:has([data-app="shop"])) [data-icon="shop"],
+.panel:not(:has([data-app="shop"])) .osApps [data-icon="shop"],
 .panel:not(:has([data-app="pair"])) [data-icon="pair"],
 .panel:not(:has([data-app="mail"])) [data-icon="mail"],
 .panel:not(:has([data-app="gifts"])) [data-icon="gifts"],
@@ -1244,7 +1246,7 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	.panel:has(.osDesk) {
 		padding: 14px;
 	}
-	.osApps :where(button) {
+	.osApps :where(button, a) {
 		font-size: 12px;
 	}
 }
@@ -1568,14 +1570,11 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	display: grid;
 	gap: 14px;
 }
-.testSetup label {
+.testSetup label:not(.tick) {
 	display: grid;
 	gap: 4px;
 }
 .testRoles {
-	position: sticky;
-	top: 0;
-	z-index: 4;
 	width: min(94%, 630px);
 	margin: 0 auto 8px;
 	background: #fff1bd;
@@ -1589,10 +1588,15 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	gap: 4px;
 	font-size: 13px;
 }
-.testRoles nav {
+.testRoleGrid {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
 	gap: 4px;
+}
+.testRoles :where(summary) {
+	min-height: 34px;
+	align-content: center;
+	font-size: 13px;
 }
 .testRoles :where(button) {
 	min-height: 42px;
@@ -1605,3 +1609,42 @@ details.ratingTags > div button[type="button"]:where(:disabled) {
 	color: white;
 	background: #86183f;
 }
+
+.shopMini [data-sprite] {
+	width: 50px;
+	height: 50px;
+	flex: none;
+}
+
+.campaignList, .campaignCard, .campaignBrief, .sponsorHint {
+ display:grid;
+ min-width:0;
+ gap:8px;
+ overflow-wrap:anywhere;
+ white-space:normal;
+}
+.campaignList {margin-block:12px}
+.campaignCard, .sponsorHint {
+ padding:12px;
+ background:#fff9ed;
+ color:#49152f;
+ border:1px solid #dbb2b6;
+ border-radius:14px;
+ font-size:15px;
+ line-height:1.42;
+}
+.campaignCard[data-selected="true"], .sponsorHint {border:2px solid #a71646}
+.campaignCard h4 {font-size:20px;margin:0}
+.campaignCard p, .campaignBrief p {margin:0;line-height:1.4}
+.campaignPay, .campaignActions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.kit .campaignCard .campaignPay b {background:#ffe488;padding:4px 8px;border-radius:8px}
+.kit .campaignCard .campaignActions button {min-height:44px;flex:auto;width:auto}
+.kit .campaignActions .declineCampaign {background:transparent;color:#941640;border:1px solid currentColor}
+.sponsorHint {margin-block:10px}
+.kit .campaignList h3 {margin:0;padding:0}
+.kit .campaignList small {padding:0}
+.kit .campaignCard > div > small {font-weight:750;color:#86244b}
+.campaignBalance {display:grid;gap:6px;padding:14px;margin:12px 0;border-radius:12px;border-left:5px solid #aa2145;background:#fff0f2;color:#531326;overflow-wrap:anywhere;line-height:1.4}
+.campaignBalance[data-success="true"] {background:#e2f6e8;color:#12452e;border-color:#207b54}
+.campaignAmount {font-size:1.25rem}
+.campaignBalance > ul {margin:0;padding-left:1.2em}

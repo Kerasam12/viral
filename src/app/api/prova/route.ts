@@ -19,7 +19,12 @@ import {
 	secret,
 } from "../../../server/sala.ts";
 import { collect } from "../../../server/storage.ts";
-import { testRoles } from "../../prova/rols";
+import {
+	testCapCounts,
+	testRoundCounts,
+	testTeamCounts,
+	testTeams,
+} from "../../prova/rols";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store" };
@@ -53,17 +58,24 @@ export async function POST(req: NextRequest) {
 			req.headers.get("origin") === `http://${host}` &&
 				req.headers.get("content-type") === "application/json" &&
 				Number(req.headers.get("content-length")) > 0 &&
-				Number(req.headers.get("content-length")) <= 1024,
+				Number(req.headers.get("content-length")) <= 8192,
 		);
-		const { op, role, count } = await req.json();
+		const { op, role, count, teams, caps, media, config } = await req.json();
 		const previous = req.cookies.get(testCookie)?.value;
 		const now = Date.now();
 		if (op === "create") {
-			ensure([2, 3, 5, 6, 8].includes(count), "Tria una durada de la llista.");
-			const key = secret();
-			const [cap, second, groc, rosa] = testRoles.map(({ id }) =>
-				digest(tokenFor(key, id)),
+			ensure(testRoundCounts.includes(count), "Tria una durada de la llista.");
+			ensure(
+				testTeamCounts.includes(teams),
+				"Tria un nombre d’equips de la llista.",
 			);
+			ensure(
+				testCapCounts.includes(caps),
+				"Tria un nombre de caps de la llista.",
+			);
+			ensure(typeof media === "boolean");
+			const key = secret();
+			const cap = roomKey(key);
 			const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 			const code = Array.from(
 				{ length: 6 },
@@ -72,31 +84,45 @@ export async function POST(req: NextRequest) {
 			const r = create(
 				code,
 				cap,
-				instruction("create", { name: "Cap 1", media: true, count }),
+				instruction("create", { name: "Cap 1", media, count, config }),
 				now,
 			);
-			const ticket = command(
-				r,
-				cap,
-				instruction("invite", { choice: "cap" }),
-				now,
-				[cap],
-			);
-			ensure(ticket);
-			enter(r, second, instruction("enter", { ticket, name: "Cap 2" }), now);
-			enter(
-				r,
-				groc,
-				instruction("join", { name: "Equip Groc", profile: 0, avatar: 2 }),
-				now,
-			);
-			enter(
-				r,
-				rosa,
-				instruction("join", { name: "Equip Rosa", profile: 1, avatar: 4 }),
-				now,
-			);
-			r.practice = [cap, second, groc, rosa];
+			const seats: Record<string, string> = { cap1: cap };
+			function invited(
+				id: string,
+				host: string,
+				choice: string,
+				name?: string,
+			) {
+				const ticket = command(
+					r,
+					host,
+					instruction("invite", { choice }),
+					now,
+					[cap],
+				);
+				ensure(ticket);
+				const device = digest(tokenFor(key, id));
+				enter(r, device, instruction("enter", { ticket, name }), now);
+				seats[id] = device;
+			}
+			for (let n = 2; n <= caps; n++)
+				invited(`cap${n}`, cap, "cap", `Cap ${n}`);
+			invited("projector", cap, "pantalla");
+			for (const { id, name } of testTeams.slice(0, teams)) {
+				const profile = r.teams.length;
+				const device = digest(tokenFor(key, id));
+				enter(
+					r,
+					device,
+					instruction("join", { name, profile, avatar: profile % 6 }),
+					now,
+				);
+				seats[id] = device;
+				invited(`ajudant-${id}`, device, "ajudant");
+			}
+			r.practice = Object.values(seats);
+			r.practiceSeats = seats;
 			await transaction(async (q) => {
 				if (previous)
 					await q(
@@ -125,7 +151,7 @@ export async function POST(req: NextRequest) {
 		);
 		const target = op === "resume" ? "cap1" : role;
 		ensure(
-			testRoles.some(({ id }) => id === target),
+			typeof target === "string" && /^[a-z0-9-]{1,32}$/.test(target),
 			"Rol de prova desconegut.",
 		);
 		const token = tokenFor(previous, target);
@@ -134,7 +160,8 @@ export async function POST(req: NextRequest) {
 				"select r.state from viral.rooms r join viral.devices owner on owner.room=r.code join viral.devices member on member.room=r.code where owner.digest=$1 and member.digest=$2 and r.expires>$3",
 				[roomKey(previous), digest(token), now],
 			);
-			return row?.state.practice?.includes(digest(token));
+			const id = digest(token);
+			return row?.state.members[id] && row.state.practice?.includes(id);
 		});
 		ensure(
 			found,

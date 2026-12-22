@@ -33,6 +33,14 @@ Cada guardó dona **+1 premi públic**, una insígnia permanent al perfil de la 
 
 La regla de gala final preval sobre les recompenses pensades per a rondes futures. Els [objectes especials](40-objectes.md) es documenten per separat. Els equips poden rebre objectes [durant la partida per cinc vies](41-obtencio-objectes.md). La gala no atorga avantatges jugables.
 
+## Revelació esglaonada · propera iteració
+
+1. Els caps tanquen revisions i vots abans d’obrir sobres. Si cal el desempat general, es resol en privat abans del podi.
+2. ArrelsLive mostra **una categoria** i la seva terna. El cap prem **Obre el sobre** per revelar el guanyador. El resultat queda visible fins que prem **Següent premi**. La mateixa seqüència es repeteix per a les tres categories.
+3. Amb el palmarès complet, el cap revela el podi posició per posició, amb la victòria al final. Una posició compartida mostra conjuntament els equips empatats. Amb menys de tres equips es mostren les posicions existents.
+
+La revelació és un estat de la sala. Els clients públics reben només el que ja s’ha revelat, inclosos els totals de premis i les posicions. Els equips que recarreguen o reconnecten tornen al mateix punt. Dos caps que premin alhora han d’avançar un sol pas. Mantenir moviment reduït i els criteris de victòria originals. El ritme el marca el cap amb els mateixos controls a cada categoria.
+
 ## 248–249 · ArrelsLive
 
 Un cap presenta la gala amb un personatge fictici. Proposta de guió: Baden-Powell i Marcel·lí Champagnat presenten conjuntament l’últim guardó. No hi ha música ambiental. Els caps poden saltar animacions i fer servir moviment reduït.

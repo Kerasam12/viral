@@ -1,5 +1,5 @@
 // Imports en cèntims. Tarifes de prova per al pilot.
-export const tarifes = { fix: 40000, costMil: 200, ingresMil: 500, perLike: 10 } as const
+export const tarifes = { fix: 100000, costMil: 200, ingresMil: 500, perLike: 10 } as const
 type Balanç = {
   saldo: number, seguidors: number, likesNous: number,
   campanyes?: number, altres?: number, bonusLikesPercent?: number

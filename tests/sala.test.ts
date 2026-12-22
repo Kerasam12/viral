@@ -215,7 +215,7 @@ test("El mur substitueix la previsió i només liquida un cop sense comptar el p
 	run(r, "a", "hide");
 	const hidden = stats();
 	assert.equal(hidden.likes, 0);
-	assert.equal(hidden.diners, 1008);
+	assert.equal(hidden.diners, 408);
 	assert.equal(read().teams[0].posts.length, 0);
 	run(r, "a", "next");
 	assert.throws(() => run(r, "b", "next"));

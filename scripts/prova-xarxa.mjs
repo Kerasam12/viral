@@ -192,7 +192,8 @@ try {
 			path: join(process.env.VIRAL_PREVIEW, "sala.png"),
 			fullPage: true,
 		});
-	await sync(screen);
+	await screen.locator(".tvStats").nth(3).waitFor();
+	assert.equal(await screen.locator(".tvChange").count(), 0);
 	await check(screen);
 	const helper = await cmd(teams[0], "invite", { choice: "ajudant" });
 	const aux = await joinPrivate(`#${code}.${helper.invite}`, "Suport", 360);
@@ -205,9 +206,7 @@ try {
 		0,
 	);
 	if (social) {
-		await teams[0]
-			.getByRole("link", { name: "Fotos i vídeos · demana accés" })
-			.click();
+		await teams[0].locator(".composerMedia").waitFor();
 		await btn(teams[0], "Demana activar adjunts");
 		await host
 			.locator(".mediaSetup summary")
@@ -218,7 +217,7 @@ try {
 		await btn(host, "Permet adjunts");
 		await host.getByText("Fotos i vídeos activats", { exact: true }).waitFor();
 		await teams[0].locator(".composerMedia").waitFor();
-		await teams[0].locator('[data-icon="media"]').click();
+		await teams[0].locator(".composerMedia").focus();
 		await teams[0].locator(".composerMedia:focus").waitFor();
 		await teams[0].locator(".profileDesk summary").click();
 		await teams[0]
@@ -254,11 +253,15 @@ try {
 		});
 	}
 	for (const player of [teams[0], aux]) {
-		await player.locator(".osDesk").waitFor();
+		await player.locator(".channelNav").waitFor();
 		assert.equal(await player.locator(".topMetrics meter").count(), 4);
 		assert.ok(await player.locator('.topMetrics [data-stat="diners"]').count());
 		await player.locator('[data-icon="missions"]').click();
 		await player.locator('[data-app="missions"][open]').waitFor();
+		await player
+			.getByRole("dialog", { name: "Missions" })
+			.getByRole("button", { name: "Tanca" })
+			.click();
 		await player.locator('[data-icon="create"]').click();
 		await player.locator('[data-app="create"]:focus').waitFor();
 		await check(player);
@@ -282,6 +285,13 @@ try {
 	assert.equal((await get(teams[0])).suggestions[0].body, "Privat");
 	console.log("Sala, rols, QR, aïllament i pausa correctes");
 	for (let j = 0; j < 3; j++) {
+		const previousBoard = await get(screen);
+		let initialAnimations = 0;
+		assert.equal(previousBoard.changeRound, j);
+		if (j > 0)
+			assert.ok(
+				previousBoard.teams.some((t) => t.values.some((x) => x.diff !== 0)),
+			);
 		let release;
 		const held = new Promise((resolve) => {
 			release = resolve;
@@ -292,6 +302,7 @@ try {
 				await p.locator("textarea").first().waitFor();
 				await p.locator(".option").first().click();
 				if (!social && j === 0 && i === 0) {
+					await p.getByText("Altres formats", { exact: true }).click();
 					await btn(p, "Fes una enquesta");
 					await p
 						.getByLabel("Opció 1", { exact: true })
@@ -388,7 +399,10 @@ try {
 							await btn(p, "Reprèn la càrrega");
 						}
 						await p.getByText(/Adjunt validat/).waitFor({ timeout: 20000 });
-						if (i === 2) await p.getByLabel(/Publica com a història/).check();
+						if (i === 2) {
+							await p.getByText("Altres formats", { exact: true }).click();
+							await p.getByLabel(/Publica com a història/).check();
+						}
 					}
 				}
 				await check(p);
@@ -527,6 +541,27 @@ try {
 			await cmd(host, "missions", { target: one.me, version: 0, ids: [0] });
 		const v = await get(host);
 		assert.equal(v.ready, true);
+		if (!j) {
+			await teams[1].emulateMedia({ reducedMotion: "reduce" });
+			for (const client of [screen, host, teams[0], teams[1]]) {
+				const trackBalance = () => {
+					const animate = Element.prototype.animate;
+					window.balanceAnimations = [];
+					Element.prototype.animate = function (frames, options) {
+						const motion = animate.call(this, frames, options);
+						if (motion.id === "balanc-ronda") {
+							window.balanceAnimations.push({
+								from: parseFloat(frames[0].width ?? frames[0].backgroundSize),
+								to: parseFloat(frames[1].width ?? frames[1].backgroundSize),
+							});
+						}
+						return motion;
+					};
+				};
+				await client.addInitScript(trackBalance);
+				await client.evaluate(trackBalance);
+			}
+		}
 		const action = { op: "resolve", round: j, epoch: v.epoch };
 		const results = await Promise.all([api(host, action), api(cap, action)]);
 		assert.equal(results.filter((x) => x.room?.phase === "mur").length, 1);
@@ -544,6 +579,63 @@ try {
 		}
 		await screen.locator(".television").waitFor();
 		await screen.getByRole("heading", { name: "Mur d’Arrels" }).waitFor();
+		await screen.locator(".tvChange").nth(19).waitFor();
+		if (!j) {
+			for (const client of [screen, host, teams[0], teams[1]]) {
+				await client
+					.locator(
+						client === screen
+							? ".tvMetric meter[data-from]"
+							: ".topMetrics .statFill[data-from]",
+					)
+					.first()
+					.waitFor();
+				const motions = await client.evaluate(() => window.balanceAnimations);
+				if (client === teams[1]) assert.equal(motions.length, 0);
+				else {
+					assert.ok(motions.length > 0);
+					if (client === screen) {
+						initialAnimations = motions.length;
+						assert.ok(motions.some((m) => m.from < m.to));
+						assert.ok(motions.some((m) => m.from > m.to));
+					}
+				}
+			}
+		}
+		assert.ok(
+			await screen.locator(".tvReading").evaluateAll((rows) =>
+				rows.every((row) => {
+					const [total, delta] = row.children;
+					return (
+						row.scrollWidth <= row.clientWidth + 1 &&
+						total.getBoundingClientRect().bottom + 1 <=
+							delta.getBoundingClientRect().top
+					);
+				}),
+			),
+		);
+		const board = await get(screen);
+		assert.equal(board.changeRound, j + 1);
+		for (const [k, team] of board.teams.entries()) {
+			const row = screen.locator(".tvTeam").filter({ hasText: team.name });
+			for (const metric of team.values) {
+				const old = previousBoard.teams[k].values.find(
+					(x) => x.key === metric.key,
+				);
+				assert.equal(metric.diff, metric.value - old.value);
+				const badge = row.locator(`[data-metric="${metric.key}"] .tvChange`);
+				assert.equal(
+					await badge.getAttribute("data-direction"),
+					String(Math.sign(metric.diff)),
+				);
+			}
+		}
+		if (process.env.VIRAL_PREVIEW)
+			await screen.screenshot({
+				path: join(process.env.VIRAL_PREVIEW, `balanc-${j + 1}.png`),
+				animations: "disabled",
+			});
+
 		assert.equal(
 			await screen
 				.locator(".stats small")
@@ -700,6 +792,7 @@ try {
 			const p = teams[1];
 			await sync(p);
 			await p.getByRole("heading", { name: "Arrels Social" }).waitFor();
+			await p.getByText("Filtres i ordre", { exact: true }).click();
 			await btn(p, "ArrelsTok");
 			await p.locator(".socialCard .preview").first().click();
 			await p.waitForFunction(
@@ -708,6 +801,7 @@ try {
 			await check(p);
 			const card = p.locator(".socialCard").first();
 			await card.getByText("Comentaris (0)").click();
+			await card.getByText("Plantilles", { exact: true }).click();
 			await card.locator("select").selectOption({ label: "Ens hi sumem!" });
 			await card.getByText("Envia el comentari").click();
 			await card.getByText("Ens hi sumem!", { exact: false }).first().waitFor();
@@ -737,11 +831,16 @@ try {
 			await cmd(host, "hideComment", { ...args, comment: 1 });
 			assert.equal((await get(p)).teams[one.me].posts[0].comments.length, 1);
 			await btn(p, "ArrelsGram");
+			await p
+				.getByText("Encara no hi ha publicacions en aquesta secció.")
+				.waitFor();
+			await btn(p, "Històries");
 			await p.waitForFunction(
 				() =>
 					document.querySelector(".socialCard img.socialMedia")?.naturalWidth >
 					0,
 			);
+			await btn(p, "Inici");
 			if (process.env.VIRAL_PREVIEW)
 				await p.screenshot({
 					path: join(process.env.VIRAL_PREVIEW, "social.png"),
@@ -758,8 +857,14 @@ try {
 				403,
 			);
 		assert.equal((await get(screen)).teams[one.me].posts.length, 0);
+		// El mòbil ha de rebre el balanç abans de provar-ne la recàrrega.
+		await teams[0].getByRole("heading", { name: "Arrels Social" }).waitFor();
 		await teams[0].reload();
 		await teams[0].getByRole("heading", { name: "Arrels Social" }).waitFor();
+		assert.equal(
+			await teams[0].evaluate(() => window.balanceAnimations.length),
+			0,
+		);
 		assert.deepEqual(
 			(await get(teams[0])).teams[one.me].values,
 			(await get(host)).teams[one.me].values,
@@ -780,6 +885,12 @@ try {
 					storyTeam,
 				),
 				200,
+			);
+		}
+		if (!j) {
+			assert.equal(
+				await screen.evaluate(() => window.balanceAnimations.length),
+				initialAnimations,
 			);
 		}
 		await btn(host, j === 2 ? "Obre la gala" : "Ronda següent");

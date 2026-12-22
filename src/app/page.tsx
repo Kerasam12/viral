@@ -84,7 +84,15 @@ import { profiles as accounts, script } from "../game/veus";
 import { Tags } from "./etiquetes";
 import { Audience, Debate, Shortlist, Why } from "./feedback";
 import { Advanced, Bag, Give, Spotlight, validSettings } from "./regals";
-import { Bulletin, Developments, Proof, Tools } from "./season";
+import {
+	CampaignBalance,
+	CampaignBrief,
+	SponsorHint,
+	Bulletin,
+	Developments,
+	Proof,
+	Tools,
+} from "./season";
 import { Voice } from "./veus";
 
 const storage = "viral:partida-local:1";
@@ -437,6 +445,7 @@ function Turn({
 	const [proof, prove] = useState([false, false]);
 	const box = g.season && g.index >= 0 ? mailbox(g, g.index) : undefined;
 	const channel = g.season?.channels[g.index];
+	const selectedOffer = box?.offers.find((o) => o.id === channel?.plan.offer);
 	const [tags, setTags] = useState<Tag[]>([]);
 	const [awards, setAwards] = useState(() =>
 		g.phase === "gala" ? nominees(g).map((x) => x[0].team) : [],
@@ -592,7 +601,8 @@ function Turn({
 						decline={(id) => {
 							const n = structuredClone(g);
 							if (decline(n, n.index, id) && n.season) {
-								n.season.channels[n.index].plan.offer = undefined;
+								if (n.season.channels[n.index].plan.offer === id)
+									n.season.channels[n.index].plan.offer = undefined;
 								patch(n);
 							}
 						}}
@@ -605,6 +615,11 @@ function Turn({
 				)}
 				<details>
 					<summary>Valors exactes i canvis de l’última ronda</summary>
+					<CampaignBalance
+						result={
+							g.history[g.round - 1]?.outcome?.channels[g.index].campaignResult
+						}
+					/>
 					<Stats team={t} privateView />
 					{g.season && g.round > 0 && (
 						<Why
@@ -649,6 +664,14 @@ function Turn({
 						format={c.vista.bonus.format}
 						checked={!!g.writtenBonus}
 						set={(writtenBonus) => patch({ ...g, writtenBonus })}
+					/>
+				)}
+				{selectedOffer && (
+					<SponsorHint
+						offer={selectedOffer}
+						body={g.draft}
+						limit={g.writtenBonus ? 600 : 280}
+						write={(draft) => patch({ ...g, draft })}
 					/>
 				)}
 				<label className="editor">
@@ -728,9 +751,7 @@ function Turn({
 				{channel && (
 					<>
 						<small>
-							{box?.task}{" "}
-							{box?.offers.find((x) => x.id === channel.plan.offer)?.encarrec}{" "}
-							{channel.plan.note}
+							{box?.task} {channel.plan.note}
 						</small>
 						{evidence(g, g.index, p.choice) && (
 							<label className="tick">
@@ -742,6 +763,7 @@ function Turn({
 								{evidence(g, g.index, p.choice)}
 							</label>
 						)}
+						{selectedOffer && <CampaignBrief offer={selectedOffer} />}
 						{channel.plan.offer && (
 							<label className="tick">
 								<input
@@ -880,6 +902,7 @@ function Turn({
 					</small>
 				</div>
 				<Stats team={t} before={r.before[g.index]} privateView />
+				<CampaignBalance result={r.outcome?.channels[g.index].campaignResult} />
 				<Why
 					lines={reasons(
 						r.before[g.index],

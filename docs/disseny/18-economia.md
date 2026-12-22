@@ -8,7 +8,7 @@ Tots els equips paguen cada ronda una despesa de manteniment que puja amb la com
 
 ## Tarifes proposades per al pilot
 
-- Cost de vida = 400 € + 2 € per cada 1.000 seguidors, amb fraccions proporcionals.
+- Cost de vida = 1.000 € + 2 € per cada 1.000 seguidors, amb fraccions proporcionals.
 - Ingrés de comunitat = 5 € per cada 1.000 seguidors.
 - Ingrés ordinari per likes = 0,10 € per like nou. El Criptobro en cobra 0,12 €.
 - Balanç de la ronda = ingressos de comunitat + likes + campanyes netes + altres canvis de carta − imprevistos − penalitzacions − cost de vida.
@@ -48,3 +48,9 @@ Imports en euros ficticis. L’Activista té 170 € després de cinc rondes sen
 Proposta de prova: 20% de probabilitat d’una despesa per equip i ronda. Reparació de material (60 €), viatge a una gala (80 €), comissió (100 €), pantalla trencada (120 €) o drets musicals (150 €). Sortejar una vegada i registrar el concepte. Descomptar-lo també si no hi ha campanya. No duplicar una despesa ja prevista a la carta.
 
 El [resum interactiu](../../resum.html) permet alternar compliment i incompliment. En la web, separar els canvis econòmics per concepte, identificar l’imprevist i mostrar el saldo inicial i final. Les quatre barres percentuals mostren valor anterior i nou amb la mateixa escala. Els seguidors, els likes, els diners i els premis es presenten com a quantitats. Només el canal i els caps poden veure el desglossament complet.
+
+## Simulació amb el nou cost de vida
+
+Amb 2.000 partides de sis rondes i vuit equips per escenari, el saldo mitjà final és de 3.496 € amb l’estratègia habitual del simulador i de 863 € sense acceptar campanyes. El 27,03% i el 81,41% dels equips, respectivament, acaben almenys una ronda a zero. La segona ronda concentra el risc més alt amb l’estratègia habitual, amb un 10,70%.
+
+Per repetir els dos escenaris, executa `npm run simula:partida -- --economia` i `npm run simula:partida -- --economia --sense-campanyes`.

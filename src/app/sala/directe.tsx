@@ -1,3 +1,6 @@
+import { useBalanceMotion } from "./balanc";
+import { Serra } from "./serra";
+import { Avatar } from "../arrels";
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -16,7 +19,7 @@ import {
 	Volume2,
 	VolumeX,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { position } from "../../game/rellotge";
 import type { Cmd, View } from "../../server/sala";
 import { Player } from "./social";
@@ -40,18 +43,83 @@ const compact = new Intl.NumberFormat("ca-ES", {
 	notation: "compact",
 	maximumFractionDigits: 1,
 });
-function Indicators({ t }: { t: View["teams"][number] }) {
+const signed = new Intl.NumberFormat("ca-ES", {
+	signDisplay: "exceptZero",
+	maximumFractionDigits: 2,
+});
+const signedShort = new Intl.NumberFormat("ca-ES", {
+	signDisplay: "exceptZero",
+	notation: "compact",
+	maximumFractionDigits: 1,
+});
+function PublicBar({
+	label,
+	value,
+	diff,
+	max,
+}: {
+	label: string;
+	value: number;
+	diff: number;
+	max: number;
+}) {
+	return (
+		<meter
+			data-from={
+				diff
+					? Math.max(0, Math.min(100, (100 * (value - diff)) / max))
+					: undefined
+			}
+			style={{
+				backgroundSize: `${(100 * value) / max}% 100%`,
+			}}
+			aria-label={label}
+			min={0}
+			max={max}
+			value={value}
+		/>
+	);
+}
+function Indicators({
+	changes,
+	t,
+}: {
+	t: View["teams"][number];
+	changes: boolean;
+}) {
 	return (
 		<div className="tvStats">
-			{t.values.slice(0, 5).map((x, i) => {
-				const Icon = icons[i];
-				return (
-					<span key={x.key} title={names[i]}>
-						<Icon size={16} aria-label={names[i]} />
-						{compact.format(x.value)}
-					</span>
-				);
-			})}
+			{t.values.slice(0, 5).map((metric, i) => (
+				<div className="tvMetric" data-metric={metric.key} key={metric.key}>
+					<span className="tvMetricLabel">{names[i]}</span>
+					<div className="tvReading">
+						<strong title={metric.value.toLocaleString("ca-ES")}>
+							{compact.format(metric.value)}
+						</strong>
+						{changes && (
+							<span
+								className="tvChange"
+								role="img"
+								data-direction={Math.sign(metric.diff)}
+								title={signed.format(metric.diff)}
+								aria-label={`Canvi de ${names[i]} de ${t.name}: ${signed.format(metric.diff)}`}
+							>
+								{Math.abs(metric.diff) >= 1000
+									? signedShort.format(metric.diff)
+									: signed.format(metric.diff)}
+							</span>
+						)}
+					</div>
+					{metric.key !== "seguidors" && metric.key !== "likes" && (
+						<PublicBar
+							label={`${names[i]} de ${t.name}`}
+							value={metric.value}
+							diff={changes ? metric.diff : 0}
+							max={metric.key === "premis" ? 3 : 100}
+						/>
+					)}
+				</div>
+			))}
 		</div>
 	);
 }
@@ -61,8 +129,19 @@ export function Broadcast({
 	now,
 	left,
 	offline,
-}: { left: number; offline: boolean } & Props) {
+	lobbyCode,
+	mediaEndpoint,
+}: {
+	left: number;
+	offline: boolean;
+	lobbyCode?: ReactNode;
+	mediaEndpoint?: string;
+} & Props) {
 	const d = v.remote;
+	const screen = useRef<HTMLElement>(null);
+	const balanceRef = useBalanceMotion(v, v.changeRound ?? 0);
+	const [fullscreenError, setFullscreenError] = useState(false);
+	const lobby = v.phase === "vestibul";
 	const [frozen, set] = useState(now);
 	useEffect(() => {
 		if (!offline) set(now);
@@ -95,30 +174,63 @@ export function Broadcast({
 		(x) => active && x.people.includes(active.target) && active.item === 0,
 	);
 	return (
-		<section className="live television">
+		<section className="live television" ref={screen}>
 			<div className="tvTop">
 				<b>
 					<Radio /> ArrelsLive
 				</b>
 				<h1>{titles[v.phase]}</h1>
-				<span className="tvRound">
-					RONDA {v.round + 1} / {v.count}
-					<span className="roundRail" aria-hidden="true">
-						{Array.from({ length: v.count }, (_, i) => (
-							<i key={String(i + 1)} data-lit={i <= v.round} />
-						))}
-					</span>
-				</span>
+				<div className="tvControls">
+					{!lobby && (
+						<span className="tvRound">
+							Ronda {v.round + 1} / {v.count}
+							<span className="roundRail" aria-hidden="true">
+								{Array.from({ length: v.count }, (_, i) => (
+									<i key={String(i)} data-lit={i <= v.round} />
+								))}
+							</span>
+						</span>
+					)}
+					<button
+						type="button"
+						className="tvFullscreen"
+						onClick={async () => {
+							try {
+								if (document.fullscreenElement) await document.exitFullscreen();
+								else await screen.current?.requestFullscreen();
+								setFullscreenError(false);
+							} catch {
+								setFullscreenError(true);
+							}
+						}}
+					>
+						Pantalla completa
+					</button>
+				</div>
 			</div>
 			{d?.scene === "blank" ? (
 				<div className="interlude">VIRAL!</div>
 			) : (
-				<div className="tvGrid">
+				<div className="tvGrid" data-media={!!post?.media}>
 					<div
 						className="tvFocus"
+						data-scenic={lobby || (!post && v.phase === "creacio")}
 						key={`${v.phase}-${index}-${d?.scene}-${active?.target}-${active?.item}`}
 					>
-						{post && t && active && d ? (
+						{(lobby || (!post && v.phase === "creacio")) && (
+							<div className="tvScenery">
+								<Serra />
+							</div>
+						)}
+						{lobby ? (
+							<>
+								<h2>Uniu-vos a VIRAL!</h2>
+								{lobbyCode}
+								<p>
+									Codi de sala <strong>{v.code}</strong>
+								</p>
+							</>
+						) : post && t && active && d ? (
 							<>
 								<div className="eyebrow">
 									{highlight
@@ -138,6 +250,7 @@ export function Broadcast({
 								)}
 								<Player
 									key={post.media?.id}
+									mediaEndpoint={mediaEndpoint}
 									p={post}
 									target={active.target}
 									broadcast={{
@@ -241,11 +354,13 @@ export function Broadcast({
 											: v.title}
 								</h2>
 								<p>
-									{gala
-										? "Els caps estan votant."
-										: v.phase === "vot"
-											? "Els equips que no són finalistes voten des del mòbil."
-											: v.summary}
+									{v.phase === "revisio"
+										? "Els caps estan valorant les publicacions. Mantingueu aquesta pantalla oberta."
+										: gala
+											? "Els caps estan votant."
+											: v.phase === "vot"
+												? "Els equips que no són finalistes voten des del mòbil."
+												: v.summary}
 								</p>
 								{v.phase === "creacio" && (
 									<strong className={left <= 10 ? "countdown" : ""}>
@@ -255,34 +370,55 @@ export function Broadcast({
 							</>
 						)}
 					</div>
-					<div className="tvTable">
+					<section
+						className="tvTable"
+						ref={balanceRef}
+						aria-label="Marcador públic"
+						data-dense={ranks.length > 6}
+					>
 						<div className="tvLegend">
-							{prize
-								? "CANALS NOMINATS"
-								: final
-									? "MISSIONS COMPLETADES"
-									: "PER SEGUIDORS"}{" "}
-							<span>{ranks.length} CANALS</span>
+							<h2>{prize ? "Nominats" : final ? "Resultat" : "Marcador"}</h2>
+							{!!v.changeRound && (
+								<span className="tvBalance">
+									{wall ? "Balanç provisional" : "Balanç"} · R{v.changeRound}
+								</span>
+							)}
+							<span>
+								{ranks.length} {ranks.length === 1 ? "equip" : "equips"}
+							</span>
 						</div>
-						{ranks.map((team) => (
-							<div
-								key={team.name}
-								className={team.name === t?.name ? "onAir" : ""}
-							>
-								<div>
-									<b>{team.name}</b>
-									<small>
-										{final && !prize
-											? `${team.done}/5`
-											: v.phase === "creacio"
-												? team.publicStatus
-												: team.profileName}
-									</small>
-								</div>
-								<Indicators t={team} />
-							</div>
-						))}
-					</div>
+						<div className="tvTableHead" aria-hidden="true">
+							<span>Equip</span>
+							{names.map((name, i) => {
+								const Icon = icons[i];
+								return (
+									<span key={name}>
+										<Icon size={16} />
+										{name}
+									</span>
+								);
+							})}
+						</div>
+						<div className="tvTeamRows">
+							{ranks.map((team) => (
+								<article
+									key={team.name}
+									className={team.name === t?.name ? "tvTeam onAir" : "tvTeam"}
+								>
+									<div className="tvTeamName">
+										<Avatar index={team.avatar} photo={team.photo} />
+										<b>{team.name}</b>
+										<small>
+											{final && !prize
+												? `${team.done}/5 missions`
+												: (team.publicStatus ?? team.profileName)}
+										</small>
+									</div>
+									<Indicators t={team} changes={!!v.changeRound} />
+								</article>
+							))}
+						</div>
+					</section>
 				</div>
 			)}
 			<div className="tvFoot">
@@ -293,27 +429,41 @@ export function Broadcast({
 							? "Projecció en pausa"
 							: "● EN DIRECTE"}
 				</b>
+				{v.presence && (
+					<span className="tvPresence">
+						{v.presence.teams}/{v.teams.length} equips ·{" "}
+						{v.presence.participants} connexions de participants
+					</span>
+				)}
 				<span>
-					{gala && v.developments.length
-						? (() => {
-								const x =
-									v.developments[
-										Math.floor(now / 5000) % v.developments.length
-									];
-								return [x.name, " · R", x.origin, " · ", x.body].join("");
-							})()
-						: v.phase === "creacio"
-							? v.challenge
-							: wall
-								? "Reaccioneu i comenteu des del mòbil"
-								: "VIRAL! · Cau Arrels"}
+					{fullscreenError
+						? "El navegador limita la pantalla completa. Podeu maximitzar la finestra."
+						: gala && v.developments.length
+							? (() => {
+									const x =
+										v.developments[
+											Math.floor(now / 5000) % v.developments.length
+										];
+									return [x.name, " · R", x.origin, " · ", x.body].join("");
+								})()
+							: v.phase === "creacio"
+								? v.challenge
+								: wall
+									? "Reaccioneu i comenteu des del mòbil"
+									: "VIRAL! · Cau Arrels"}
 				</span>
 				<b>{v.code}</b>
 			</div>
 		</section>
 	);
 }
-export function Console({ v, send, now, left }: Props & { left: number }) {
+export function Console({
+	v,
+	send,
+	now,
+	left,
+	children,
+}: Props & { left: number; children: ReactNode }) {
 	const d = v.remote,
 		news = v.news,
 		staff = v.staff ?? [],
@@ -333,7 +483,7 @@ export function Console({ v, send, now, left }: Props & { left: number }) {
 							{v.phase === "creacio" ? "Enviaments" : "Revisió"} · R
 							{v.round + 1}
 							{v.phase === "creacio" && (
-								<em className="opsTime">
+								<em className="opsTime clock">
 									{v.paused ? "En pausa · " : ""}
 									{time(left)}
 								</em>
@@ -358,6 +508,7 @@ export function Console({ v, send, now, left }: Props & { left: number }) {
 					</button>
 				</div>
 			)}
+			{children}
 			<div className="ops">
 				<div>
 					<UsersRound />

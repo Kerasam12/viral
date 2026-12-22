@@ -35,13 +35,16 @@ function limit(key: string, max: number) {
 		attempts.delete(attempts.keys().next().value as string);
 }
 export async function POST(req: NextRequest) {
+	const projector = req.nextUrl.searchParams.get("projector") === "1";
+	const cookieName = deviceCookie(projector);
 	try {
 		ensure(
 			req.headers.get("origin") ===
 				`${new URL(req.url).protocol}//${req.headers.get("host")}`,
 		);
 		if (req.headers.has("x-viral-media")) {
-			const cookie = req.cookies.get(deviceCookie())?.value;
+			const cookie = req.cookies.get(cookieName)?.value;
+			ensure(!projector || req.headers.get("x-viral-media") === "read");
 			ensure(cookie);
 			const id = digest(cookie);
 			if (req.headers.get("x-viral-media") === "avatar") {
@@ -57,10 +60,17 @@ export async function POST(req: NextRequest) {
 		);
 		const c: Cmd = await req.json();
 		ensure(c && typeof c.op === "string");
-		const old = req.cookies.get(deviceCookie())?.value,
+		ensure(!projector || ["sync", "enter", "remote"].includes(c.op));
+		const old =
+				projector && c.op === "enter"
+					? undefined
+					: req.cookies.get(cookieName)?.value,
 			token = old || secret(),
 			id = digest(token);
-		ensure(old || c.op === "sync", "Actualitza abans de continuar.");
+		ensure(
+			old || c.op === "sync" || (projector && c.op === "enter"),
+			"Actualitza abans de continuar.",
+		);
 		if (["join", "enter", "create"].includes(c.op)) {
 			limit(id, 12);
 			limit("global", 180);
@@ -115,11 +125,20 @@ export async function POST(req: NextRequest) {
 				ensure(row, "Sala inexistent o caducada.");
 				r = row.state;
 				if (!device) {
+					if (projector) {
+						ensure(
+							typeof c.ticket === "string" &&
+								r.tickets[digest(c.ticket)]?.role === "pantalla",
+							"Cal una invitació d’ArrelsLive vàlida.",
+						);
+					}
 					enter(r, id, c, now);
 					changed = true;
 				}
 			}
-			ensure(r.members[id]);
+			ensure(
+				r.members[id] && (!projector || r.members[id].role === "pantalla"),
+			);
 			if (!device)
 				await q(
 					"insert into viral.devices(digest,room,seen) values($1,$2,$3)",
@@ -130,15 +149,16 @@ export async function POST(req: NextRequest) {
 					"update viral.devices set seen=$1 where digest=$2 and seen<$3",
 					[now, id, now - 5000],
 				);
-			const online =
-				testEnabled() && r.practice
-					? [...r.practice.filter((k) => r.members[k])]
-					: (
-							await q<{ digest: string }>(
-								"select digest from viral.devices where room=$1 and seen>$2",
-								[r.code, now - 30000],
-							)
-						).map((x) => x.digest);
+			const online = (
+				await q<{ digest: string }>(
+					"select digest from viral.devices where room=$1 and seen>$2",
+					[r.code, now - 30000],
+				)
+			).map((x) => x.digest);
+			if (testEnabled() && r.practice)
+				for (const member of r.practice)
+					if (r.members[member] && !online.includes(member))
+						online.push(member);
 			const time = Date.now();
 			ensure(time < r.expires);
 			const previous = JSON.stringify(r);
@@ -250,7 +270,7 @@ export async function POST(req: NextRequest) {
 		}
 		const res = NextResponse.json(data, { headers });
 		if (!old)
-			res.cookies.set(deviceCookie(), token, {
+			res.cookies.set(cookieName, token, {
 				httpOnly: true,
 				sameSite: "strict",
 				secure: req.nextUrl.protocol === "https:",

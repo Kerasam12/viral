@@ -9,23 +9,17 @@ test('més seguidors no empitjoren el balanç i cada mil aporten 3 € nets',()=
  for(let s=0;s<=100000;s++){
   const r=liquida({saldo:100000,seguidors:s,likesNous:0})
   assert.ok(r.saldoFinal>=last)
-  if(s%1000===0) assert.equal(r.saldoFinal,60000+300*s/1000)
+  if(s%1000===0) assert.equal(r.saldoFinal,300*s/1000)
   last=r.saldoFinal
  }
 })
-test('un anunci de 600 € evita arribar a zero al final de sis rondes amb mil likes per als nou perfils',()=>{
- for(const p of cat('perfils').perfils){
- const start=p.inicials.diners*100
- for(const extra of [0,60000]){
- let saldo=start
- for(let n=1;n<=6;n++) saldo=liquida({saldo,seguidors:p.inicials.seguidors,likesNous:1000,bonusLikesPercent:p.id==='criptobro'?20:0,campanyes:n===3?extra:0}).saldoFinal
- assert.ok(extra?saldo>0:saldo<start)
- }
- }
+test("un patrocini de 600 euros cobreix bona part del cost fix",()=>{
+ const base={saldo:120000,seguidors:10000,likesNous:1000}
+ assert.equal(liquida({...base,campanyes:60000}).saldoFinal-liquida(base).saldoFinal,60000)
 })
 test('cost de vida sense deute i cobrament en descans',()=>{
  const r=liquida({saldo:50,seguidors:10000,likesNous:0})
- assert.equal(r.costVida,42000);assert.equal(r.saldoFinal,0);assert.ok(r.crisi)
+ assert.equal(r.costVida,102000);assert.equal(r.saldoFinal,0);assert.ok(r.crisi)
 })
 test('compres amb saldo positiu, torn següent i límit de permanents',()=>{
  assert.throws(()=>compra(articles,'camera',90000,2,0))

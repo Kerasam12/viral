@@ -170,7 +170,7 @@ test("Salut, descans, patrocini i recuperació conjunta en dos torns", () => {
 	a.crisis = "confiança";
 	const trust = calculate(g).after[0];
 	assert.equal(trust.credibilitat, 26);
-	assert.equal(trust.diners, 473.2);
+	assert.equal(trust.diners, 173.2);
 	a.crisis = "saldo";
 	s.diners = 0;
 	assert.ok(calculate(g).after[0].diners >= 1700);
@@ -248,7 +248,7 @@ test("Una disculpa retirada no recupera credibilitat ni cobra la donació", () =
 	const r = calculate(g);
 	assert.deepEqual(r.after[0], {
 		...g.teams[0].stats,
-		diners: 1508,
+		diners: 908,
 		polemica: 18,
 	});
 	assert.equal(r.outcome?.channels[0].crisis, "confiança");
@@ -393,9 +393,42 @@ test("La polèmica decau en descans i la del rival desplaça l’atenció", () =
 	g.teams[0].stats.salutMental = 0;
 	const rest = calculate(g);
 	assert.equal(rest.after[0].polemica, 10);
-	assert.equal(rest.after[0].diners, 1508);
+	assert.equal(rest.after[0].diners, 908);
 	g.season.channels[0].crisis = "salut";
 	const enforced = calculate(g);
 	assert.equal(enforced.after[0].diners, rest.after[0].diners);
 	assert.equal(enforced.after[0].polemica, rest.after[0].polemica);
+});
+test("El balanç de campanya separa el cobrament, la nota mínima i els motius", () => {
+	const g = game(),
+		a = g.season.channels[0];
+	a.special = 0;
+	prepare(g);
+	const offer = a.offers[0];
+	a.plan.offer = offer.id;
+	const post = g.posts[0];
+	post.body = offer.marca.empresa;
+	post.sponsor = true;
+	post.grades = [4, 6];
+	const read = () => calculate(g).outcome?.channels[0].campaignResult;
+	const pass = read();
+	assert.ok(pass && pass.amount > 0);
+	assert.equal(pass.average, 5);
+	assert.deepEqual(pass.reasons, []);
+	post.grades = [4, 5];
+	const fail = read();
+	assert.ok(fail && fail.amount < 0);
+	assert.equal(fail.average, 4.5);
+	assert.equal(fail.reasons.length, 1);
+	assert.match(fail.reasons[0], /mitjana/);
+	post.sponsor = false;
+	assert.equal(read()?.reasons.length, 2);
+	post.grades = [7, 8];
+	assert.match(read()?.reasons[0] ?? "", /confirmat/);
+	post.signals = [{ hidden: true }];
+	post.grades = [];
+	assert.equal(read()?.average, null);
+	assert.deepEqual(read()?.reasons, ["La publicació no era visible al mur."]);
+	a.plan.offer = undefined;
+	assert.equal(read(), undefined);
 });

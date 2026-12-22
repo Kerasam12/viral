@@ -1,5 +1,12 @@
 # VIRAL! · Coautoria i republicacions
 
+## Diferència entre Col·labora i Autoria
+
+- **Col·labora** és un acord de la ronda actual en partides de cinc a vuit rondes. Abans d’enviar la principal, els dos equips s’han de triar recíprocament a **Canal col·laborador**. La selecció queda registrada quan cadascú envia la seva principal. Quan es resol la ronda, dues principals visibles amb selecció recíproca donen el benefici normal als dos canals. Una tria unilateral queda sense confirmar. El nou torn esborra aquesta selecció.
+- Els caps acrediten per separat cada **missió cooperativa** a partir de les dues peces. Per completar-la, cal tenir-la desbloquejada, obtenir una mitjana de la principal d’almenys 5, complir el seu objectiu i disposar d’una plaça dins les dues missions de la ronda. [Validació de missions](FITA-6.md)
+- **Autoria** envia una invitació que l’altre principal accepta o declina a la mateixa ronda. Es comparteix la secundària i es calcula la recompensa quan es resol aquesta ronda.
+- **Regals i reptes** té un circuit diferent. Els reptes enviats amb un objecte s’encarreguen per a la ronda següent. El destinatari els accepta o rebutja durant aquella ronda. [Regals i reptes](REGALS-I-REPTES.md)
+
 ## Publicar amb un altre canal
 
 1. Cada equip envia primer la seva pròpia resposta al repte.

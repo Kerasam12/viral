@@ -10,6 +10,8 @@ test('20 empreses, sis controvertides, de dos a tres perfils preferits vàlids',
  assert.equal(cat.empreses.length,20)
  assert.equal(cat.empreses.filter((m:any)=>m.intern.risc==='alt').length,6)
  for (const m of cat.empreses){
+  assert.ok(m.activitat.length>20 && m.encarrec.length>50)
+  assert.equal(vistaEquip({...oferta,marca:m},'A').activitat,m.activitat)
   assert.ok([2,3].includes(m.preferits.length))
   assert.ok(m.preferits.every((id:string)=>perfils.some((p:any)=>p.id===id)))
  }
@@ -23,7 +25,7 @@ test('tots els perfils reben una oferta controvertida encara que no hi hagi cap 
 })
 test('la vista privada no filtra risc, efectes ni afinitats',()=>{
  assert.throws(()=>vistaEquip(oferta,'B'))
- assert.deepEqual(Object.keys(vistaEquip(oferta,'A')).sort(),['id','empresa','format','encarrec','importCentims','rebuda','estat'].sort())
+ assert.deepEqual(Object.keys(vistaEquip(oferta,'A')).sort(),['id','empresa','activitat','format','encarrec','importCentims','rebuda','estat'].sort())
 })
 test('preu creix amb seguidors i afinitat',()=>{
  const preu=(seguidors:number,perfil:string)=>genera(cat,{...c,seguidors,perfil},1,2,0,0)!.importCentims

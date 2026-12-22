@@ -27,6 +27,14 @@ Una sola aplicació, un perfil d’equip i unes estadístiques compartides per A
 | Activitat | Comentaris, notificacions, ofertes privades, invitacions i [bústia dels personatges](28-personatges.md) |
 | Perfil | Nom i foto triats, estadístiques, missions, inventari i publicacions |
 
+## Mur simplificat
+
+El mur principal és **Inici** dins d’Arrels Social. Mostra una sola columna amb les publicacions més recents. Manté **Crear** a l’abast del polze i ofereix **El meu canal** per recuperar les peces pròpies, compartides o republicades. ArrelsX, ArrelsGram i ArrelsTok són filtres opcionals dins del mateix mur. L’ordre recomanat i les reaccions especials queden en controls secundaris.
+
+Cada targeta mostra avatar, nom o coautors, contingut i una fila amb **M’agrada**, **No m’agrada**, **Comentaris** i **Republica** quan pertoqui. Durant la creació, **Crea la publicació** porta a l’editor. El mur es publica després de la valoració dels caps. Els comentaris s’obren quan es toquen. La republicació mostra el nom de qui comparteix i l’autoria original en una sola targeta. Les històries tenen una franja curta si n’hi ha. Les dades de partit i els detalls de viralitat es poden consultar des de Stats o obrint el detall. Les estadístiques continuen al capdamunt de la pantalla inicial de l’equip i del resum dels caps.
+
+Els avisos indiquen el pas següent amb text, també quan encara no hi ha peces disponibles. Comprovar a 360 i 390 px que una persona nova pot trobar **Crear**, reconèixer l’autor, reaccionar i tornar al seu canal sense explicació prèvia. Conservar les funcions de [coautoria i republicació](../COAUTORIA-I-REPUBLICACIONS.md) i els controls de moderació.
+
 ## Comptes de cau · 176
 
 Els [sis comptes de cau](32-comptes-caus.md) poden publicar i participar al mur. Els seus noms d’usuari són interns. No contactar amb entitats reals.

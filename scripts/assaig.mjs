@@ -108,10 +108,13 @@ try {
 	page.setDefaultTimeout(8000);
 	await page.goto(`${base}/sala`);
 	await page.locator('[data-icon="shop"]').waitFor();
+	const tabs = context.pages().length;
 	await page.locator('[data-icon="shop"]').click();
-	await page.locator('[data-app="shop"][open]').waitFor();
+	const shop = page.getByRole("dialog", { name: "Botiga Arrels" });
+	assert.equal(context.pages().length, tabs);
+	await shop.getByRole("heading", { name: "Botiga Arrels" }).waitFor();
 	assert.ok(
-		await page.evaluate(
+		await shop.evaluate(
 			() => document.documentElement.scrollWidth <= innerWidth,
 		),
 	);
@@ -120,6 +123,7 @@ try {
 			path: join(process.env.VIRAL_PREVIEW, "botiga.png"),
 			fullPage: true,
 		});
+	await shop.getByRole("button", { name: "Tanca" }).click();
 	await context.setOffline(true);
 	await page.locator("textarea").last().fill("Conservem aquest esborrany");
 	await context.setOffline(false);
@@ -160,6 +164,10 @@ try {
 		await panel.screenshot({
 			path: join(process.env.VIRAL_PREVIEW, "regals.png"),
 		});
+	await page
+		.locator(".channelNav")
+		.getByRole("button", { name: /Bústia/ })
+		.click();
 	await page.locator(".giftPanel summary").click();
 	await page.getByRole("button", { name: "Proposa el repte" }).click();
 	await page.getByText(/Proposta per a la ronda/).waitFor();
@@ -168,6 +176,7 @@ try {
 
 	const titles = new Set();
 	for (let j = 0; j < 6; j++) {
+		const expectedCampaigns = new Map();
 		const rooms = await sync();
 		const live = rooms.at(-1);
 		assert.equal(live.box, undefined);
@@ -208,6 +217,7 @@ try {
 					version: 0,
 					plan,
 				};
+				if (plan.offer) expectedCampaigns.set(i, offer.empresa);
 				await t.act("send", fields);
 				if (!i) {
 					const again = await t.api("send", {
@@ -233,8 +243,7 @@ try {
 					() => document.documentElement.scrollWidth <= innerWidth,
 				),
 			);
-			await browser.close();
-			browser = undefined;
+			await cc.close();
 		}
 		const late = await teams[0].get();
 		assert.ok(
@@ -277,6 +286,20 @@ try {
 		assert.ok(!JSON.stringify(wall).includes("privat-assaig"));
 		if (j === 1) assert.ok(wall.spotlights.some((x) => x.code === "V01"));
 		assert.equal(wall.phase, "mur");
+		assert.equal(wall.campaignResult, undefined);
+		for (const [index, brand] of expectedCampaigns) {
+			const result = (await teams[index].get()).campaignResult;
+			assert.equal(result.brand, brand);
+			assert.ok(result.amount > 0);
+			assert.deepEqual(result.reasons, []);
+			if (index === 0) {
+				await page.reload();
+				await page.locator(".campaignBalance").waitFor();
+				assert.ok(
+					(await page.locator(".campaignBalance").innerText()).includes(brand),
+				);
+			}
+		}
 		assert.ok(wall.teams.every((t) => t.values.length === 5 && !t.missions));
 		assert.ok(!JSON.stringify(wall).includes("Resposta sintètica"));
 		const target = wall.teams.findIndex((t, k) => k !== 0 && t.posts.length);

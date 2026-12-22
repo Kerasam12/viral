@@ -1,5 +1,7 @@
 # VIRAL! · Arrels Social i formats de publicació
 
+> [Funcionament actual del mur i l’editor](ARRELS-SOCIAL.md) · La iteració posterior posa el mur cronològic a **Inici** i els tres formats bàsics al mateix nivell.
+
 > [Coautoria i republicacions](COAUTORIA-I-REPUBLICACIONS.md) · Dos canals poden compartir una secundària. El mur mostra l’autoria original en republicar.
 
 ## Del repte al mur

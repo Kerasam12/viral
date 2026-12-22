@@ -1,5 +1,8 @@
 # Fita 7 · Panell dels caps i ArrelsLive
 
+La [barra dels caps](disseny/22-panell-caps.md) reuneix el marcador, els controls, la cua personal i el projector. Per veure [ArrelsLive](disseny/23-arrelslive.md) en el mateix dispositiu, prem **Obre el projector** i **Mostra ArrelsLive aquí**. Si vols gestionar alhora la projecció i la partida, fes servir la invitació en un altre dispositiu.
+
+
 [Primera partida](GUIA-RAPIDA.md) · [Posar en marxa la xarxa](MULTIJUGADOR.md) · [Estat del projecte](ESTAT.md)
 
 ## Per dirigir la primera sessió

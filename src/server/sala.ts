@@ -118,6 +118,7 @@ type Phase =
 	"vestibul" | "creacio" | "revisio" | "mur" | "gala" | "vot" | "final";
 export type Room = {
 	practice?: string[];
+	practiceSeats?: Record<string, string>;
 	voices?: Voices;
 	remote?: Remote;
 	newsPage?: number;
@@ -815,6 +816,8 @@ export function command(
 				s &&
 				!s.skipped &&
 				!s.pieces.length &&
+				(c.op !== "buy" ||
+					(!s.pending && (c.target === undefined || c.target === i))) &&
 				s.version === c.version &&
 				(c.op === "buy" ? buy : decline)(g, i, c.choice),
 			"Compra no disponible. Revisa el saldo i les tres places permanents.",
@@ -1344,6 +1347,17 @@ export function view(r: Room, id: string, now: number, online: string[]) {
 			: [];
 	const caps = capIds(r).filter((k) => online.includes(k));
 	return {
+		presence:
+			m.role === "pantalla"
+				? {
+						teams: r.teams.filter((_, k) => onlineTeam(r, k, online)).length,
+						participants: online.filter(
+							(device) =>
+								r.members[device]?.role === "principal" ||
+								r.members[device]?.role === "ajudant",
+						).length,
+					}
+				: undefined,
 		full: !!g?.season,
 		voices: voiceView(r, id, online),
 		remote: cap || m.role === "pantalla" ? r.remote : undefined,
@@ -1403,6 +1417,10 @@ export function view(r: Room, id: string, now: number, online: string[]) {
 		bulletin: g && bulletin(g),
 		developments: g ? updates(g) : [],
 		box: g && i >= 0 ? mailbox(g, i) : undefined,
+		campaignResult:
+			g && i >= 0 && visible
+				? g.history[g.round]?.outcome?.channels[i].campaignResult
+				: undefined,
 		report:
 			g && i >= 0 && visible
 				? g.history[g.round]?.outcome?.channels[i].log
@@ -1450,11 +1468,29 @@ export function view(r: Room, id: string, now: number, online: string[]) {
 		role: m.role,
 		alias: m.name,
 		practice: r.practice?.includes(id) || undefined,
+		practiceRoles:
+			r.practice?.includes(id) && r.practiceSeats
+				? Object.entries(r.practiceSeats).flatMap(([seat, device]) => {
+						const member = r.members[device];
+						if (!member) return [];
+						const team = r.teams[member.team]?.name;
+						const label =
+							member.role === "pantalla"
+								? "ArrelsLive"
+								: member.role === "cap"
+									? member.name
+									: member.role === "ajudant"
+										? `Ajudant · ${team}`
+										: team;
+						return [{ seat, label, active: device === id, role: member.role }];
+					})
+				: undefined,
 		me: i,
 		count: r.count,
 		phase: r.phase,
 		epoch: r.epoch,
 		round: g?.round ?? -1,
+		changeRound: m.role === "pantalla" ? g?.history.length : undefined,
 		now,
 		expires: r.expires,
 		deadline: r.deadline,
@@ -1516,11 +1552,20 @@ export function view(r: Room, id: string, now: number, online: string[]) {
 				team = g?.teams[k],
 				s = r.slots[k],
 				before = g?.history[g.round]?.before[k];
-			const values = team
+			// A la pantalla conservem el darrer balanç fins que es resolgui el torn nou.
+			const last = m.role === "pantalla" ? g?.history.at(-1) : undefined;
+			const baseline = last
+				? (g?.history.at(-2)?.after[k] ?? last.before[k])
+				: before;
+			const result = last && !visible ? last.after[k] : team?.stats;
+			const stats =
+				team?.stats ??
+				(m.role === "pantalla" ? perfils[t.profile].inicials : undefined);
+			const values = stats
 				? keys.slice(0, own ? 8 : 5).map((key) => ({
 						key,
-						value: team.stats[key],
-						diff: before ? team.stats[key] - before[key] : 0,
+						value: stats[key],
+						diff: baseline && result ? result[key] - baseline[key] : 0,
 					}))
 				: [];
 			return {
@@ -1534,15 +1579,21 @@ export function view(r: Room, id: string, now: number, online: string[]) {
 				uploading: own && !!s?.pending,
 				notice: own ? s?.notice : undefined,
 				publicStatus:
-					m.role === "pantalla" && r.phase === "creacio"
-						? s?.pieces.length
-							? "Enviat"
-							: s?.skipped
-								? "Descans"
-								: onlineTeam(r, k, online)
-									? "Creant"
-									: "Sense connexió"
-						: undefined,
+					m.role === "pantalla" && r.phase === "vestibul"
+						? onlineTeam(r, k, online)
+							? "Connectat"
+							: "Sense connexió"
+						: m.role === "pantalla" && ["creacio", "revisio"].includes(r.phase)
+							? s?.pieces.length
+								? "Enviat"
+								: s?.skipped
+									? "Descans"
+									: onlineTeam(r, k, online)
+										? r.phase === "creacio"
+											? "Creant"
+											: "Sense enviament"
+										: "Sense connexió"
+							: undefined,
 				profileName: perfils[t.profile].especialitzacio,
 				history:
 					g && k === i

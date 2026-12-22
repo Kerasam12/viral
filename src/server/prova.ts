@@ -5,6 +5,7 @@ export function testEnabled() {
 	return process.env.VIRAL_PROVA === "1";
 }
 
-export function deviceCookie() {
-	return testEnabled() ? "viral_device_prova" : "viral_device";
+export function deviceCookie(projector = false) {
+	const name = projector ? "viral_projector" : "viral_device";
+	return testEnabled() ? `${name}_prova` : name;
 }

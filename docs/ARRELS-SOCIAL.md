@@ -1,5 +1,19 @@
 # Arrels Social · Guia del mur
 
+## Pantalla del canal en multijugador
+
+[Vista mòbil de la ronda](imatges/canal-arrels.png) · [Missions del canal](imatges/missions-arrels.png)
+
+El nom i l’avatar obren el perfil. A la dreta hi ha la ronda i el temps restant. A sota, les quatre barres mostren popularitat, polèmica, credibilitat i salut. Els comptadors mostren seguidors, likes, diners i premis. Les dades privades es mantenen al canal de l’equip.
+
+- **Missions** mostra el progrés i els objectius desbloquejats. **Evolució** permet consultar les xifres exactes i l’historial.
+- **Respon** porta a les opcions de la notícia. Tria una decisió, prepara el text, la foto o el vídeo i confirma la publicació. Si queda espai per a una secundària, el botó passa a dir **Afegir**.
+- En temporades de cinc rondes o més, el mòbil principal pot obrir **Bústia** per consultar campanyes, regals, reptes i col·laboracions. **Botiga** obre el catàleg. Les finestres es tanquen amb **Tanca** o **Esc** i mantenen l’esborrany.
+- Durant la revisió es mostra el rebut. Quan es resol la ronda, el mur s’obre directament amb **Inici**, **El meu canal** i **Històries** si n’hi ha. Els filtres i la classificació es poden desplegar.
+
+El fitxer portable conserva l’escriptori compartit d’Arrels OS.
+
+
 > [Coautoria i republicacions](COAUTORIA-I-REPUBLICACIONS.md) · Dos canals poden compartir una secundària. El mur mostra l’autoria original en republicar.
 
 > [Fita 12 · Arrels Social i formats de publicació](ARRELS-SOCIAL-FITA-12.md) · Comunicats, mems i un mur amb ordre recomanat o cronològic.
@@ -13,7 +27,7 @@
 > [Fita 11 · Editor i moderació](FITA-11.md) · Podeu triar un fitxer o emprar la càmera del mòbil. Una retirada elimina la peça de la cua i els beneficis de la publicació.
 
 
-> [Fita 10 · Arrels OS i primera partida](FITA-10.md) · Premeu **Prova una ronda** per practicar sense publicar. Durant el joc, **Crear** porta directament a la resposta.
+> [Fita 10 · Arrels OS i primera partida](FITA-10.md) · Premeu **Prova una ronda** per practicar sense publicar. Durant el joc, **Respon** porta directament a la decisió.
 
 > [Fita 9 · Narrativa i equilibri](FITA-9.md) · En partides de 5 a 8 rondes, obriu **Què ha passat després?** per veure com repercuteixen les decisions anteriors. Els caps no han de fer cap pas extra.
 
@@ -36,16 +50,16 @@
 
 1. A l’ordinador del cap, executeu `npm run xarxa` a l’arrel del projecte. Obriu l’adreça Wi-Fi que acaba en `/sala`. El fitxer VIRAL.html continua sent el joc compartit en un sol dispositiu.
 2. Trieu **Soc cap**. La sala comença en mode de text. Per a un assaig amb material fictici autoritzat, marqueu **Activa fotos i vídeos** abans de crear-la. Si el cau no té confirmades les autoritzacions d’imatge, veu i projecció, mantingueu el mode de text. No pengeu documents personals al joc.
-3. Convideu un altre cap i feu entrar almenys dos equips. En començar, trieu A, B o C. El mòbil principal pot adjuntar una foto o un vídeo. El selector del dispositiu pot oferir la càmera o la galeria. Els ajudants poden proposar textos.
+3. Convideu un altre cap i feu entrar almenys dos equips. A cada ronda, premeu **Respon**, trieu A, B o C i feu servir **Text**, **Foto** o **Vídeo**. La foto i el vídeo tenen accessos separats per triar un fitxer o utilitzar la càmera si el navegador ho permet. Els ajudants poden proposar textos. **Altres formats** conté la història, el mem, el comunicat o l’enquesta quan hi encaixen.
 4. Afegiu el peu o resum. Espereu **Adjunt validat**, premeu **Confirma i publica** i comproveu el rebut. La previsualització local encara és privada. Si hi ha poc temps, trieu **Continua només amb text** i confirmeu el text. No es publica cap esborrany automàticament.
-5. Dos caps puntuen cada peça. Quan el cap resol la ronda, s’obre **Arrels Social**. Els equips poden canviar de filtre o consultar **Classificació i canvis de la ronda**. A ArrelsLive es veuen els equips, els indicadors públics i les peces visibles. Els comentaris no es projecten.
+5. Dos caps puntuen cada peça. Quan el cap resol la ronda, s’obre **Arrels Social**. **Inici** mostra primer les peces més recents. Obriu **El meu canal** per veure què heu publicat, compartit o republicat. **Històries** apareix quan n’hi ha i **Filtres i ordre** desplega ArrelsX, ArrelsGram, ArrelsTok i l’ordre recomanat. El detall de puntuació és a **Classificació i canvis de la ronda**. A ArrelsLive es veuen els equips, els indicadors públics i les peces visibles. Els comentaris no es projecten.
 6. Al final, premeu **Tanca i esborra**. Esborreu també les còpies de prova de les galeries dels mòbils si escau.
 
 ## Formats
 
 | Secció | Què s’hi publica | Límit |
 | --- | --- | --- |
-| Per a tu | Mur mixt de la ronda | Una peça principal i fins a dues secundàries per equip |
+| Inici | Mur mixt de la ronda, cronològic per defecte | Una peça principal i fins a dues secundàries per equip |
 | ArrelsX | Tuit o alternativa escrita | 280 caràcters per tuit, 600 per a un guió o descripció |
 | ArrelsGram | Foto amb peu | JPEG, PNG o WebP de fins a 5 MB i 280 caràcters |
 | ArrelsTok | Vídeo amb resum | MP4, MOV o WebM de fins a 20 s i 15 MB, amb 280 caràcters |
@@ -56,7 +70,7 @@ Les pestanyes comparteixen publicacions, comentaris i reaccions. Les miniatures 
 
 Cada equip pot reaccionar una vegada a una publicació aliena. Triar una altra reacció substitueix l’anterior, també des del mòbil d’un ajudant. Hi ha set opcions que inclouen m’agrada, no m’agrada, gràcia, sorpresa, indignació, suport i brutal. Són independents dels likes de l’audiència fictícia. El marcador es recalcula fins que els caps tanquen el mur.
 
-A **Comentaris**, escriviu un text o adapteu una de les quatre plantilles. El pilot admet 180 caràcters i fins a deu comentaris per equip i peça. La denúncia d’una peça o d’un comentari només es mostra als caps. Els caps poden retirar-los. La petició de lectura següent ja queda bloquejada per a una peça retirada i el mur s’actualitza en la sincronització següent. Una captura o còpia externa prèvia queda fora del control del joc.
+La targeta mostra l’autoria, la peça i els m’agrades del públic fictici. **M’agrada**, **No m’agrada**, **Comentaris** i **Republica** són les accions directes quan pertoquen. A **Comentaris**, podeu escriure o obrir **Plantilles**. **Més opcions** conté les reaccions especials, el detall del públic i els avisos als caps. El pilot admet 180 caràcters i fins a deu comentaris per equip i peça. La denúncia d’una peça o d’un comentari només es mostra als caps. Els caps poden retirar-los. La petició de lectura següent ja queda bloquejada per a una peça retirada i el mur s’actualitza en la sincronització següent. Una captura o còpia externa prèvia queda fora del control del joc.
 
 ## Si la càrrega s’interromp
 
