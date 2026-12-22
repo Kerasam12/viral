@@ -1,0 +1,519 @@
+{
+  "estat": "proposta_pilot",
+  "perfils": [
+    {
+      "id": "gamer",
+      "especialitzacio": "Gamer",
+      "lema": "Una partida més i pleguem.",
+      "historia": "Vas començar retransmetent tornejos al menjador del cau. El dia que va caure la connexió, vas narrar la final amb fitxes de cartró. Encara et demanen la revenja.",
+      "inicials": {
+        "seguidors": 36000,
+        "diners": 1800,
+        "popularitat": 57,
+        "credibilitat": 47,
+        "salutMental": 63,
+        "polemica": 28,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1.05,
+      "passiva": "Segona vida. Redueix un 20% les pèrdues ordinàries de seguidors per qualitat de la peça. No afecta les crisis.",
+      "debilitat": "Marató. Cada vídeo costa 2 punts extra de salut mental.",
+      "missions": [
+        {
+          "id": "gamer-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Guanya 800 seguidors respecte de l’inici de la partida.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "gamer-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Organitza un torneig amb un altre canal. Un proposa les regles i l’altre publica el resultat fictici.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "gamer-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Narra una jugada com si fos una final.",
+          "validacio": "Descriu una decisió i el seu resultat en estil de retransmissió."
+        },
+        {
+          "id": "gamer-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Aconsegueix 1.500 likes amb una sola publicació.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "gamer-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Intercanvieu dos consells de joc. Cada canal publica el consell rebut i cita qui l’ha donat.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "humorista",
+      "especialitzacio": "Humorista",
+      "lema": "El públic encara recorda aquella olla de macarrons.",
+      "historia": "Un acudit al foc de camp va acabar convertit en un mem. Ara tothom espera que facis riure fins i tot quan la notícia és delicada.",
+      "inicials": {
+        "seguidors": 39000,
+        "diners": 1200,
+        "popularitat": 70,
+        "credibilitat": 42,
+        "salutMental": 60,
+        "polemica": 37,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 0.9,
+      "passiva": "Efecte rialla. Si la peça obté un 7 o més, augmenta l’abast un 15%.",
+      "debilitat": "Fora de context. Si una carta et genera polèmica, suma-hi 4 punts més.",
+      "missions": [
+        {
+          "id": "humorista-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Aconsegueix 1.500 likes amb una publicació.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "humorista-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Feu un acudit a dues bandes. Un canal planteja la situació i l’altre publica el desenllaç.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "humorista-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Fes un mem sobre la situació.",
+          "validacio": "Presenta una expectativa i una realitat que la contradigui. Pot ser només text."
+        },
+        {
+          "id": "humorista-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Puja 3 punts de popularitat en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "humorista-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Intercanvieu dos mems. Cada equip adapta el de l’altre i en reconeix l’autoria.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "activista",
+      "especialitzacio": "Activista",
+      "lema": "Del comunicat a l’acció.",
+      "historia": "Un dia vas convocar el barri per netejar la riera i només va aparèixer una persona. Entre totes dues vau omplir sis bosses. Ara fas servir el canal per organitzar la gent.",
+      "inicials": {
+        "seguidors": 18000,
+        "diners": 1400,
+        "popularitat": 42,
+        "credibilitat": 78,
+        "salutMental": 79,
+        "polemica": 22,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 0.85,
+      "passiva": "Paraula donada. Quan una decisió de carta dona credibilitat, guanya 3 punts addicionals.",
+      "debilitat": "Llistó alt. Quan una decisió de carta resta credibilitat, perd 2 punts addicionals.",
+      "missions": [
+        {
+          "id": "activista-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Acaba una ronda amb almenys 75 de credibilitat i 15 de polèmica o menys.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "activista-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Convoqueu una acció solidària conjunta. Cada canal assumeix i publica una tasca diferent.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "activista-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Proposa una alternativa sense pressupost.",
+          "validacio": "Explica què faries amb material reutilitzat o ajuda voluntària."
+        },
+        {
+          "id": "activista-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Guanya 400 seguidors en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "activista-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Publiqueu un comunicat conjunt. Un canal aporta un fet de la carta i l’altre proposa una solució.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "especialitzacio": "Fitness",
+      "lema": "Tot entrenament necessita una pausa.",
+      "historia": "Vas intentar retransmetre una classe de gimnàstica des d’una tenda massa baixa. El vídeo va triomfar. Ara prepares reptes que tothom pugui adaptar.",
+      "inicials": {
+        "seguidors": 27000,
+        "diners": 2600,
+        "popularitat": 52,
+        "credibilitat": 55,
+        "salutMental": 92,
+        "polemica": 12,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1.1,
+      "passiva": "Bon ritme. Cada vídeo desgasta 2 punts menys de salut mental.",
+      "debilitat": "Excés de ritme. Des de la tercera ronda consecutiva publicant, cada peça costa 3 punts addicionals fins a fer una pausa.",
+      "missions": [
+        {
+          "id": "fitness-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Guanya 600 seguidors respecte de l’inici de la partida.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "fitness-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Prepareu un repte conjunt. Un canal presenta el repte i l’altre en publica una adaptació accessible.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "fitness-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Inventa un repte accessible.",
+          "validacio": "Ofereix dues maneres de participar, una sense esforç físic."
+        },
+        {
+          "id": "fitness-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Aconsegueix 1.100 likes amb una sola peça.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "fitness-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Organitzeu una pausa digital conjunta. Tots dos canals anuncien el mateix horari i cadascun suggereix una activitat diferent.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "foodie",
+      "especialitzacio": "Foodie",
+      "lema": "Avui cuinem amb el que queda al rebost.",
+      "historia": "Vas fer una ressenya de tres entrepans idèntics i vas trobar motius per puntuar-los diferent. Des d’aleshores el públic et porta qualsevol cosa perquè la tastis amb la imaginació.",
+      "inicials": {
+        "seguidors": 29000,
+        "diners": 3100,
+        "popularitat": 50,
+        "credibilitat": 59,
+        "salutMental": 68,
+        "polemica": 19,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1.2,
+      "passiva": "Entra pels ulls. Les publicacions amb fotografia obtenen un 15% més d’abast.",
+      "debilitat": "Cuina lenta. Les publicacions amb fotografia costen 2 punts extra de salut mental.",
+      "missions": [
+        {
+          "id": "foodie-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Augmenta el saldo en 300 € respecte de l’inici de la partida.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "foodie-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Feu un menú a quatre mans. Un canal presenta el plat principal i l’altre les postres.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "foodie-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Cuina la notícia.",
+          "validacio": "Converteix la decisió en una recepta amb tres ingredients simbòlics."
+        },
+        {
+          "id": "foodie-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Aconsegueix 1.200 likes amb una publicació.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "foodie-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Intercanvieu ressenyes de dos plats inventats. Cada canal valora el plat de l’altre i explica la nota.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "criptobro",
+      "especialitzacio": "Criptobro",
+      "lema": "El teu millor actiu és la calculadora.",
+      "historia": "La teva moneda fictícia, la Pinya, va passar de valer dos cromos a valer mitja galeta. El públic vol entendre on van anar a parar els cromos.",
+      "inicials": {
+        "seguidors": 23000,
+        "diners": 4600,
+        "popularitat": 62,
+        "credibilitat": 34,
+        "salutMental": 65,
+        "polemica": 41,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1.3,
+      "passiva": "Comissions. Guanya un 20% més en el component ordinari d’ingressos per likes.",
+      "debilitat": "Lletra petita. Cada contracte ordinari remunerat genera 5 punts de polèmica addicionals.",
+      "missions": [
+        {
+          "id": "criptobro-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Augmenta el saldo en 350 € respecte de l’inici de la partida.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "criptobro-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Acordeu una oferta fictícia entre canals. Un publica les condicions i l’altre confirma què aporta cada part.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "criptobro-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Crea una moneda absurda.",
+          "validacio": "Dona-li un nom i un ús fictici relacionat amb la carta."
+        },
+        {
+          "id": "criptobro-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Guanya 500 seguidors en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "criptobro-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Prepareu un pressupost conjunt fictici. Un equip publica dos costos i l’altre en comprova el total.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "cantant",
+      "especialitzacio": "Cantant",
+      "lema": "Fins i tot les disculpes tenen tornada.",
+      "historia": "Una nit de pluja vas improvisar una cançó sobre els mitjons molls. L’endemà ja la cantava tot el campament. Ara busques el segon èxit.",
+      "inicials": {
+        "seguidors": 42000,
+        "diners": 1900,
+        "popularitat": 66,
+        "credibilitat": 46,
+        "salutMental": 57,
+        "polemica": 32,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1.05,
+      "passiva": "Bis. Si la peça rep alguna interacció d’un altre equip, afegeix 3 punts de popularitat una sola vegada.",
+      "debilitat": "Gira intensa. Dos vídeos en rondes consecutives fan que el segon costi 3 punts extra de salut mental.",
+      "missions": [
+        {
+          "id": "cantant-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Aconsegueix 1.600 likes amb un sol llançament.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "cantant-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Feu un duet amb un altre canal. Cadascun aporta un vers original a la mateixa cançó, escrita o cantada.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "cantant-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Escriu una tornada original.",
+          "validacio": "Inclou dos versos sobre la decisió. Es poden presentar per escrit."
+        },
+        {
+          "id": "cantant-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Guanya 700 seguidors en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "cantant-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Organitzeu un concert conjunt. Un canal anuncia el cartell i l’altre, el lloc fictici i l’horari.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "escolta",
+      "especialitzacio": "Escolta influencer",
+      "lema": "Sempre a punt, fins i tot sense cobertura.",
+      "historia": "Vas muntar una emissora amb una carmanyola i una cullera com a micròfon. La patrulla et segueix perquè sempre trobes una manera de repartir la feina.",
+      "inicials": {
+        "seguidors": 21000,
+        "diners": 1700,
+        "popularitat": 44,
+        "credibilitat": 72,
+        "salutMental": 85,
+        "polemica": 10,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 0.9,
+      "passiva": "Fer pinya. Si un altre equip tria la mateixa opció, suma 3 de credibilitat una vegada per ronda.",
+      "debilitat": "A contracorrent. Si ets l’únic equip que tria la teva opció entre almenys dos equips que han respost, perds 3 de popularitat.",
+      "missions": [
+        {
+          "id": "escolta-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Acaba una ronda amb almenys 75 de credibilitat.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "escolta-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Organitzeu una excursió fictícia. Un canal publica la ruta i l’altre, el material que cal portar.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "escolta-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Improvisa amb el material del cau.",
+          "validacio": "Explica un ús inesperat d’un objecte quotidià per resoldre el problema."
+        },
+        {
+          "id": "escolta-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Guanya 500 seguidors en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "escolta-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Feu un consell de patrulla conjunt. Cada equip proposa una solució i els dos publiquen el mateix acord.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    },
+    {
+      "id": "misteri",
+      "especialitzacio": "Personatge misteriós",
+      "lema": "Ningú sap qui hi ha sota la caputxa.",
+      "historia": "El primer missatge del canal era una foto d’una clau amb una etiqueta que deia «dijous». Des d’aleshores cada publicació amaga una pista. El secret és del personatge, mai dels participants.",
+      "inicials": {
+        "seguidors": 31000,
+        "diners": 2200,
+        "popularitat": 58,
+        "credibilitat": 51,
+        "salutMental": 74,
+        "polemica": 29,
+        "likes": 0,
+        "premis": 0
+      },
+      "coeficientPatrocini": 1,
+      "passiva": "Canvi de pista. Si canvies de format respecte a la ronda anterior, guanyes un 12% d’abast. Cal haver publicat a totes dues rondes.",
+      "debilitat": "Pista repetida. Si repeteixes format en dues rondes consecutives, la segona peça perd un 8% d’abast.",
+      "missions": [
+        {
+          "id": "misteri-v2-1",
+          "tipus": "estadística",
+          "fase": "inicial",
+          "objectiu": "Aconsegueix 1.200 likes amb una peça.",
+          "validacio": "Comprova el marcador o la peça al tancament de la ronda."
+        },
+        {
+          "id": "misteri-v2-2",
+          "tipus": "col·laboració",
+          "fase": "inicial",
+          "objectiu": "Amagueu una pista en dos canals. Cada equip publica una meitat i tots dos comuniquen la solució al cap.",
+          "validacio": "Comprova les aportacions dels dos canals i la confirmació de tots dos."
+        },
+        {
+          "id": "misteri-v2-3",
+          "tipus": "creativa",
+          "fase": "inicial",
+          "objectiu": "Amaga una paraula.",
+          "validacio": "Escriu tres línies amb inicials que formin un mot de tres lletres. Indica el mot al cap."
+        },
+        {
+          "id": "misteri-v2-4",
+          "tipus": "estadística",
+          "fase": "sorpresa-1",
+          "objectiu": "Puja 3 punts de popularitat en una ronda.",
+          "validacio": "Comprova la peça o el canvi del marcador en una ronda des del desbloqueig."
+        },
+        {
+          "id": "misteri-v2-5",
+          "tipus": "col·laboració",
+          "fase": "sorpresa-2",
+          "objectiu": "Intercanvieu dues endevinalles. Cada canal publica la seva i respon a la de l’altre.",
+          "validacio": "Comprova les dues aportacions posteriors al desbloqueig i la confirmació dels dos canals."
+        }
+      ]
+    }
+  ],
+  "versioMissions": 2,
+  "reglesMissions": {
+    "inicials": 3,
+    "sorpresa": 2,
+    "maximPerRonda": 2,
+    "validacio": "manual",
+    "notaMinima": 1,
+    "notaMaxima": 10,
+    "maximCreativesPerPerfil": 1
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "versio": 3,
+  "estat": "esborrany",
+  "objectiu": {
+    "global": 50,
+    "individual": 30,
+    "esdeveniment": 20
+  },
+  "exemples": [
+    {
+      "id": "G01",
+      "versio": 1,
+      "tipus": "global",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Difícil",
+      "moment": "inici_ronda",
+      "visibilitat": "publica",
+      "presentacio": "Notícia",
+      "personatges": [
+        "PS03",
+        "PS02"
+      ],
+      "vista": {
+        "titol": "El primer vídeo en català",
+        "resum": "La Bruna ha perdut un patrocinador després de publicar en català. La seva resposta ha triplicat les visualitzacions.",
+        "ampliacio": "La marca diu que la campanya era en castellà. La Bruna ensenya un correu que només demanava subtítols. La resta de la conversa no és pública. Demà heu de compartir escenari amb ella.",
+        "repte": "Obriu l’acte amb un missatge que separi allò que sabeu del que defenseu.",
+        "formats": [
+          "Vídeo curt",
+          "Comunicat"
+        ],
+        "formatObligatori": false,
+        "bonus": {
+          "format": "Vídeo curt",
+          "likesNousPct": 5
+        },
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Donar suport a la Bruna i intervenir en català",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Polèmica ↑↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Defensar el dret de la marca a fixar el format",
+            "pistes": [
+              "Seguidors ↑↑",
+              "Polèmica ↑↑↑",
+              "Credibilitat ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Oferir una versió subtitulada i demanar el contracte",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "antecedent": null,
+        "efectes": {
+          "A": {
+            "popularitat": 7,
+            "polèmica": 10
+          },
+          "B": {
+            "seguidors": 5,
+            "polèmica": 20,
+            "credibilitat": -6
+          },
+          "C": {
+            "credibilitat": 6,
+            "salut mental": -5
+          }
+        },
+        "requisits": {},
+        "opcioSecreta": null,
+        "collectiu": {
+          "tipus": "polarització",
+          "opcions": [
+            "A",
+            "B"
+          ],
+          "visible": true,
+          "llindarPerBandol": 0.25,
+          "intensitat": "mitjana",
+          "text": "Si A i B arriben cadascuna al 25%, els dos grups reben +10 de polèmica, +6 de popularitat, ×1,25 d’abast i −4 de salut mental."
+        },
+        "intervencions": [
+          {
+            "compte": "@caumontserrat",
+            "carta": "G01",
+            "accio": "comentari",
+            "text": "Podem preparar els subtítols amb vosaltres. En quina llengua voleu obrir l’acte?"
+          }
+        ],
+        "fet": "G01_resolta",
+        "candidates": [
+          "G02",
+          "I01",
+          "E01"
+        ],
+        "preguntaDebat": "Què canvia quan una llengua passa de ser una elecció personal a una condició comercial?"
+      }
+    },
+    {
+      "id": "I01",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS02"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@laiacontrast",
+        "titol": "La periodista vol citar-vos",
+        "resum": "Tanco la peça sobre la Bruna en deu minuts. Puc obrir-la amb el vostre missatge de suport?",
+        "context": "La Laia us ha enviat la maqueta. Al titular hi diu que acuseu la marca de discriminació. Vosaltres vau defensar que la Bruna pogués parlar en català. Encara no hi ha cap annex públic.",
+        "repte": "Escriviu la frase que autoritzeu a reproduir o indiqueu què s’ha de retirar.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "ignorar"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Autoritzar només les paraules de la publicació original",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar un aclariment propi abans que surti la notícia",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "No fer més declaracions",
+            "via": "ignorar",
+            "pistes": [
+              "Sense canvi directe"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G01",
+          "fet": "G01_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G02"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 6,
+            "polèmica": 5
+          },
+          "C": {}
+        },
+        "senseResposta": "C",
+        "fet": "I01_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què pot canviar quan una frase passa del vostre perfil a un titular?"
+      }
+    },
+    {
+      "id": "E01",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Tendències virals",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS07"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@radiomosqueto",
+        "titol": "Un fragment subtitulat canvia de públic",
+        "resum": "Ràdio Mosquetó ha compartit les intervencions subtitulades de l’acte. Ara els oients demanen la conversa sencera.",
+        "context": "La ràdio ha penjat un tall sense so a l’hora de tornar de la feina. La gent ha pogut seguir-lo al transport públic i ha començat a compartir el vídeo original.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G01",
+          "opcio": "C",
+          "fet": "G01_resolta",
+          "delMateixEquip": true,
+          "rondaAcabada": true,
+          "exigirExecucio": true,
+          "prova": "Peça publicada amb subtítols o transcripció verificats"
+        },
+        "destinataris": "Canals que van triar C a G01 i van publicar una peça accessible amb subtítols o transcripció verificats.",
+        "selector": "subtitols",
+        "efectesAutomatics": {
+          "popularitat": 3
+        },
+        "aplicacio": "interval_actual",
+        "validacio": "Comproveu la peça abans de mostrar-ne cap fragment. No n’hi ha prou amb haver promès els subtítols.",
+        "fet": "E01_resolt",
+        "candidates": [],
+        "preguntaDebat": "Quin públic heu guanyat canviant la forma d’explicar el mateix missatge?"
+      }
+    }
+  ]
+}

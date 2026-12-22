@@ -1,0 +1,725 @@
+{
+  "versio": 1,
+  "estat": "assignacions_pilot",
+  "missions": {
+    "facil": 25,
+    "mitjana": 40,
+    "dificil": 60,
+    "sorpresa": 50
+  },
+  "rareses": [
+    "comú",
+    "rar",
+    "èpic",
+    "llegendari"
+  ],
+  "pesos": {
+    "facil": [
+      60,
+      30,
+      9,
+      1
+    ],
+    "mitjana": [
+      40,
+      35,
+      20,
+      5
+    ],
+    "dificil": [
+      20,
+      40,
+      30,
+      10
+    ],
+    "sorpresa": [
+      25,
+      35,
+      30,
+      10
+    ],
+    "esdeveniment": [
+      45,
+      35,
+      15,
+      5
+    ],
+    "ordinaria": [
+      50,
+      30,
+      17,
+      3
+    ],
+    "secreta": [
+      15,
+      35,
+      35,
+      15
+    ],
+    "personatge": [
+      35,
+      40,
+      20,
+      5
+    ],
+    "cap": [
+      40,
+      35,
+      20,
+      5
+    ]
+  },
+  "situacions": [
+    {
+      "carta": "G01",
+      "opcio": "C",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O20",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G05",
+      "opcio": "C",
+      "tipus": "sacrifici",
+      "base": 35,
+      "preferencia": "O06",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G07",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O16",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G10",
+      "opcio": "B",
+      "tipus": "risc",
+      "base": 40,
+      "preferencia": "O01",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G13",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O03",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G17",
+      "opcio": "C",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O14",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G19",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O10",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G23",
+      "opcio": "A",
+      "tipus": "sacrifici",
+      "base": 35,
+      "preferencia": "O18",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G24",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O15",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G27",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O16",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G30",
+      "opcio": "B",
+      "tipus": "col·laboració",
+      "base": 30,
+      "preferencia": "O18",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G35",
+      "opcio": "B",
+      "tipus": "risc",
+      "base": 40,
+      "preferencia": "O05",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "G38",
+      "opcio": "D",
+      "tipus": "secreta",
+      "base": 50,
+      "preferencia": "O11",
+      "oculta": true,
+      "minimEpic": true
+    },
+    {
+      "carta": "G42",
+      "opcio": "B",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O12",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "G45",
+      "opcio": "B",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O19",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I03",
+      "opcio": "A",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O14",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "I05",
+      "opcio": "B",
+      "tipus": "sacrifici",
+      "base": 35,
+      "preferencia": "O15",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I07",
+      "opcio": "A",
+      "tipus": "risc",
+      "base": 40,
+      "preferencia": "O02",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "I11",
+      "opcio": "B",
+      "tipus": "col·laboració",
+      "base": 30,
+      "preferencia": "O18",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I15",
+      "opcio": "B",
+      "tipus": "crisi",
+      "base": 60,
+      "preferencia": "O06",
+      "oculta": false,
+      "minimEpic": true
+    },
+    {
+      "carta": "I16",
+      "opcio": "B",
+      "tipus": "sacrifici",
+      "base": 35,
+      "preferencia": "O07",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I18",
+      "opcio": "B",
+      "tipus": "col·laboració",
+      "base": 30,
+      "preferencia": "O20",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I23",
+      "opcio": "A",
+      "tipus": "risc",
+      "base": 40,
+      "preferencia": "O15",
+      "oculta": true,
+      "minimEpic": false
+    },
+    {
+      "carta": "I25",
+      "opcio": "B",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O10",
+      "oculta": false,
+      "minimEpic": false
+    },
+    {
+      "carta": "I28",
+      "opcio": "A",
+      "tipus": "ordinària",
+      "base": 15,
+      "preferencia": "O19",
+      "oculta": true,
+      "minimEpic": false
+    }
+  ],
+  "esdeveniments": [
+    {
+      "carta": "E01",
+      "base": 15,
+      "preferencia": "O20",
+      "condicio": "Peça accessible verificada de G01 C",
+      "selector": "subtitols"
+    },
+    {
+      "carta": "E02",
+      "base": 15,
+      "preferencia": "O06",
+      "condicio": "Renúncia i avís validats a I05 B",
+      "selector": "comissio"
+    },
+    {
+      "carta": "E03",
+      "base": 15,
+      "preferencia": "O18",
+      "condicio": "Balanç rectificat d’I15 B",
+      "selector": "balanc"
+    },
+    {
+      "carta": "E04",
+      "base": 0,
+      "preferencia": null,
+      "condicio": "Cap tirada per una omissió publicitària",
+      "selector": "anuncis"
+    },
+    {
+      "carta": "E05",
+      "base": 0,
+      "preferencia": null,
+      "condicio": "La prima comercial és l’únic benefici",
+      "selector": "oferta_nova"
+    },
+    {
+      "carta": "E06",
+      "base": 0,
+      "preferencia": null,
+      "condicio": "El pagament de l’estudi no genera cap regal",
+      "selector": "costos"
+    },
+    {
+      "carta": "E07",
+      "base": 20,
+      "preferencia": "O20",
+      "condicio": "Adaptació del mem amb peu propi",
+      "selector": "mem"
+    },
+    {
+      "carta": "E08",
+      "base": 15,
+      "preferencia": "O03",
+      "condicio": "Presa falsa pròpia o recreada i autoritzada",
+      "selector": "humor"
+    },
+    {
+      "carta": "E09",
+      "base": 20,
+      "preferencia": "O10",
+      "condicio": "Avís corregit amb lloc, hora i font",
+      "selector": "pluja"
+    },
+    {
+      "carta": "E10",
+      "base": 15,
+      "preferencia": "O08",
+      "condicio": "Adaptació acreditada del cartell",
+      "selector": "llicencia"
+    },
+    {
+      "carta": "E11",
+      "base": 25,
+      "preferencia": "O18",
+      "condicio": "Cada coautor d’una col·laboració publicada i validada",
+      "selector": "autoria"
+    },
+    {
+      "carta": "E12",
+      "base": 25,
+      "preferencia": "O14",
+      "condicio": "Cada participant d’una rèplica fidel i acordada",
+      "selector": "replica"
+    },
+    {
+      "carta": "E13",
+      "base": 20,
+      "preferencia": "O03",
+      "condicio": "Canals amb seguidors iguals o inferiors a la mediana al tancament",
+      "selector": "recomanacions"
+    },
+    {
+      "carta": "E14",
+      "base": 25,
+      "preferencia": "O12",
+      "condicio": "Verificació que acredita font i data",
+      "selector": "font"
+    },
+    {
+      "carta": "E15",
+      "base": 0,
+      "preferencia": null,
+      "condicio": "No premiar un doblatge pendent de revisió",
+      "selector": "veu"
+    },
+    {
+      "carta": "E16",
+      "base": 20,
+      "preferencia": "O16",
+      "condicio": "Material audiovisual compatible en ús al tancament",
+      "selector": "reparacio"
+    },
+    {
+      "carta": "E17",
+      "base": 0,
+      "preferencia": null,
+      "condicio": "El canvi de privacitat no premia cap format",
+      "selector": "privacitat"
+    },
+    {
+      "carta": "E18",
+      "base": 20,
+      "preferencia": "O10",
+      "condicio": "Descans voluntari vàlid",
+      "selector": "descans"
+    },
+    {
+      "carta": "E19",
+      "base": 25,
+      "preferencia": "O01",
+      "condicio": "Dues fonts públiques contrastades",
+      "selector": "exclusives"
+    },
+    {
+      "carta": "E20",
+      "base": 30,
+      "preferencia": "O13",
+      "condicio": "Tots els primers que compleixin el mínim de dos rivals",
+      "selector": "premi"
+    }
+  ],
+  "personatges": [
+    {
+      "id": "PS01",
+      "preferits": [
+        "V04",
+        "O03"
+      ],
+      "generositat": 1.0,
+      "accio": "Defensar l’Àlex sense atacar el rival",
+      "missatge": "M’heu defensat sense encendre més el debat. Us passo {objecte} per al pròxim repte."
+    },
+    {
+      "id": "PS02",
+      "preferits": [
+        "O01",
+        "V02"
+      ],
+      "generositat": 1.0,
+      "accio": "Aportar el fragment complet que faltava a la crònica",
+      "missatge": "Amb el minut anterior la història canvia molt. Gràcies per trobar-lo! Us envio {objecte}."
+    },
+    {
+      "id": "PS03",
+      "preferits": [
+        "O03",
+        "O20"
+      ],
+      "generositat": 1.2,
+      "accio": "Fer una rèplica conjunta en català amb la Bruna",
+      "missatge": "Aquesta vegada el gag s’ha entès a la primera. Aquí teniu {objecte}!"
+    },
+    {
+      "id": "PS04",
+      "preferits": [
+        "O16",
+        "O04"
+      ],
+      "generositat": 1.0,
+      "accio": "Reconèixer l’autoria del ball en una col·laboració",
+      "missatge": "Ara sí que se sap d’on surt el pas. Us deixo {objecte} per a la pròxima versió."
+    },
+    {
+      "id": "PS05",
+      "preferits": [
+        "O18",
+        "O16"
+      ],
+      "generositat": 1.2,
+      "accio": "Compartir la coreografia acreditant l’Aina",
+      "missatge": "Per fi sortim als crèdits. Gràcies per assajar amb mi! Us regalo {objecte}."
+    },
+    {
+      "id": "PS06",
+      "preferits": [
+        "O12",
+        "O01"
+      ],
+      "generositat": 0.8,
+      "accio": "Resoldre una rectificació amb fonts contrastades",
+      "missatge": "La redacció ja ha pogut corregir el titular. Us fem arribar {objecte}."
+    },
+    {
+      "id": "PS07",
+      "preferits": [
+        "O20",
+        "O18"
+      ],
+      "generositat": 1.2,
+      "accio": "Lliurar una intervenció accessible a la ràdio",
+      "missatge": "Ara ens poden seguir amb el so apagat. Des de l’estudi us enviem {objecte}."
+    },
+    {
+      "id": "PS08",
+      "preferits": [
+        "O10",
+        "O02"
+      ],
+      "generositat": 1.0,
+      "accio": "Completar una prova de material amb limitacions explícites",
+      "missatge": "Us heu atrevit a explicar què fallava. Per a la propera sortida, aquí teniu {objecte}."
+    },
+    {
+      "id": "PS09",
+      "preferits": [
+        "O15",
+        "O09"
+      ],
+      "generositat": 0.8,
+      "accio": "Aclarir en públic les condicions d’una campanya amb en Jan",
+      "missatge": "Ja tenim les condicions per escrit. Us faig arribar {objecte}."
+    },
+    {
+      "id": "PS10",
+      "preferits": [
+        "O18",
+        "O08"
+      ],
+      "generositat": 1.2,
+      "accio": "Coordinar una petició de material que cobreixi una necessitat real del relat",
+      "missatge": "Han arribat les caixes que faltaven. L’equip de recollida us envia {objecte}."
+    },
+    {
+      "id": "PS11",
+      "preferits": [
+        "O10",
+        "O19"
+      ],
+      "generositat": 1.0,
+      "accio": "Redirigir visites per protegir un espai natural",
+      "missatge": "La ruta alternativa ens ha donat marge. Us deixo {objecte} per a quan torneu a sortir."
+    },
+    {
+      "id": "PS12",
+      "preferits": [
+        "O12",
+        "V05"
+      ],
+      "generositat": 1.0,
+      "accio": "Verificar amb l’Ona un àudio manipulat",
+      "missatge": "Heu separat bé les proves dels dubtes. Us envio {objecte}."
+    },
+    {
+      "id": "PS13",
+      "preferits": [
+        "O15",
+        "O06"
+      ],
+      "generositat": 0.8,
+      "accio": "Revisar amb en Pau els costos o les comissions",
+      "missatge": "Ara els números quadren fins a l’últim cèntim. Aquí teniu {objecte}."
+    },
+    {
+      "id": "PS14",
+      "preferits": [
+        "O13",
+        "O03"
+      ],
+      "generositat": 1.2,
+      "accio": "Complir una promesa pública que recordava la Júlia",
+      "missatge": "Us seguia des del primer vídeo i me’n recordava! Això és per a vosaltres, {objecte}."
+    },
+    {
+      "id": "PS15",
+      "preferits": [
+        "V02",
+        "O06"
+      ],
+      "generositat": 0.8,
+      "accio": "Rectificar unes bases amb criteris comprovables",
+      "missatge": "Ara tothom juga amb les mateixes normes. Us passo {objecte}."
+    },
+    {
+      "id": "PS16",
+      "preferits": [
+        "O20",
+        "O03"
+      ],
+      "generositat": 1.0,
+      "accio": "Fer un mem conjunt sobre una errada tècnica pròpia",
+      "missatge": "El wifi ha tornat just a temps per veure el mem. Us envio {objecte}."
+    },
+    {
+      "id": "PS17",
+      "preferits": [
+        "V03",
+        "O11"
+      ],
+      "generositat": 0.8,
+      "accio": "Respondre amb proves a una promesa recuperada",
+      "missatge": "Arxivo el cas com a resolt. A la bústia us hi deixo {objecte}."
+    },
+    {
+      "id": "PS18",
+      "preferits": [
+        "O04",
+        "O17"
+      ],
+      "generositat": 1.0,
+      "accio": "Resoldre amb el compte oficial una incidència d’autoria",
+      "missatge": "Hem restaurat els crèdits dels dos canals. Trobareu {objecte} a l’inventari."
+    },
+    {
+      "id": "PS19",
+      "preferits": [
+        "O07",
+        "O08"
+      ],
+      "generositat": 1.2,
+      "accio": "Ajudar en Roc a redistribuir provisions",
+      "missatge": "Han sobrat tres paquets d’arròs i encara falta la tapa. Us he guardat {objecte}!"
+    },
+    {
+      "id": "PS20",
+      "preferits": [
+        "V01",
+        "V04"
+      ],
+      "generositat": 1.0,
+      "accio": "Preparar amb la Joana una prova que admeti novells",
+      "missatge": "Aquesta prova sí que l’ha pogut fer tothom. Per a la següent us deixo {objecte}."
+    },
+    {
+      "id": "PS21",
+      "preferits": [
+        "O18",
+        "O10"
+      ],
+      "generositat": 1.2,
+      "accio": "Dissenyar una ruta accessible amb Baden-Powell",
+      "missatge": "Fins i tot amb el mapa del revés arribaria al refugi. Bona ruta! Us passo {objecte}."
+    },
+    {
+      "id": "PS22",
+      "preferits": [
+        "O19",
+        "O18"
+      ],
+      "generositat": 1.2,
+      "accio": "Fer lloc a un altre canal en una activitat compartida",
+      "missatge": "Heu deixat espai per a una veu que faltava. Us envio {objecte}."
+    }
+  ],
+  "caus": [
+    {
+      "id": "causoca",
+      "preferits": [
+        "O16",
+        "O18"
+      ],
+      "generositat": 1.0,
+      "accio": "Compartir la cronologia amb Soca sense imatges identificables",
+      "missatge": "Gràcies per refer els crèdits amb nosaltres. Us enviem {objecte}."
+    },
+    {
+      "id": "caugarbi",
+      "preferits": [
+        "O10",
+        "V04"
+      ],
+      "generositat": 1.0,
+      "accio": "Col·laborar a difondre el canvi de recinte",
+      "missatge": "Ara tothom sap on ens trobarem. Des de Garbí us passem {objecte}."
+    },
+    {
+      "id": "caumontserrat",
+      "preferits": [
+        "O08",
+        "O16"
+      ],
+      "generositat": 1.0,
+      "accio": "Adaptar el cartell de Montserrat mantenint el crèdit",
+      "missatge": "Hem penjat la vostra versió al costat de l’original. Aquí teniu {objecte}."
+    },
+    {
+      "id": "aech",
+      "preferits": [
+        "O18",
+        "V05"
+      ],
+      "generositat": 1.0,
+      "accio": "Resoldre una incidència de transport amb AECH",
+      "missatge": "Ja tenim els torns repartits. Us hem guardat {objecte}."
+    },
+    {
+      "id": "gech",
+      "preferits": [
+        "V04",
+        "O03"
+      ],
+      "generositat": 1.0,
+      "accio": "Completar una rèplica pactada amb GECH",
+      "missatge": "Ens hem reconegut en el vostre resum. Per al pròxim repte, {objecte}!"
+    },
+    {
+      "id": "cautorxa",
+      "preferits": [
+        "O18",
+        "O07"
+      ],
+      "generositat": 1.2,
+      "accio": "Coordinar amb Torxa el transport d’una campanya",
+      "missatge": "Les furgonetes ja tenen ruta. Gràcies per moure-ho! Us enviem {objecte}."
+    }
+  ]
+}

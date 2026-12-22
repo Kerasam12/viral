@@ -1,0 +1,270 @@
+{
+  "obertures": {
+    "G01": {
+      "actor": "PS03",
+      "text": "El vídeo en català ja és fora. Tinc comentaris en tres llengües demanant el mateix. Quan hi haurà subtítols?"
+    },
+    "G02": {
+      "actor": "PS02",
+      "text": "He rellegit el correu sencer. Ara que tenim la resposta, qui ha actualitzat el primer titular?"
+    },
+    "G03": {
+      "actor": "PS13",
+      "text": "Un milió de seguidors no són un milió d’euros. De la mudança m’interessa saber què passa amb els contractes de l’estudi."
+    },
+    "G04": {
+      "actor": "PS17",
+      "text": "Podeu explicar què hi diu sense penjar la captura. Fins i tot amb el nom tapat, la foto de perfil pot delatar algú."
+    },
+    "G05": {
+      "actor": "PS15",
+      "text": "He llegit les bases dues vegades. Si qui guanya no respon, on diu que es pugui tornar a sortejar?"
+    },
+    "G06": {
+      "actor": "PS06",
+      "text": "Hem tornat a obrir el vídeo de disculpes. Abans del primer «perdó» ens ha saltat un anunci. Qui cobra aquesta visita?"
+    },
+    "G07": {
+      "actor": "PS08",
+      "text": "Quan enviem un rellotge a un canal, el públic ha de saber si se’l pot quedar. On posaríeu l’avís?"
+    },
+    "G08": {
+      "actor": "PS06",
+      "text": "Tres ressenyes, una mateixa frase i fins i tot la mateixa coma. Algú té el text que va enviar la marca?"
+    },
+    "G09": {
+      "actor": "PS11",
+      "text": "Una visita guiada dura una hora. M’interessa saber qui tria les persones que podran parlar a càmera."
+    },
+    "G10": {
+      "actor": "PS13",
+      "text": "Trec del càlcul els diners de portar-hi amics. Quants alumnes recuperen el preu del curs amb el que hi aprenen?"
+    },
+    "G11": {
+      "actor": "PS04",
+      "text": "Tinc la samarreta a punt per al torneig. Si tapem el logotip, qui paga la pista?"
+    },
+    "G12": {
+      "actor": "PS16",
+      "text": "La croqueta ja té més ressenyes que habitants el barri. Si no l’heu tastada, deixeu descansar les estrelletes."
+    },
+    "G13": {
+      "actor": "PS16",
+      "text": "El meu mem ha après a cosir dessuadores. Ara falta que aprengui a demanar permís a qui el va dibuixar."
+    },
+    "G14": {
+      "actor": "PS07",
+      "text": "Ens escriu una oient amb dues entrades i una pregunta molt concreta. Demà esmorza a casa o al festival?"
+    },
+    "G15": {
+      "actor": "PS03",
+      "text": "He provat de mirar només els tres primers segons sense so. S’entén que és una paròdia?"
+    },
+    "G16": {
+      "actor": "PS19",
+      "text": "Avui a taula hem deixat el mòbil dins el calaix. Si algú demana que parem la sèrie, què fem amb els capítols antics?"
+    },
+    "G17": {
+      "actor": "PS20",
+      "text": "Una cosa és el resum de campaments que vam acordar. Qui ha vist el permís per posar-hi una marca?"
+    },
+    "G18": {
+      "actor": "PS20",
+      "text": "Si heu trobat una altra còpia, aviseu el canal que l’ha publicada. Per documentar-ho ja ens serveix l’enllaç en privat."
+    },
+    "G19": {
+      "actor": "PS21",
+      "text": "Quan preparo una ruta miro l’aigua, el transport i la mida del grup. Quina d’aquestes coses falta a la guia?"
+    },
+    "G20": {
+      "actor": "PS07",
+      "text": "Avui llegirem els crèdits a la ràdio. A banda de qui surt a la foto, qui ha fet possible l’acte?"
+    },
+    "G21": {
+      "actor": "PS22",
+      "text": "Penseu en qui encara espera resposta de la beca. Quan li arribi, quedarà alguna plaça al bus?"
+    },
+    "G22": {
+      "actor": "PS21",
+      "text": "He posat el cronòmetre a zero. Abans de començar, acordem quin gest marca el final dels dos minuts?"
+    },
+    "G23": {
+      "actor": "PS10",
+      "text": "Ens pregunten com seguir el recorregut d’un donatiu des que entra fins que arriba al barri. Quin comprovant guardaríeu?"
+    },
+    "G24": {
+      "actor": "PS13",
+      "text": "La recaptació supera la despesa. Abans de votar on va el sobrant, recuperem què deia la campanya original."
+    },
+    "G25": {
+      "actor": "PS10",
+      "text": "Amb un albarà i un recompte de lots podem explicar què ha arribat sense ensenyar la cara de ningú."
+    },
+    "G26": {
+      "actor": "PS14",
+      "text": "Jo vaig fer cua per un dorsal. M’agradaria saber què aporta a les beques cadascuna de les places de convidat."
+    },
+    "G27": {
+      "actor": "PS05",
+      "text": "Els passos ja surten a cent vídeos. Si algú vol aprendre la coreografia original, com arribarà a qui la va crear?"
+    },
+    "G28": {
+      "actor": "PS03",
+      "text": "Encara em pregunten on es podrà escoltar l’episodi compartit. Qui en conservarà una còpia?"
+    },
+    "G29": {
+      "actor": "PS01",
+      "text": "Volem omplir la grada. També vull que tothom pugui sortir-ne sense insults. On posem el límit?"
+    },
+    "G30": {
+      "actor": "PS14",
+      "text": "Segueixo els dos canals i només he trobat el vídeo en un. Quin crèdit hi tindrà l’altre?"
+    },
+    "G31": {
+      "actor": "PS04",
+      "text": "A les vuit tinc tres estrenes obertes i un sol parell d’orelles. Fem una graella que em deixi veure-les totes?"
+    },
+    "G32": {
+      "actor": "PS16",
+      "text": "Fa deu anys ja tenia el mateix carregador embolicat. Acceptem objectes al repte o l’he de pentinar?"
+    },
+    "G33": {
+      "actor": "PS14",
+      "text": "Després de mirar els tiquets encara em falta una dada. Quant us quedaria després de pagar el lloguer?"
+    },
+    "G34": {
+      "actor": "PS05",
+      "text": "Si canvia la lletra però reconec la melodia, on trobaré el nom de qui la va compondre?"
+    },
+    "G35": {
+      "actor": "PS02",
+      "text": "He vist els set segons. Em falta sentir la pregunta que li havien fet a la Bruna abans de decidir què en penso."
+    },
+    "G36": {
+      "actor": "PS02",
+      "text": "Ara tenim la pregunta sobre els horaris. Què hi trobarà qui torni a obrir l’enllaç al tall original?"
+    },
+    "G37": {
+      "actor": "PS13",
+      "text": "He dibuixat les mateixes barres començant a zero. Quants punts de diferència hi ha entre els dos valors?"
+    },
+    "G38": {
+      "actor": "PS12",
+      "text": "Reconèixer una veu no permet saber si algú ha autoritzat l’anunci. Quina prova teniu del consentiment?"
+    },
+    "G39": {
+      "actor": "PS12",
+      "text": "He revisat l’abast del permís del pòdcast. A quins altres canals continua sonant la gravació?"
+    },
+    "G40": {
+      "actor": "PS11",
+      "text": "El camí de la cala és estret. Abans de passar la ubicació, algú ha parlat amb qui hi viu tot l’any?"
+    },
+    "G41": {
+      "actor": "PS11",
+      "text": "He separat la capsa del producte. De quin dels dos tenim un certificat ambiental?"
+    },
+    "G42": {
+      "actor": "PS10",
+      "text": "Dues fotos del mateix sac continuen sent un sac. Qui té el registre de la recollida?"
+    },
+    "G43": {
+      "actor": "PS03",
+      "text": "Encara hi ha un enllaç a la història destacada. Com comprovem que retirar l’original ha estat suficient?"
+    },
+    "G44": {
+      "actor": "PS17",
+      "text": "He ampliat la captura i s’hi llegeix la notificació del marge. Podeu explicar la notícia amb les vostres paraules?"
+    },
+    "G45": {
+      "actor": "PS04",
+      "text": "Demà desconnecto. Si haig de gravar que estic descansant, qui es queda amb la càmera?"
+    },
+    "G46": {
+      "actor": "PS07",
+      "text": "Al programa d’avui parlarem dels canvis d’agenda. Què necessita saber el públic per poder canviar l’entrada?"
+    },
+    "G47": {
+      "actor": "PS02",
+      "text": "Abans de signar amb un canal demanaria les visualitzacions dels últims mesos. Quina dada contrastaríeu primer?"
+    },
+    "G48": {
+      "actor": "PS19",
+      "text": "He tornat a llegir la ressenya. S’hi distingeix què va passar aquell dia del que sol passar al local?"
+    },
+    "G49": {
+      "actor": "PS15",
+      "text": "He provat el botó de votar des de dues pestanyes. Com sabrem quants vots són de persones diferents?"
+    },
+    "G50": {
+      "actor": "PS15",
+      "text": "Miro la llista del jurat i la dels col·laboradors del guanyador. Qui revisarà si cal repetir la votació?"
+    }
+  },
+  "repliques": {
+    "PS01": "Teniu quinze segons més. Què diríeu a qui defensa just el contrari?",
+    "PS02": "Quina part heu pogut contrastar amb una segona font?",
+    "PS03": "Si algú comparteix només el principi de la peça, s’entendrà la vostra intenció?",
+    "PS04": "Això ho voldria veure en un pla seguit. Us hi atreviu?",
+    "PS05": "Qui més ha participat en la idea? M’agradaria poder seguir-ne el procés.",
+    "PS06": "Ens guardem la peça per al recull. Si l’actualitzeu, hi podeu deixar la data del canvi?",
+    "PS07": "Us llegim des de l’estudi. Quina pregunta faríeu a l’audiència?",
+    "PS08": "Què demanaríeu per escrit abans de tirar-ho endavant?",
+    "PS09": "Si ho haguéssiu de defensar davant d’un patrocinador, per on començaríeu?",
+    "PS10": "Qui queda fora d’aquesta conversa i també en rep les conseqüències?",
+    "PS11": "Què canviaria si tots els canals fessin el mateix demà?",
+    "PS12": "Quina dada us faria canviar d’opinió?",
+    "PS13": "Qui assumiria el cost de la vostra proposta?",
+    "PS14": "Us segueixo des del mòbil. On podré consultar com acaba la història?",
+    "PS15": "Si un altre canal fes el mateix, li aplicaríeu el mateix criteri?",
+    "PS16": "Tinc el mem a mig fer. Quin titular hi posaríeu?",
+    "PS17": "Què en podria explicar una font sense exposar ningú?",
+    "PS18": "Recordeu que podeu actualitzar una informació deixant constància del canvi.",
+    "PS19": "Ho hem comentat a taula. Com ho explicaríeu a algú que arriba ara?",
+    "PS20": "Qui s’encarregarà de comprovar que el que proposeu es compleix?",
+    "PS21": "Com ho provaríeu amb un grup petit abans de fer-ho públic?",
+    "PS22": "Si algú no hi està d’acord, quin espai tindrà per dir-hi la seva?"
+  },
+  "variants": {
+    "G05": {
+      "A": "Qui no ha guanyat podrà comprovar que s’han seguit les bases?",
+      "B": "Qui escollirà la persona que supervisarà el segon sorteig?",
+      "C": "Si hi ha un segon premi, com decidireu a qui li toca?"
+    },
+    "G14": {
+      "A": "Porto el tiquet a la butxaca. On hauré de reclamar l’esmorzar?",
+      "B": "He fet de detectiu i he trobat el cartell nou. On demano els diners?",
+      "C": "Voteu aquí. Què passarà si guanya l’opció més cara?"
+    },
+    "G17": {
+      "A": "Qui farà el seguiment si la plataforma triga a contestar?",
+      "B": "Què passarà amb el vídeo mentre negocieu la substitució?",
+      "C": "Podem explicar la història només amb motxilles i botes? Ens hi apuntem."
+    },
+    "G23": {
+      "A": "Com sabrà la gent que l’entitat ha rebut la transferència?",
+      "B": "Quina documentació us faria reprendre la recollida?",
+      "C": "Qui actualitzarà la llista quan ja no calguin més materials?"
+    },
+    "G35": {
+      "A": "Si s’ajorna l’acte, quan es revisarà la decisió?",
+      "B": "Quin espai tindrà la Bruna per explicar-se durant l’acte?",
+      "C": "I si no arriba mai l’entrevista sencera, què fareu amb el tall?"
+    },
+    "G37": {
+      "A": "Quantes entrades van quedar lliures respecte de l’any passat?",
+      "B": "Què canvia quan comparem els aforaments de les dues sales?",
+      "C": "Podem veure els dos gràfics amb les mateixes dades l’un al costat de l’altre?"
+    },
+    "G42": {
+      "A": "On podrem veure si el pesatge final canvia la xifra provisional?",
+      "B": "Qui signarà el registre conjunt del pesatge?",
+      "C": "Què cal portar a la propera recollida?"
+    },
+    "G49": {
+      "A": "Com evitareu que la mobilització es converteixi en pressió per votar?",
+      "B": "Qui triarà el jurat i què passarà amb els vots ja emesos?",
+      "C": "Si el públic i el jurat discrepen, tots dos premis tindran el mateix pes?"
+    }
+  }
+}

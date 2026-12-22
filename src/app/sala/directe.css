@@ -1,0 +1,504 @@
+.network fieldset:has(.controlRoom) {
+	width: min(980px, 100%);
+}
+.network .controlRoom {
+	width: 100%;
+	max-width: none;
+}
+.controlRoom > .teams {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr));
+	align-items: start;
+	gap: 14px;
+}
+.director {
+	margin: 16px 0;
+	text-align: left;
+}
+.ops,
+.pad {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 7px;
+}
+.ops > div {
+	display: grid;
+	align-content: start;
+	padding: clamp(7px, 1vw, 15px);
+	border: var(--line);
+	border-radius: 16px;
+	background: #ffe06a;
+	gap: 4px;
+}
+.ops > div:where(:nth-child(2)) {
+	background: #ffc2cb;
+}
+.ops > div:where(:last-child) {
+	background: #591839;
+	color: white;
+}
+.ops small {
+	font-weight: 750;
+	line-height: 1.15;
+}
+.ops :where(div:last-child) small,
+.tvFocus small {
+	color: #fff9ed;
+}
+.ops b {
+	font: 900 clamp(15px, 3vw, 26px) var(--title);
+	font-variant-numeric: tabular-nums;
+}
+.desk {
+	border: 2px solid var(--ink);
+	border-radius: 15px;
+	margin-top: 10px;
+	padding: 12px;
+	background: white;
+}
+.desk summary {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	font-weight: 850;
+	cursor: pointer;
+	min-height: 32px;
+}
+.desk summary:after {
+	content: "＋";
+	margin-left: auto;
+}
+.desk[open] summary:after {
+	content: "−";
+}
+.desk[open] summary {
+	margin-bottom: 12px;
+}
+.desk form,
+.desk label,
+.desk small {
+	display: grid;
+	gap: 8px;
+	margin-top: 12px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.desk form {
+	border-top: 2px dotted #ac8498;
+	padding-top: 12px;
+}
+.desk input,
+.desk select {
+	width: 100%;
+	min-width: 0;
+	accent-color: #b60034;
+}
+.pad {
+	grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+	margin: 12px 0;
+}
+.director button {
+	font-size: 14px;
+	padding: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	min-height: 46px;
+	border-radius: 12px;
+	border: 2px solid var(--ink);
+	background: #ffdf68;
+	color: var(--ink);
+	font-weight: 800;
+}
+.director button:hover {
+	background: #ffe5ee;
+}
+.director .stopLive {
+	background: #b80030;
+	color: white;
+}
+.director .stopLive:hover {
+	background: #820022;
+}
+.director .newsPick {
+	display: grid;
+	justify-content: start;
+	text-align: left;
+	width: 100%;
+	margin-bottom: 7px;
+	background: #fff8ea;
+}
+.newsPick small {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+}
+.network:has(.television) header {
+	display: none;
+}
+.network:has(.television) main,
+.network fieldset:has(.television) {
+	padding: 0;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+.television {
+	height: 100dvh;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: 2.4vh;
+	padding: 2.7vh 2.5vw;
+	color: #fff8ec;
+	background:
+		radial-gradient(#ffffff12 1px, transparent 1.5px) 0 0 / 14px 14px,
+		linear-gradient(132deg, #391029, #651138 52%, #340f2a);
+	overflow: hidden;
+}
+.tvTop,
+.tvFoot,
+.tvTop b,
+.tvFocus > strong,
+.tvLegend,
+.tvStats,
+.tvStats span,
+.tvTable > div > div:where(:first-child) {
+	display: flex;
+	align-items: center;
+	gap: 1vw;
+	justify-content: space-between;
+}
+.tvTop b,
+.tvFoot b:where(:first-child) {
+	background: #d31135;
+	padding: 0.55em 0.9em;
+	border-radius: 12px;
+	font-weight: 900;
+}
+.tvTop b {
+	font: 900 2vw var(--title);
+	transform: rotate(-2deg);
+	box-shadow: 4px 4px #ffcf38;
+}
+.network .television h1 {
+	color: #fff7e2;
+	font: 900 min(3.2vw, 6vh) / 1 var(--title);
+	margin: 0;
+	letter-spacing: -0.04em;
+}
+.tvTop span,
+.tvFoot,
+.tvLegend,
+.tvFocus .eyebrow,
+.prize small {
+	font-size: clamp(13px, 1.22vw, 30px);
+	font-weight: 850;
+	letter-spacing: 0.04em;
+}
+.tvTop span,
+.tvFoot b:where(:last-child),
+.tvFocus .eyebrow,
+.prize small {
+	color: #ffdc51;
+}
+.tvFoot span {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.tvFoot b {
+	flex: none;
+}
+.tvGrid {
+	display: grid;
+	min-height: 0;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	gap: 2vw;
+}
+.tvFocus,
+.tvTable {
+	border: 3px solid #210f20;
+	border-radius: 2vw;
+	min-height: 0;
+	box-shadow: 0 6px #200f20;
+	overflow: hidden;
+}
+.tvFocus,
+.prize,
+.interlude {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	gap: 1.6vh;
+	overflow-wrap: anywhere;
+}
+.tvFocus {
+	background: linear-gradient(145deg, #8b163f, #480f30);
+	padding: 2vh 2vw;
+	position: relative;
+	animation: arrive 0.35s ease-out;
+}
+.television h2,
+.interlude {
+	font: 900 min(4vw, 7.3vh) / 1.02 var(--title);
+	letter-spacing: -0.04em;
+	margin: 0;
+	color: white;
+}
+.tvFocus p {
+	color: #fff9ed;
+	font-size: min(2vw, 3.8vh);
+	line-height: 1.24;
+	margin: 0;
+	white-space: pre-wrap;
+	max-width: 100%;
+}
+.tvFocus .longCopy,
+.tvFocus .caption {
+	font-size: min(1.46vw, 2.7vh);
+}
+.tvFocus > strong,
+.prize strong {
+	font: 900 min(3vw, 5vh) var(--title);
+	color: #361023;
+	background: #ffda46;
+	border-radius: 12px;
+	padding: 0.2em 0.6em;
+}
+.tvFocus > strong:where(.viralGood, .viralBad) {
+	font-size: min(1.45vw, 2.7vh);
+}
+.tvFocus > strong.viralBad,
+.tvFocus > strong.countdown {
+	background: #bf0025;
+	color: white;
+}
+.tvFocus .onScreen {
+	min-height: 0;
+	width: 100%;
+	object-fit: contain;
+	flex: 1;
+	max-height: 58vh;
+}
+.tvFocus progress {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 8px;
+	accent-color: #ffcc39;
+}
+.tvTable {
+	display: flex;
+	flex-direction: column;
+	background: #fff9ed;
+	color: #30192d;
+}
+.tvLegend {
+	background: #ffcc3b;
+	padding: 1.3vh 1.4vw;
+}
+.tvTable > div:not(.tvLegend) {
+	flex: 1;
+	display: grid;
+	align-content: center;
+	gap: 0.45vh;
+	border-top: 1px solid #d5b9ab;
+	padding: 0 1.4vw;
+	max-height: 15vh;
+}
+.tvTable .onAir {
+	background: #ffcbda;
+	box-shadow: inset 7px 0 #cb0036;
+}
+.tvTable b {
+	font: 900 min(1.68vw, 3vh) / 1 var(--title);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.tvTable small,
+.tvStats {
+	font-size: min(1.18vw, 2.18vh);
+	font-weight: 800;
+}
+.tvTable small {
+	color: #912448;
+	white-space: nowrap;
+}
+.tvStats span {
+	gap: 0.35vw;
+}
+.tvStats svg {
+	color: #b5143a;
+	width: 1em;
+	height: 1em;
+}
+.prize > svg {
+	color: #ffdc51;
+}
+.prize strong {
+	animation: arrive 0.55s 0.3s backwards;
+}
+.interlude {
+	font-size: 16vw;
+	color: #ffda46;
+	transform: rotate(-6deg);
+}
+@keyframes arrive {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@media (max-width: 720px) {
+	.tvGrid {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr 1fr;
+	}
+	.tvTop b,
+	.network .television h1 {
+		font-size: 4vw;
+	}
+	.tvTop span,
+	.tvFoot {
+		font-size: 10px;
+	}
+	.tvFocus p,
+	.tvFocus .caption,
+	.tvFocus .longCopy {
+		font-size: 14px;
+	}
+	.tvTable b,
+	.tvTable small,
+	.tvStats {
+		font-size: 12px;
+	}
+	.tvTable > div:not(.tvLegend) {
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+	.tvTable small {
+		display: none;
+	}
+	.tvTable {
+		overflow: auto;
+	}
+	.tvFocus {
+		overflow: auto;
+		justify-content: safe center;
+	}
+	.tvFocus .onScreen {
+		min-height: 100px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.tvFocus,
+	.prize strong {
+		animation: none;
+	}
+}
+
+.celebration {
+	color: #ffd64b;
+	font-size: min(3vw, 6vh);
+}
+.tvFocus .prize strong {
+	max-height: 30vh;
+	overflow: auto;
+}
+.tvFocus p {
+	max-height: 50vh;
+	overflow: auto;
+	white-space: pre-line;
+}
+.network:has(.television) > p {
+	position: fixed;
+	z-index: 5;
+	right: 2vw;
+	top: 8vh;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.celebration {
+		animation: arrive 1s 0.4s backwards;
+	}
+}
+.opsGuide {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	background: #e4efe2;
+	color: #123e31;
+	padding: 12px 14px;
+	border-radius: 16px;
+	margin-bottom: 12px;
+}
+.opsGuide :where(span) {
+	display: block;
+	font-size: 14px;
+}
+.opsGuide :where(button) {
+	border: none;
+	background: #10503c;
+	color: white;
+	border-radius: 12px;
+	min-height: 44px;
+	padding: 8px 12px;
+	flex-shrink: 0;
+}
+.opsGuide :where(button):hover:enabled {
+	color: #30192d;
+}
+.tvTop .roundRail {
+	display: flex;
+	gap: 0.3vw;
+	margin-top: 0.4vw;
+}
+.roundRail i {
+	height: 0.42vw;
+	border-radius: 3px;
+	flex: 1;
+	background: #ffffff45;
+}
+.roundRail i[data-lit="true"] {
+	background: #ffcf36;
+}
+.controlRoom .teams > article {
+	background: white;
+	border: 1px solid #dbc9cd;
+	border-radius: 16px;
+	padding: 12px;
+}
+.controlRoom .teams > article > .spread:first-child {
+	margin: 0 0 8px;
+}
+.controlRoom .post:focus-visible {
+	outline: 3px solid #6745ee;
+}
+@media (max-width: 500px) {
+	.opsGuide {
+		flex-wrap: wrap;
+	}
+	.opsGuide :where(button) {
+		width: 100%;
+	}
+}
+
+.opsTime {
+	display: inline-block;
+	font-variant-numeric: tabular-nums;
+	font-style: normal;
+	background: #ffdc60;
+	color: #351528;
+	padding: 2px 8px;
+	border-radius: 8px;
+	margin-left: 8px;
+}

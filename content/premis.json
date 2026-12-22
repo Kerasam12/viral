@@ -1,0 +1,292 @@
+{
+  "versio": 4,
+  "estat": "regles_252_262_i_parametres_pilot",
+  "origen": [
+    "missio",
+    "esdeveniment",
+    "situacio_global_o_individual",
+    "regal_personatge",
+    "concessio_cap"
+  ],
+  "repartirGalaFinal": false,
+  "pesosRaresa": {
+    "comú": 40,
+    "rar": 35,
+    "èpic": 20,
+    "llegendari": 5
+  },
+  "premis": [
+    {
+      "id": "ulleres",
+      "nom": "Ulleres Arrels VIP",
+      "raresa": "rar",
+      "pes": 2450,
+      "efecte": "Revela per avançat la pròxima situació individual ja assignada al canal.",
+      "fitxa": "O01",
+      "activacio": "Manual",
+      "durada": "Una consulta",
+      "limit": "Si encara no s’ha assignat cap individual, conservar les ulleres. No forçar el sorteig del 25%."
+    },
+    {
+      "id": "passi",
+      "nom": "Passi VIP Arrels",
+      "raresa": "èpic",
+      "pes": 1400,
+      "efecte": "Ofereix una campanya exclusiva de 800 € de base a la ronda següent. Es pot rebutjar.",
+      "fitxa": "O02",
+      "activacio": "Manual",
+      "durada": "Ronda següent",
+      "limit": "L’oferta és privada i opcional. Aplicar els modificadors de preu habituals una vegada. No substituir l’oferta garantida."
+    },
+    {
+      "id": "gorra",
+      "nom": "Gorra de la sort Arrels",
+      "raresa": "rar",
+      "pes": 2450,
+      "efecte": "Durant dues rondes, afegeix 5 punts percentuals a la probabilitat de viralitat positiva, abans del límit conjunt configurable i la reducció acumulativa.",
+      "fitxa": "O03",
+      "activacio": "Manual",
+      "durada": "Dues rondes",
+      "limit": "Començar abans de crear. Les còpies amplien la durada, sense afegir més de 5 pp alhora."
+    },
+    {
+      "id": "mobil",
+      "nom": "Mòbil Arrels Ultra",
+      "raresa": "llegendari",
+      "pes": 525,
+      "efecte": "La primera peça secundària de la ronda següent no desgasta salut mental. Es manté el màxim de dues secundàries.",
+      "fitxa": "O04",
+      "activacio": "Automàtica",
+      "durada": "Ronda següent",
+      "limit": "Només cobreix la primera secundària vàlida. Si no n’hi ha cap, caduca sense generar una plaça extra."
+    },
+    {
+      "id": "vareta",
+      "nom": "Vareta de relacions públiques Arrels",
+      "raresa": "comú",
+      "pes": 4200,
+      "efecte": "Redueix la polèmica en 20 punts. No anul·la cap crisi oberta.",
+      "fitxa": "O05",
+      "activacio": "Manual",
+      "durada": "Immediata",
+      "limit": "Restar fins a 20 sense baixar de zero. Conservar les obligacions de recuperació ja obertes."
+    },
+    {
+      "id": "asseguranca",
+      "nom": "Assegurança Arrels",
+      "raresa": "èpic",
+      "pes": 1400,
+      "efecte": "Redueix a la meitat la pròxima penalització econòmica. No cobreix compres, donacions ni cost de vida.",
+      "fitxa": "O06",
+      "activacio": "Automàtica",
+      "durada": "Pròxima sanció vàlida",
+      "limit": "Aplicar abans del límit de saldo. No cobrir pèrdues d’ingressos ni apilar dues assegurances."
+    },
+    {
+      "id": "viatge",
+      "nom": "Viatge patrocinat Arrels",
+      "raresa": "èpic",
+      "pes": 1400,
+      "efecte": "Recupera 30 punts de salut mental i suma 10 de popularitat.",
+      "fitxa": "O07",
+      "activacio": "Manual",
+      "durada": "Immediata",
+      "limit": "Respectar els dos màxims de 100. No aixecar una suspensió ni concedir un descans."
+    },
+    {
+      "id": "caixa",
+      "nom": "Caixa misteriosa Arrels",
+      "raresa": "comú",
+      "pes": 4200,
+      "efecte": "Conté un article ordinari aleatori compatible amb l’inventari. No pot generar una altra caixa.",
+      "fitxa": "O08",
+      "activacio": "Manual",
+      "durada": "Una obertura",
+      "limit": "Filtrar per places i compatibilitat. Si no queda cap article vàlid, conservar la caixa sense sortejar."
+    },
+    {
+      "id": "exclusivitat",
+      "nom": "Bonificació Arrels",
+      "raresa": "llegendari",
+      "pes": 525,
+      "efecte": "Duplica un únic patrocini ordinari complert. No imposa cap obligació futura.",
+      "fitxa": "O09",
+      "activacio": "Automàtica",
+      "durada": "Pròxim cobrament vàlid",
+      "limit": "Afegir una còpia del preu pactat sense tornar a multiplicar altres primes. Excloure els rescats."
+    },
+    {
+      "id": "tenda",
+      "nom": "Tenda Arrels Deluxe",
+      "raresa": "rar",
+      "pes": 2450,
+      "efecte": "El pròxim descans voluntari recupera 50 punts en lloc de 30.",
+      "fitxa": "O10",
+      "activacio": "Automàtica",
+      "durada": "Pròxim descans voluntari",
+      "limit": "Substituir la recuperació ordinària i respectar el màxim de 100. No activar durant una suspensió."
+    },
+    {
+      "id": "bola",
+      "nom": "Bola de vidre Arrels",
+      "raresa": "èpic",
+      "efecte": "Mostra en privat el titular i el resum de la pròxima global ja fixada. No mostra les opcions dels rivals.",
+      "fitxa": "O11",
+      "activacio": "Manual",
+      "durada": "Una consulta",
+      "limit": "Si els caps encara no han fixat la carta, no consumir. Mai no revela situacions individuals.",
+      "pes": 1400
+    },
+    {
+      "id": "antena",
+      "nom": "Antena Arrels",
+      "raresa": "rar",
+      "efecte": "Revela durant dues rondes els efectes exactes de les opcions pròpies, com el Radar Plus.",
+      "fitxa": "O12",
+      "activacio": "Manual",
+      "durada": "Dues rondes",
+      "limit": "Compartir el permís de previsió amb el radar. Allargar-lo sense duplicar la informació.",
+      "pes": 2450
+    },
+    {
+      "id": "corona",
+      "nom": "Corona viral Arrels",
+      "raresa": "llegendari",
+      "efecte": "Duplica els pp positius de la peça triada abans del límit conjunt i la reducció acumulativa.",
+      "fitxa": "O13",
+      "activacio": "Manual",
+      "durada": "Una peça",
+      "limit": "Seleccionar abans de publicar. No canviar el risc negatiu directament ni repetir el sorteig.",
+      "pes": 525
+    },
+    {
+      "id": "extintor",
+      "nom": "Extintor de polèmiques",
+      "raresa": "rar",
+      "efecte": "Redueix a la meitat el pròxim augment net positiu de polèmica d’un sol fet.",
+      "fitxa": "O14",
+      "activacio": "Automàtica",
+      "durada": "Pròxim augment",
+      "limit": "Aplicar després de les altres defenses i abans del límit de 100. No consumir si l’augment és zero.",
+      "pes": 2450
+    },
+    {
+      "id": "blindat",
+      "nom": "Contracte blindat Arrels",
+      "raresa": "èpic",
+      "efecte": "Evita la primera retirada d’una oferta ordinària causada per una crisi viral.",
+      "fitxa": "O15",
+      "activacio": "Automàtica",
+      "durada": "Una retirada",
+      "limit": "Mantenir l’oferta, sense garantir el cobrament ni evitar les sancions per incompliment.",
+      "pes": 1400
+    },
+    {
+      "id": "produccio",
+      "nom": "Equip de producció professional",
+      "raresa": "èpic",
+      "efecte": "Multiplica per 1,25 l’abast de les peces pròpies durant dues rondes.",
+      "fitxa": "O16",
+      "activacio": "Manual",
+      "durada": "Dues rondes",
+      "limit": "Aplicar una vegada a la peça compartida encara que tots dos canals en disposin. No modifica la nota.",
+      "pes": 1400
+    },
+    {
+      "id": "moneda",
+      "nom": "Moneda de la sort Arrels",
+      "raresa": "llegendari",
+      "efecte": "Fa un segon sorteig de signe i intensitat per a una peça i conserva el resultat més favorable.",
+      "fitxa": "O17",
+      "activacio": "Manual",
+      "durada": "Una peça",
+      "limit": "Activar abans de publicar. Ordenar positiva ×10, ×5, ×2, ordinària, negativa ×2, ×5 i ×10. Desar les dues tirades i liquidar només la millor.",
+      "pes": 525
+    },
+    {
+      "id": "fulard",
+      "nom": "Fulard de la fraternitat",
+      "raresa": "rar",
+      "efecte": "La pròxima col·laboració validada suma un 20% de likes nous abans del repartiment i +3 de popularitat a cada canal.",
+      "fitxa": "O18",
+      "activacio": "Automàtica",
+      "durada": "Pròxima peça conjunta",
+      "limit": "Exigir l’acceptació i la publicació dels dos canals. No acumular dos fulards ni validar una missió automàticament.",
+      "pes": 2450
+    },
+    {
+      "id": "retir",
+      "nom": "Retir digital Arrels",
+      "raresa": "comú",
+      "efecte": "Recupera immediatament fins a 20 punts de salut mental, amb màxim de 100.",
+      "fitxa": "O19",
+      "activacio": "Manual",
+      "durada": "Immediata",
+      "limit": "No gastar a salut màxima. No substitueix el vídeo obligatori ni escurça les penalitzacions.",
+      "pes": 4200
+    },
+    {
+      "id": "megafon",
+      "nom": "Megàfon Arrels",
+      "raresa": "comú",
+      "efecte": "Augmenta un 50% els likes nous de la pròxima peça pròpia vàlida.",
+      "fitxa": "O20",
+      "activacio": "Manual",
+      "durada": "Una peça",
+      "limit": "Activar abans de publicar. Excloure peces retirades i likes acumulats. No altera els vots ni les reaccions dels equips.",
+      "pes": 4200
+    }
+  ],
+  "variants": [
+    {
+      "fitxa": "V01",
+      "nom": "Pastís viral",
+      "raresa": "comú",
+      "efecte": "Proposar una broma fictícia a un rival. Si accepta, els dos equips poden publicar una rèplica humorística.",
+      "limit": "Rebutjar no té cost. Sense acceptació no hi ha publicació ni polèmica.",
+      "activacio": "Manual",
+      "durada": "Un ús"
+    },
+    {
+      "fitxa": "V02",
+      "nom": "Hemeroteca",
+      "raresa": "rar",
+      "efecte": "Recuperar una declaració pública anterior i demanar si el canal manté la posició.",
+      "limit": "Mostrar la peça completa i permetre matisar-la. No imposar incoherència automàtica.",
+      "activacio": "Manual",
+      "durada": "Un ús"
+    },
+    {
+      "fitxa": "V03",
+      "nom": "Altaveu mediàtic",
+      "raresa": "èpic",
+      "efecte": "Destacar al mur un debat públic existent i oferir al rival un espai de rèplica amb la mateixa visibilitat.",
+      "limit": "Només durant una ronda. Cap canvi directe de credibilitat.",
+      "activacio": "Manual",
+      "durada": "Un ús"
+    },
+    {
+      "fitxa": "V04",
+      "nom": "Repte públic",
+      "raresa": "rar",
+      "efecte": "Convidar un canal a defensar la posició contrària en un duel creatiu.",
+      "limit": "Acceptació voluntària. Les peces ocupen places ordinàries i passen per dos caps.",
+      "activacio": "Manual",
+      "durada": "Un ús"
+    },
+    {
+      "fitxa": "V05",
+      "nom": "Escut mediàtic",
+      "raresa": "èpic",
+      "efecte": "Bloquejar automàticament la pròxima intervenció rival abans que es publiqui.",
+      "limit": "No bloqueja una crisi, una sanció ni la moderació. Només es consumeix amb un intent vàlid.",
+      "activacio": "Automàtica",
+      "durada": "Un ús"
+    }
+  ],
+  "objectiuPerEquip": {
+    "minOrientatiu": 2,
+    "maxOrientatiu": 3
+  },
+  "regles": "recompenses.json"
+}

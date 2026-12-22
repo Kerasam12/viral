@@ -1,0 +1,161 @@
+{
+  "versio": 2,
+  "estat": "proposta_pilot",
+  "moneda": "EUR_ficticis",
+  "articles": [
+    {
+      "id": "camera",
+      "nom": "Càmera Arrels Pro",
+      "preuEUR": 900,
+      "durada": "permanent",
+      "rondes": null,
+      "efecte": "Vídeos amb +1 de qualitat efectiva per als likes, fins a 10.",
+      "modificadors": {
+        "qualitatVideo": 1
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "cotxe",
+      "nom": "Cotxe Arrels Turbo",
+      "preuEUR": 2200,
+      "durada": "un_sol_us",
+      "rondes": null,
+      "efecte": "Guanya 2.000 seguidors i suma 15 punts de polèmica.",
+      "modificadors": {
+        "seguidors": 2000,
+        "polemica": 15
+      },
+      "raresa": "llegendari"
+    },
+    {
+      "id": "radar1",
+      "nom": "Radar Arrels",
+      "preuEUR": 350,
+      "durada": "temporal",
+      "rondes": 1,
+      "efecte": "Mostra les xifres exactes de les opcions durant la pròxima ronda.",
+      "modificadors": {
+        "previsio": 1
+      },
+      "raresa": "comú"
+    },
+    {
+      "id": "radar2",
+      "nom": "Radar Arrels Plus",
+      "preuEUR": 600,
+      "durada": "temporal",
+      "rondes": 2,
+      "efecte": "Mostra les xifres exactes de les opcions durant les dues pròximes rondes.",
+      "modificadors": {
+        "previsio": 2
+      },
+      "raresa": "èpic"
+    },
+    {
+      "id": "llum",
+      "nom": "Anell de llum Arrels",
+      "preuEUR": 550,
+      "durada": "permanent",
+      "rondes": null,
+      "efecte": "Augmenta un 12% l’abast de les fotografies.",
+      "modificadors": {
+        "factorAbastFoto": 1.12
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "micro",
+      "nom": "Micròfon Arrels",
+      "preuEUR": 650,
+      "durada": "permanent",
+      "rondes": null,
+      "efecte": "Augmenta un 20% l’abast dels vídeos en col·laboració.",
+      "modificadors": {
+        "factorAbastVideoCollaboracio": 1.2
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "tripode",
+      "nom": "Trípode Arrels",
+      "preuEUR": 700,
+      "durada": "permanent",
+      "rondes": null,
+      "efecte": "Redueix en 2 punts el desgast per vídeo. Mínim d’1 punt per vídeo.",
+      "modificadors": {
+        "estalviVideo": 2
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "motxilla",
+      "nom": "Motxilla Arrels Duo",
+      "preuEUR": 500,
+      "durada": "temporal",
+      "rondes": 2,
+      "efecte": "Una col·laboració validada aporta 4 punts extra de popularitat, com a màxim un cop per ronda.",
+      "modificadors": {
+        "popularitatCollaboracio": 4
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "auriculars",
+      "nom": "Auriculars Arrels",
+      "preuEUR": 450,
+      "durada": "un_sol_us",
+      "rondes": null,
+      "efecte": "Recupera 12 punts de salut mental, fins a 100.",
+      "modificadors": {
+        "salutMental": 12
+      },
+      "raresa": "comú"
+    },
+    {
+      "id": "gabinet",
+      "nom": "Gabinet Arrels",
+      "preuEUR": 800,
+      "durada": "temporal",
+      "rondes": 2,
+      "efecte": "Redueix un 30% els augments de polèmica provocats per cartes.",
+      "modificadors": {
+        "factorPolemicaCarta": 0.7
+      },
+      "raresa": "èpic"
+    },
+    {
+      "id": "agenda",
+      "nom": "Agenda Arrels",
+      "preuEUR": 600,
+      "durada": "temporal",
+      "rondes": 2,
+      "efecte": "Augmenta un 20% els ingressos dels patrocinis ordinaris.",
+      "modificadors": {
+        "factorPatrocini": 1.2
+      },
+      "raresa": "rar"
+    },
+    {
+      "id": "cartell",
+      "nom": "Cartell Arrels",
+      "preuEUR": 400,
+      "durada": "temporal",
+      "rondes": 1,
+      "efecte": "Augmenta un 25% l’abast de la pròxima publicació ordinària de la ronda.",
+      "modificadors": {
+        "factorAbast": 1.25
+      },
+      "raresa": "comú"
+    }
+  ],
+  "regles": {
+    "activacio": "ronda_seguent",
+    "maxPermanents": 3,
+    "limitCompresPerRonda": null,
+    "estocCompartit": false,
+    "intercanvis": false,
+    "saldoPositiuObligatori": true,
+    "comptaPerMissions": true
+  }
+}

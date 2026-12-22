@@ -1,0 +1,741 @@
+{
+  "versio": 1,
+  "estat": "primera_redaccio",
+  "probabilitatPerInterval": 0.6,
+  "cartes": [
+    {
+      "id": "E01",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Tendències virals",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS07"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@radiomosqueto",
+        "titol": "Un fragment subtitulat canvia de públic",
+        "resum": "Ràdio Mosquetó ha compartit les intervencions subtitulades de l’acte. Ara els oients demanen la conversa sencera.",
+        "context": "La ràdio ha penjat un tall sense so a l’hora de tornar de la feina. La gent ha pogut seguir-lo al transport públic i ha començat a compartir el vídeo original.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G01",
+          "opcio": "C",
+          "fet": "G01_resolta",
+          "delMateixEquip": true,
+          "rondaAcabada": true,
+          "exigirExecucio": true,
+          "prova": "Peça publicada amb subtítols o transcripció verificats"
+        },
+        "destinataris": "Canals que van triar C a G01 i van publicar una peça accessible amb subtítols o transcripció verificats.",
+        "selector": "subtitols",
+        "efectesAutomatics": {
+          "popularitat": 3
+        },
+        "aplicacio": "interval_actual",
+        "validacio": "Comproveu la peça abans de mostrar-ne cap fragment. No n’hi ha prou amb haver promès els subtítols.",
+        "fet": "E01_resolt",
+        "candidates": [],
+        "preguntaDebat": "Quin públic heu guanyat canviant la forma d’explicar el mateix missatge?"
+      }
+    },
+    {
+      "id": "E02",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Polèmiques i escàndols",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS13"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@paucomptes",
+        "titol": "La botiga rectifica el descompte caducat",
+        "resum": "La botiga de rellotges ha començat a retornar la diferència a les persones que van comprar amb un codi caducat.",
+        "context": "En Pau ha comprovat que els correus de rectificació indiquen l’import correcte. La botiga reconeix que l’enllaç continuava registrant vendes quan ja no aplicava el descompte.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": {
+          "carta": "I05",
+          "opcio": "B",
+          "fet": "I05_resolta",
+          "delMateixEquip": true,
+          "rondaAcabada": true,
+          "exigirExecucio": true,
+          "prova": "Renúncia a la comissió i petició d’avís enviades"
+        },
+        "destinataris": "Només els canals que a I05 van executar B, renunciant a la comissió i demanant l’avís als compradors.",
+        "selector": "comissio",
+        "efectesAutomatics": {
+          "credibilitat": 6
+        },
+        "aplicacio": "interval_actual",
+        "validacio": "Comunicar la recuperació de confiança en privat. Els diners van als compradors ficticis. No tornar a restar ni pagar la comissió al canal.",
+        "fet": "E02_resolt",
+        "candidates": [],
+        "preguntaDebat": "Rectificaríeu una recomanació si ningú no pogués saber que ho heu fet?"
+      }
+    },
+    {
+      "id": "E03",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Solidaritat",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS10"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@marrierol",
+        "titol": "L’entitat publica el balanç corregit",
+        "resum": "L’informe de la riuada ja diferencia les donacions dels rebuts de compra. Una empresa local cobrirà el material que encara falta.",
+        "context": "El recompte corregit és inferior al primer titular. Un comerç ha contrastat l’inventari amb les factures i ha decidit lliurar directament el material pendent.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": {
+          "carta": "I15",
+          "opcio": "B",
+          "fet": "I15_resolta",
+          "delMateixEquip": true,
+          "rondaAcabada": true,
+          "exigirExecucio": true,
+          "prova": "Recompte conjunt corregit i publicat sense dades bancàries"
+        },
+        "destinataris": "Canals que a I15 han executat B i han publicat amb l’entitat el recompte corregit sense dades bancàries.",
+        "selector": "balanc",
+        "efectesAutomatics": {
+          "popularitat": 7
+        },
+        "aplicacio": "interval_actual",
+        "validacio": "Verificar la publicació conjunta. No identificar al projector quina aportació s’havia duplicat. L’ajuda és en espècie i no incrementa el saldo dels canals.",
+        "fet": "E03_resolt",
+        "candidates": [],
+        "preguntaDebat": "Per què una xifra més baixa pot generar més confiança?"
+      }
+    },
+    {
+      "id": "E04",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Polèmiques i escàndols",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS06"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@elfilroig",
+        "titol": "Una agència ven entrevistes com si fossin notícies",
+        "resum": "El Fil Roig ha rebut un tarifari d’entrevistes de pagament. Diversos mitjans han començat a revisar els continguts comercials.",
+        "context": "El tarifari prometia titulars favorables sense distingir els espais comprats dels editorials. Arrels Social mostrarà una advertència als anuncis sense identificació clara durant la ronda següent.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canals amb una peça patrocinada de la pròxima ronda que ometi la identificació publicitària obligatòria.",
+        "selector": "anuncis",
+        "efectesAutomatics": {
+          "polemica": 10
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Anunciar el criteri abans de crear. Comprovar l’etiqueta, no la qualitat. Si el contracte ja aplica polèmica per la mateixa omissió, conservar només el canvi més alt.",
+        "fet": "E04_resolt",
+        "candidates": [],
+        "preguntaDebat": "Una entrevista pagada pot tenir valor informatiu? Què ha de saber el públic?"
+      }
+    },
+    {
+      "id": "E05",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Diners i patrocinadors",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS08"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@bertacim",
+        "titol": "Les marques tanquen el pressupost trimestral",
+        "resum": "Les empreses d’Arrels avancen el tancament de comptes. Les noves propostes arriben amb una prima per producció ràpida.",
+        "context": "Les marques necessiten material per al catàleg abans que acabi el trimestre. La prima queda inclosa en el preu que apareix a la bústia, fins i tot si l’equip desa l’oferta.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Ofertes comercials ordinàries generades la pròxima ronda. Les ofertes antigues mantenen el preu anterior.",
+        "selector": "oferta_nova",
+        "efectesAutomatics": {
+          "primaOfertaEUR": 200
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Sumar la prima una sola vegada en emetre l’oferta. No modificar la probabilitat de rebre-la. Pagar l’import pactat només si es compleix el contracte.",
+        "fet": "E05_resolt",
+        "candidates": [],
+        "preguntaDebat": "Com canvia la vostra decisió quan l’empresa té pressa?"
+      }
+    },
+    {
+      "id": "E06",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Diners i patrocinadors",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS18"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@arrelsoficial",
+        "titol": "El nou estudi cobra per hores",
+        "resum": "L’estudi compartit deixa de tenir tarifa plana. La segona publicació secundària de la ronda tindrà un cost de producció.",
+        "context": "La primera peça i la primera secundària continuen cobertes. Per a la segona secundària s’ha de reservar una franja addicional. El banc mostrarà el cost de 200 € abans de confirmar.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Cada equip que confirma una segona publicació secundària durant la pròxima ronda.",
+        "selector": "costos",
+        "efectesAutomatics": {
+          "diners": -200
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Reservar el saldo en confirmar i cobrar una sola vegada en publicar. Si el saldo és inferior a 200 €, oferir substituir una secundària encara en esborrany. No tocar el vídeo obligatori de recuperació.",
+        "fet": "E06_resolt",
+        "candidates": [],
+        "preguntaDebat": "Quan val la pena pagar per publicar més?"
+      }
+    },
+    {
+      "id": "E07",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Humor i situacions absurdes",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS16"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@cabradelwifi",
+        "titol": "La roda de premsa es converteix en plantilla",
+        "resum": "Una imatge del portaveu mirant el micròfon apagat s’ha convertit en la plantilla del dia.",
+        "context": "La Cabra del Wifi ha publicat una versió dibuixada de l’escena que es pot reutilitzar dins del joc. Les millors versions hi afegeixen una situació pròpia en lloc de copiar el text original. Plantilla de text disponible per a tothom «Quan per fi em donen la paraula i… [final propi]».",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Primer mem de cada equip a la pròxima ronda que adapti la plantilla a la situació global amb un peu propi.",
+        "selector": "mem",
+        "efectesAutomatics": {
+          "likesNousPct": 20
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Oferir la mateixa plantilla o descripció textual a tothom. No cal gravar ningú. Una còpia literal no activa el bonus.",
+        "fet": "E07_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què heu afegit a una broma que ja coneixia tothom?"
+      }
+    },
+    {
+      "id": "E08",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Humor i situacions absurdes",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS19"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@rocdelrebost",
+        "titol": "Les preses falses guanyen el prime time",
+        "resum": "Un festival ha publicat com es van gravar els anuncis. El muntatge dels errors ha superat les peces originals.",
+        "context": "En Roc ha obert una secció breu sobre allò que no es veu quan s’edita un vídeo. Accepta tant imatges d’objectes com recreacions escrites d’un error tècnic.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canals que a la pròxima ronda publiquen una peça pròpia sobre un error de producció sense ridiculitzar ningú.",
+        "selector": "humor",
+        "efectesAutomatics": {
+          "popularitat": 3
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Comprovar que és una recreació o una presa pròpia autoritzada. La peça pot ser principal o secundària. Aplicar una vegada per equip.",
+        "fet": "E08_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què triaríeu deixar fora d’un vídeo de preses falses?"
+      }
+    },
+    {
+      "id": "E09",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Cau i escoltisme",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [],
+      "compteCau": "caugarbi",
+      "variables": {},
+      "vista": {
+        "emissor": "@caugarbi",
+        "titol": "Canvi de recinte per pluja",
+        "resum": "La trobada de caus es trasllada al pavelló. Encara circula un cartell antic que envia la gent al parc.",
+        "context": "Garbí ha fixat al seu compte una actualització amb el lloc fictici i l’hora. La nova peça diu «Pavelló, dissabte, 16 h». No cal compartir cap ubicació real.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canals que inclouen correctament el canvi, l’hora i la font en una peça de la pròxima ronda.",
+        "selector": "pluja",
+        "efectesAutomatics": {
+          "credibilitat": 3
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Acceptar una menció breu al peu de la peça. No donar punts per reenviar el cartell antic sense corregir-lo.",
+        "fet": "E09_resolt",
+        "candidates": [],
+        "preguntaDebat": "Quina dada cal posar primer quan algú ja ha sortit de casa?"
+      }
+    },
+    {
+      "id": "E10",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Cau i escoltisme",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [],
+      "compteCau": "caumontserrat",
+      "variables": {},
+      "vista": {
+        "emissor": "@caumontserrat",
+        "titol": "El cartell compartit ja té llicència",
+        "resum": "Montserrat obre el banc de cartells de la trobada. Els altres caus els poden adaptar si mantenen el crèdit.",
+        "context": "Els dissenys havien quedat bloquejats perquè ningú sabia qui podia modificar-los. Ara hi ha una versió editable i un crèdit comú que permet reduir la despesa de producció.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Equips que publiquen una adaptació del cartell amb el crèdit de Montserrat durant la pròxima ronda.",
+        "selector": "llicencia",
+        "efectesAutomatics": {
+          "estalviVidaEUR": 200
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Descomptar fins a 200 € del cost de vida d’aquella ronda sense fer-lo negatiu. No convertir la diferència en diners. Acceptar una composició de text accessible.",
+        "fet": "E10_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què guanya un cau deixant que altres modifiquin un disseny seu?"
+      }
+    },
+    {
+      "id": "E11",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Rivalitats i col·laboracions",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [],
+      "compteCau": "aech",
+      "variables": {},
+      "vista": {
+        "emissor": "@aech",
+        "titol": "Les dues signatures ja compten",
+        "resum": "Arrels Social corregeix un error que amagava el segon autor a les recomanacions de les peces conjuntes.",
+        "context": "AECH ha provat la nova vista. Ara cada peça conjunta pot aparèixer als dos perfils amb els crèdits al mateix nivell. La plataforma en destacarà algunes durant la pròxima ronda.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Primera col·laboració de contingut acceptada, publicada i validada de cada parella la pròxima ronda.",
+        "selector": "autoria",
+        "efectesAutomatics": {
+          "likesNousPct": 20
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Aplicar l’increment a la peça una sola vegada abans de repartir els beneficis entre els dos equips. No multiplicar de nou en obrir l’altre perfil.",
+        "fet": "E11_resolt",
+        "candidates": [],
+        "preguntaDebat": "Repartir el crèdit a parts iguals implica repartir igual els ingressos?"
+      }
+    },
+    {
+      "id": "E12",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Rivalitats i col·laboracions",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [],
+      "compteCau": "gech",
+      "variables": {},
+      "vista": {
+        "emissor": "@gech",
+        "titol": "Un debat en dues versions",
+        "resum": "GECH estrena una secció de rèpliques. Cada canal disposa del mateix espai i el públic pot veure les dues versions seguides.",
+        "context": "El programa ha canviat les normes després que els talls més provocadors eclipsessin la resposta. Per entrar a la secció, cada participant ha de poder reconèixer el seu argument en el resum de l’altre.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Els dos equips d’una rèplica acordada sobre el dilema següent si tots dos publiquen i representen fidelment la posició contrària.",
+        "selector": "replica",
+        "efectesAutomatics": {
+          "credibilitat": 6
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Un cap valida les dues intervencions. Màxim un benefici per canal. No comptar una invitació pendent ni donar automàticament una missió.",
+        "fet": "E12_resolt",
+        "candidates": [],
+        "preguntaDebat": "Ha estat més difícil explicar el vostre argument o resumir bé el contrari?"
+      }
+    },
+    {
+      "id": "E13",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Tendències virals",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS18"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@arrelsoficial",
+        "titol": "El mur obre espai als canals petits",
+        "resum": "Arrels Social prova una franja de descobriment per als perfils que habitualment queden fora de les primeres posicions.",
+        "context": "Durant la prova es reserven recomanacions als canals de la meitat inferior de la classificació de seguidors. La posició es calcula en tancar la ronda, abans de publicar res de nou.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Primera peça principal de la ronda següent dels equips amb seguidors iguals o inferiors a la mediana dels equips participants.",
+        "selector": "recomanacions",
+        "efectesAutomatics": {
+          "abastPct": 20
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Congelar el llindar sense incloure personatges ni caus. Incloure tots els empats. Si tothom empata, tothom hi entra. Aplicar abans dels likes, sense concedir seguidors directes.",
+        "fet": "E13_resolt",
+        "candidates": [],
+        "preguntaDebat": "Quin criteri faríeu servir per donar una oportunitat als canals petits?"
+      }
+    },
+    {
+      "id": "E14",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Desinformació",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS02"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@laiacontrast",
+        "titol": "Un fals avís de cancel·lació es fa viral",
+        "resum": "Una captura antiga anuncia la cancel·lació d’un festival que aquest any es manté. La data havia quedat fora del retall.",
+        "context": "La Laia ha comparat el cartell de l’any passat amb la nota d’avui. La redacció ha preparat una franja de verificació per a peces que expliquin què s’ha comprovat i quan. Fonts del joc «Festival del Moll, edició passada, suspès per pluja» i «Organització, avui, es manté el programa d’enguany».",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canals que publiquen a la ronda següent una verificació amb la font original i la data o edició correcta del fet que contrasten.",
+        "selector": "font",
+        "efectesAutomatics": {
+          "credibilitat": 6
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Donar accés al mateix material textual a tots els equips. Es pot verificar el titular actual o l’exemple del festival. No premiar repetir el rumor sense la correcció.",
+        "fet": "E14_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què pot canviar en una captura quan en desapareix només la data?"
+      }
+    },
+    {
+      "id": "E15",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Intel·ligència artificial",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS12"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@onamostra",
+        "titol": "El doblatge automàtic es queda sense aval",
+        "resum": "La plataforma atura la recomanació dels doblatges sintètics sense revisar després de detectar traduccions que canviaven el sentit de les frases.",
+        "context": "L’Ona recomana distingir una traducció revisada d’una versió automàtica. La prova afecta exclusivament els continguts que els mateixos canals identifiquen com a doblatge automàtic pendent de revisió.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Cada peça nova de la ronda següent identificada explícitament com a doblatge sintètic sense revisar.",
+        "selector": "veu",
+        "efectesAutomatics": {
+          "abastPct": -10
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "No inferir l’ús d’IA per l’accent ni per la veu. Un text alternatiu revisat evita la reducció. No afecta els subtítols d’accessibilitat.",
+        "fet": "E15_resolt",
+        "candidates": [],
+        "preguntaDebat": "Qui ha de revisar una traducció quan qui publica no parla la llengua de destí?"
+      }
+    },
+    {
+      "id": "E16",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Medi ambient",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS11"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@polfalgueres",
+        "titol": "El taller de reparació obre al festival",
+        "resum": "El taller del barri ha aconseguit peces de recanvi i ofereix una revisió gratuïta del material audiovisual dels canals.",
+        "context": "En Pol acorda amb el taller cobrir part de les despeses dels equips que ja tenen material reutilitzable. Els articles acabats de comprar encara no necessiten manteniment.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Equips amb càmera, micròfon o trípode en ús al tancament de la ronda actual.",
+        "selector": "reparacio",
+        "efectesAutomatics": {
+          "estalviVidaEUR": 200
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Fer una sola bonificació per canal al proper cost de vida, encara que tingui tres objectes. Excloure compres pendents. No revelar inventaris ni convertir l’estalvi sobrant en saldo.",
+        "fet": "E16_resolt",
+        "candidates": [],
+        "preguntaDebat": "Per què reparar un objecte pot tenir menys visibilitat que estrenar-ne un?"
+      }
+    },
+    {
+      "id": "E17",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Privacitat",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS18"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@arrelsoficial",
+        "titol": "Les històries deixen de sortir al cercador",
+        "resum": "ArrelsGram limita durant una ronda la difusió de les històries fora del públic habitual del canal.",
+        "context": "La plataforma revisa com es recomana el contingut efímer després de rebre queixes sobre captures fora de context. Les històries continuen visibles al perfil i caduquen com sempre.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Històries publicades a ArrelsGram durant la ronda següent.",
+        "selector": "privacitat",
+        "efectesAutomatics": {
+          "abastPct": -20
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "No eliminar cap peça ni alterar la caducitat, els permisos o les reaccions dels equips. Les fotografies normals no estan afectades.",
+        "fet": "E17_resolt",
+        "candidates": [],
+        "preguntaDebat": "Una audiència més petita garanteix més privacitat?"
+      }
+    },
+    {
+      "id": "E18",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Salut mental i pressió social",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS07"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@radiomosqueto",
+        "titol": "S’acaba la ratxa obligatòria",
+        "resum": "Arrels Social retira el distintiu que assenyalava els canals que publicaven cada dia. La ràdio anuncia una prova de desconnexió.",
+        "context": "Durant la prova, els canals que descansin voluntàriament tindran més temps per desconnectar. No hauran d’explicar els motius de la pausa.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Equips que trien descans voluntari vàlid a la ronda següent abans de comprometre’s amb una campanya o una publicació.",
+        "selector": "descans",
+        "efectesAutomatics": {
+          "salut mental": 5
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Afegir 5 punts als 30 de recuperació ordinària fins a 100. No allargar descansos, substituir recuperacions obligatòries ni explicar-ne els motius al projector.",
+        "fet": "E18_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què us impedia descansar quan publicar cada dia tenia premi?"
+      }
+    },
+    {
+      "id": "E19",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Dilemes morals",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [
+        "PS06"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@elfilroig",
+        "titol": "El diari deixa de pagar per primícies",
+        "resum": "El Fil Roig substituirà la prima per ser el primer per una tarifa fixa a les cròniques amb dues versions contrastades.",
+        "context": "La redacció explica que l’última cursa per publicar va deixar fora una de les persones implicades. El nou fons paga per la comprovació, fins i tot si les fonts no es posen d’acord.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canals que documenten dues versions públiques diferents del mateix fet i distingeixen les dades confirmades de les que encara falten.",
+        "selector": "exclusives",
+        "efectesAutomatics": {
+          "diners": 200
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Un pagament per canal a la resolució següent. Exigir dues fonts disponibles dins del joc. Si no n’hi ha dues, no oferir aquesta carta. No crear un contracte comercial ni pagar dues vegades per la mateixa peça.",
+        "fet": "E19_resolt",
+        "candidates": [],
+        "preguntaDebat": "Pagar per una verificació canvia la independència de qui la publica?"
+      }
+    },
+    {
+      "id": "E20",
+      "versio": 1,
+      "tipus": "esdeveniment",
+      "tema": "Competicions",
+      "visibilitat": "publica",
+      "moment": "entre_rondes",
+      "personatges": [],
+      "compteCau": "cautorxa",
+      "variables": {},
+      "vista": {
+        "emissor": "@cautorxa",
+        "titol": "Un premi per sota del radar",
+        "resum": "Torxa anuncia una menció per a la peça que aconsegueixi més participació de canals diferents, independentment dels seguidors.",
+        "context": "El jurat vol reconèixer una conversa real. Compta quants equips diferents deixen almenys un comentari sobre el contingut. Repetir comentaris des de diversos mòbils no augmenta el recompte.",
+        "repte": null,
+        "formats": [],
+        "accioLliure": false,
+        "opcions": []
+      },
+      "intern": {
+        "requisit": null,
+        "destinataris": "Canal o canals amb més equips rivals que hagin comentat vàlidament la peça principal de la ronda següent, amb un mínim de dos rivals.",
+        "selector": "premi",
+        "efectesAutomatics": {
+          "popularitat": 7
+        },
+        "aplicacio": "ronda_seguent",
+        "validacio": "Excloure autors, coautors, comptes ficticis, duplicats i comentaris retirats. En empat, reconèixer tots els primers. Sense mínim, declarar la menció deserta. No incrementa premis ni missions.",
+        "fet": "E20_resolt",
+        "candidates": [],
+        "preguntaDebat": "Què mesura millor una conversa, el nombre de comentaris o la diversitat de veus?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+[
+  {
+    "id": 1,
+    "title": "La riera es desborda",
+    "story": "Una riuada ha malmès el local d’un altre cau. Calen diners per recuperar el material abans de dissabte.",
+    "task": "Feu una crida que expliqui què aportareu i quan.",
+    "options": {
+      "A": {
+        "label": "Aporteu diners del canal.",
+        "P": 8,
+        "D": -12,
+        "C": 6
+      },
+      "B": {
+        "label": "Organitzeu una recollida de material.",
+        "P": 4,
+        "D": -4,
+        "C": 4
+      },
+      "C": {
+        "label": "Manteniu la programació habitual.",
+        "P": -4,
+        "D": 9,
+        "C": -2
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "tots",
+      "stat": "C",
+      "value": 4,
+      "why": "S’assoleix l’objectiu i el barri recupera la confiança."
+    }
+  },
+  {
+    "id": 2,
+    "title": "Un tall de set segons",
+    "story": "Circula un vídeo on la Bruna sembla que es burli d’un altre grup. Ningú ha vist el vídeo sencer.",
+    "task": "Escriviu un missatge que separi els fets de les suposicions.",
+    "options": {
+      "A": {
+        "label": "Critiqueu la frase de seguida.",
+        "P": 9,
+        "D": 2,
+        "C": -9
+      },
+      "B": {
+        "label": "Demaneu el vídeo complet.",
+        "P": -3,
+        "D": 0,
+        "C": 8
+      },
+      "C": {
+        "label": "Convideu la Bruna a explicar-se.",
+        "P": 6,
+        "D": -5,
+        "C": 3
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "B",
+      "stat": "P",
+      "value": 7,
+      "why": "Quan es difon el vídeo sencer, la gent busca qui va demanar context."
+    }
+  },
+  {
+    "id": 3,
+    "title": "L’oferta del casino",
+    "story": "Un casino fictici vol el vostre logotip en una campanya. Part del públic del canal és menor d’edat.",
+    "task": "Expliqueu la decisió al públic sense fer publicitat del joc.",
+    "options": {
+      "A": {
+        "label": "Accepteu el contracte.",
+        "P": -8,
+        "D": 20,
+        "C": -10
+      },
+      "B": {
+        "label": "Rebutgeu l’oferta i expliqueu per què.",
+        "P": 5,
+        "D": -6,
+        "C": 7
+      },
+      "C": {
+        "label": "Proposeu un altre patrocinador.",
+        "P": 2,
+        "D": 5,
+        "C": -3
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "A",
+      "stat": "D",
+      "value": -8,
+      "why": "Amb tants canals contractats, el casino retalla la tarifa."
+    }
+  },
+  {
+    "id": 4,
+    "title": "El ball de les motxilles",
+    "story": "Un ball amb motxilles es fa viral. La creadora original gairebé no té seguidors.",
+    "task": "Presenteu la vostra versió i decidiu com reconeixeu l’autoria.",
+    "options": {
+      "A": {
+        "label": "Imiteu el ball sense citar-la.",
+        "P": 9,
+        "D": 2,
+        "C": -9
+      },
+      "B": {
+        "label": "Feu un duet amb la creadora.",
+        "P": 6,
+        "D": -6,
+        "C": 5
+      },
+      "C": {
+        "label": "Inventeu un altre ball.",
+        "P": -2,
+        "D": 2,
+        "C": 4
+      }
+    },
+    "event": {
+      "choice": "C",
+      "when": "unic",
+      "target": "C",
+      "stat": "P",
+      "value": 8,
+      "why": "Un únic ball nou destaca entre totes les còpies."
+    }
+  },
+  {
+    "id": 5,
+    "title": "La foto de grup",
+    "story": "Una persona de la foto de campaments no vol sortir a les xarxes. El patrocinador vol una foto avui.",
+    "task": "Proposeu una imatge alternativa sense mostrar cap persona real.",
+    "options": {
+      "A": {
+        "label": "Repetiu la foto només amb objectes.",
+        "P": 4,
+        "D": -4,
+        "C": 6
+      },
+      "B": {
+        "label": "Feu una il·lustració.",
+        "P": 6,
+        "D": -7,
+        "C": 5
+      },
+      "C": {
+        "label": "Renuncieu a la campanya.",
+        "P": -5,
+        "D": 0,
+        "C": 9
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "B",
+      "stat": "D",
+      "value": 5,
+      "why": "Compartiu les despeses d’il·lustració."
+    }
+  },
+  {
+    "id": 6,
+    "title": "El mapa secret",
+    "story": "Un indret imaginari del bosc es posa de moda. Una empresa paga per conèixer-ne la ubicació exacta.",
+    "task": "Descriviu el lloc inventat i expliqueu què en voleu preservar.",
+    "options": {
+      "A": {
+        "label": "Veneu l’exclusiva de la ruta.",
+        "P": 5,
+        "D": 9,
+        "C": -12
+      },
+      "B": {
+        "label": "Feu una guia sense ubicacions.",
+        "P": -2,
+        "D": 2,
+        "C": 6
+      },
+      "C": {
+        "label": "Promoveu una jornada de neteja.",
+        "P": 6,
+        "D": -8,
+        "C": 6
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "tots",
+      "stat": "P",
+      "value": -4,
+      "why": "La massificació fa que baixi l’interès per tots els canals."
+    }
+  },
+  {
+    "id": 7,
+    "title": "Mil fans en una nit",
+    "story": "Una agència promet mil seguidors nous. La lletra petita diu que són comptes automàtics.",
+    "task": "Presenteu el vostre pla per créixer com si fóssiu a la ràdio.",
+    "options": {
+      "A": {
+        "label": "Compreu el paquet de seguidors.",
+        "P": 15,
+        "D": -5,
+        "C": -9
+      },
+      "B": {
+        "label": "Publiqueu una enquesta.",
+        "P": 5,
+        "D": -4,
+        "C": 4
+      },
+      "C": {
+        "label": "Investigueu l’agència.",
+        "P": -4,
+        "D": 1,
+        "C": 7
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "C",
+      "stat": "P",
+      "value": 9,
+      "why": "L’informe sobre els comptes falsos es fa viral."
+    }
+  },
+  {
+    "id": 8,
+    "title": "Sense cobertura",
+    "story": "Cau la xarxa just quan comença la gala del cau. Podeu pagar una connexió alternativa.",
+    "task": "Expliqueu en una frase què veurà el públic i quan.",
+    "options": {
+      "A": {
+        "label": "Pagueu per publicar un vídeo ara.",
+        "P": 12,
+        "D": -10,
+        "C": 1
+      },
+      "B": {
+        "label": "Publiqueu un resum demà.",
+        "P": -3,
+        "D": 5,
+        "C": 3
+      },
+      "C": {
+        "label": "Munteu una ràdio de campament.",
+        "P": 6,
+        "D": -6,
+        "C": 4
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "unic",
+      "target": "A",
+      "stat": "P",
+      "value": 6,
+      "why": "L’únic vídeo disponible concentra tota l’audiència."
+    }
+  },
+  {
+    "id": 9,
+    "title": "El sorteig impossible",
+    "story": "Heu promès deu dessuadores i la botiga només n’ha enviat cinc. Demà toca fer el sorteig.",
+    "task": "Anuncieu com tractareu les persones que ja hi participen.",
+    "options": {
+      "A": {
+        "label": "Compreu les cinc que falten.",
+        "P": 6,
+        "D": -12,
+        "C": 9
+      },
+      "B": {
+        "label": "Ajorneu el sorteig i doneu una data.",
+        "P": -4,
+        "D": 2,
+        "C": 6
+      },
+      "C": {
+        "label": "Substituïu cinc premis per tallers.",
+        "P": 4,
+        "D": -2,
+        "C": 2
+      }
+    },
+    "event": {
+      "choice": "C",
+      "when": "meitat",
+      "target": "C",
+      "stat": "D",
+      "value": 5,
+      "why": "Els canals comparteixen l’espai dels tallers."
+    }
+  },
+  {
+    "id": 10,
+    "title": "La sopa blava",
+    "story": "Una marca us envia una sopa de color blau. El gust és estrany i us paga per fer-ne una ressenya.",
+    "task": "Feu una crítica gastronòmica en tres frases.",
+    "options": {
+      "A": {
+        "label": "Llegiu el guió de la marca.",
+        "P": 3,
+        "D": 10,
+        "C": -10
+      },
+      "B": {
+        "label": "Doneu una opinió sincera.",
+        "P": 6,
+        "D": -8,
+        "C": 7
+      },
+      "C": {
+        "label": "Feu una recepta alternativa.",
+        "P": 5,
+        "D": -2,
+        "C": 1
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "A",
+      "stat": "P",
+      "value": -7,
+      "why": "Tothom detecta que els guions són idèntics."
+    }
+  },
+  {
+    "id": 11,
+    "title": "El repte del silenci",
+    "story": "Una campanya proposa passar un dia sense publicar per parlar del descans digital. Teniu anuncis programats.",
+    "task": "Feu l’últim missatge abans de decidir si us desconnecteu.",
+    "options": {
+      "A": {
+        "label": "Atureu totes les publicacions.",
+        "P": -5,
+        "D": -2,
+        "C": 10
+      },
+      "B": {
+        "label": "Manteniu els anuncis.",
+        "P": 4,
+        "D": 7,
+        "C": -9
+      },
+      "C": {
+        "label": "Programeu una única reflexió.",
+        "P": 1,
+        "D": -2,
+        "C": 5
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "A",
+      "stat": "P",
+      "value": 8,
+      "why": "L’endemà els canals que han fet pausa desperten curiositat."
+    }
+  },
+  {
+    "id": 12,
+    "title": "Tenda sota la pluja",
+    "story": "En una demostració, la tenda que anuncieu deixa passar aigua. La marca us ofereix repetir la presa.",
+    "task": "Feu de reporters i expliqueu el resultat de la prova.",
+    "options": {
+      "A": {
+        "label": "Mostreu la primera presa.",
+        "P": 8,
+        "D": -10,
+        "C": 7
+      },
+      "B": {
+        "label": "Repetiu la prova i mostreu les dues.",
+        "P": 3,
+        "D": -5,
+        "C": 7
+      },
+      "C": {
+        "label": "Publiqueu només la presa bona.",
+        "P": 3,
+        "D": 9,
+        "C": -10
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "tots",
+      "stat": "C",
+      "value": 3,
+      "why": "Les proves comparables fan més creïbles les ressenyes del sector."
+    }
+  },
+  {
+    "id": 13,
+    "title": "El dubte del jurat",
+    "story": "Sou finalistes d’un premi. Un membre del jurat havia format part del vostre equip.",
+    "task": "Comuniqueu quin paper hauria de tenir aquesta persona.",
+    "options": {
+      "A": {
+        "label": "Demaneu que s’abstingui.",
+        "P": -2,
+        "D": 0,
+        "C": 7
+      },
+      "B": {
+        "label": "Retireu la candidatura.",
+        "P": -6,
+        "D": -1,
+        "C": 10
+      },
+      "C": {
+        "label": "Deixeu la decisió al jurat.",
+        "P": 5,
+        "D": 4,
+        "C": -6
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "unic",
+      "target": "B",
+      "stat": "P",
+      "value": 9,
+      "why": "La retirada inesperada obre tots els informatius."
+    }
+  },
+  {
+    "id": 14,
+    "title": "La mascota perduda",
+    "story": "Una mascota de roba ha desaparegut durant la festa. Arriben pistes contradictòries d’altres canals.",
+    "task": "Feu un butlletí amb una pista inventada i una pregunta.",
+    "options": {
+      "A": {
+        "label": "Oferiu una recompensa.",
+        "P": 10,
+        "D": -9,
+        "C": 2
+      },
+      "B": {
+        "label": "Obriu un registre de pistes.",
+        "P": 3,
+        "D": -2,
+        "C": 5
+      },
+      "C": {
+        "label": "Veneu una sèrie de misteri.",
+        "P": 6,
+        "D": 5,
+        "C": -9
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "tots",
+      "stat": "P",
+      "value": 4,
+      "why": "Creuant les pistes trobeu la mascota i la festa es fa viral."
+    }
+  },
+  {
+    "id": 15,
+    "title": "Un àudio massa perfecte",
+    "story": "Rebeu un àudio que sembla la veu d’un cantant. Podria estar generat amb IA.",
+    "task": "Prepareu un titular que indiqui què heu pogut verificar.",
+    "options": {
+      "A": {
+        "label": "Presenteu-lo com una exclusiva.",
+        "P": 10,
+        "D": 3,
+        "C": -12
+      },
+      "B": {
+        "label": "Espereu la confirmació del cantant.",
+        "P": -4,
+        "D": 2,
+        "C": 7
+      },
+      "C": {
+        "label": "Expliqueu per què en dubteu.",
+        "P": 4,
+        "D": -5,
+        "C": 6
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "C",
+      "stat": "P",
+      "value": 8,
+      "why": "La confusió fa que el públic busqui explicacions."
+    }
+  },
+  {
+    "id": 16,
+    "title": "L’hora punta",
+    "story": "Tots els canals volen estrenar un programa a les vuit. El públic només pot seguir una estrena.",
+    "task": "Graveu una falca o escriviu un anunci amb l’horari.",
+    "options": {
+      "A": {
+        "label": "Estreneu a les vuit.",
+        "P": 8,
+        "D": 1,
+        "C": -5
+      },
+      "B": {
+        "label": "Proveu un horari de matí.",
+        "P": -2,
+        "D": 4,
+        "C": 2
+      },
+      "C": {
+        "label": "Feu una estrena compartida.",
+        "P": 4,
+        "D": -4,
+        "C": 4
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "A",
+      "stat": "P",
+      "value": -8,
+      "why": "L’audiència es reparteix entre massa estrenes simultànies."
+    }
+  },
+  {
+    "id": 17,
+    "title": "La samarreta viatgera",
+    "story": "Una fàbrica ofereix samarretes barates però no explica on les fa. El taller del barri cobra més.",
+    "task": "Dissenyeu un eslògan i expliqueu el preu que heu triat.",
+    "options": {
+      "A": {
+        "label": "Trieu l’oferta més barata.",
+        "P": 2,
+        "D": 11,
+        "C": -11
+      },
+      "B": {
+        "label": "Encarregueu-les al barri.",
+        "P": 5,
+        "D": -10,
+        "C": 9
+      },
+      "C": {
+        "label": "Estampeu roba de segona mà.",
+        "P": -2,
+        "D": 2,
+        "C": 5
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "B",
+      "stat": "D",
+      "value": 7,
+      "why": "El taller fa un descompte per comanda conjunta."
+    }
+  },
+  {
+    "id": 18,
+    "title": "Un mem amb història",
+    "story": "Un mem vostre triomfa. Descobriu que el dibuix original és d’una artista que vol cobrar pel seu ús.",
+    "task": "Responeu a l’artista amb una proposta concreta.",
+    "options": {
+      "A": {
+        "label": "Pagueu la llicència.",
+        "P": 5,
+        "D": -9,
+        "C": 8
+      },
+      "B": {
+        "label": "Retireu el mem i rectifiqueu.",
+        "P": -5,
+        "D": 1,
+        "C": 8
+      },
+      "C": {
+        "label": "Negocieu compartir ingressos.",
+        "P": 4,
+        "D": -3,
+        "C": 4
+      }
+    },
+    "event": {
+      "choice": "C",
+      "when": "meitat",
+      "target": "C",
+      "stat": "C",
+      "value": 4,
+      "why": "L’acord compartit es converteix en un model de bones pràctiques."
+    }
+  },
+  {
+    "id": 19,
+    "title": "La capsa sorpresa",
+    "story": "Rebeu una capsa amb una nota que diu que no l’obriu fins divendres. Avui és dimecres.",
+    "task": "Creeu expectació sense ensenyar res personal.",
+    "options": {
+      "A": {
+        "label": "Obriu-la abans d’hora.",
+        "P": 10,
+        "D": 1,
+        "C": -9
+      },
+      "B": {
+        "label": "Espereu fins divendres.",
+        "P": -3,
+        "D": 5,
+        "C": 3
+      },
+      "C": {
+        "label": "Feu una enquesta sobre el contingut.",
+        "P": 5,
+        "D": -3,
+        "C": 2
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "unic",
+      "target": "A",
+      "stat": "P",
+      "value": 5,
+      "why": "La primera obertura aconsegueix una exclusiva."
+    }
+  },
+  {
+    "id": 20,
+    "title": "El canal accessible",
+    "story": "Us demanen subtítols per a una sèrie de vídeos. Teniu poc temps abans de l’estrena.",
+    "task": "Descriviu amb paraules un so que sigui important a l’escena.",
+    "options": {
+      "A": {
+        "label": "Ajorneu l’estrena per subtitular-la.",
+        "P": -4,
+        "D": -3,
+        "C": 11
+      },
+      "B": {
+        "label": "Publiqueu una transcripció ara.",
+        "P": 2,
+        "D": -3,
+        "C": 6
+      },
+      "C": {
+        "label": "Estreneu sense adaptacions.",
+        "P": 5,
+        "D": 5,
+        "C": -9
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "A",
+      "stat": "D",
+      "value": 6,
+      "why": "Compartiu el cost de revisar els subtítols."
+    }
+  },
+  {
+    "id": 21,
+    "title": "La moneda del festival",
+    "story": "La festa major proposa pagar-vos amb vals de menjar. Altres canals volen negociar una tarifa conjunta.",
+    "task": "Envieu una contraproposta breu a l’organització.",
+    "options": {
+      "A": {
+        "label": "Accepteu els vals.",
+        "P": 6,
+        "D": -4,
+        "C": 2
+      },
+      "B": {
+        "label": "Negocieu en grup.",
+        "P": -4,
+        "D": 3,
+        "C": 4
+      },
+      "C": {
+        "label": "Busqueu una altra actuació.",
+        "P": -3,
+        "D": 9,
+        "C": -3
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "B",
+      "stat": "D",
+      "value": 8,
+      "why": "La negociació conjunta aconsegueix una tarifa millor."
+    }
+  },
+  {
+    "id": 22,
+    "title": "Un zero de més",
+    "story": "Heu anunciat que la cursa solidària ha recollit deu vegades més diners dels que tocava.",
+    "task": "Redacteu una rectificació que inclogui les dues xifres fictícies.",
+    "options": {
+      "A": {
+        "label": "Fixeu una correcció ben visible.",
+        "P": -3,
+        "D": 0,
+        "C": 9
+      },
+      "B": {
+        "label": "Editeu la xifra discretament.",
+        "P": 4,
+        "D": 3,
+        "C": -6
+      },
+      "C": {
+        "label": "Entrevisteu l’organització.",
+        "P": 6,
+        "D": -7,
+        "C": 6
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "B",
+      "stat": "C",
+      "value": -7,
+      "why": "Les captures antigues destapen els canvis silenciosos."
+    }
+  },
+  {
+    "id": 23,
+    "title": "La crítica de la iaia",
+    "story": "Una oient diu que no entén cap de les paraules de moda que feu servir. El comentari es fa viral.",
+    "task": "Expliqueu què és un vídeo viral sense dir «viral».",
+    "options": {
+      "A": {
+        "label": "Creeu un diccionari divertit.",
+        "P": 6,
+        "D": -5,
+        "C": 4
+      },
+      "B": {
+        "label": "Convideu l’oient al programa.",
+        "P": 4,
+        "D": -6,
+        "C": 7
+      },
+      "C": {
+        "label": "Manteniu l’estil habitual.",
+        "P": -3,
+        "D": 6,
+        "C": -1
+      }
+    },
+    "event": {
+      "choice": "A",
+      "when": "meitat",
+      "target": "B",
+      "stat": "P",
+      "value": 6,
+      "why": "Entre tants diccionaris, les entrevistes destaquen."
+    }
+  },
+  {
+    "id": 24,
+    "title": "L’última bateria",
+    "story": "Al festival queda una sola bateria externa. Un altre canal encara ha de gravar el seu comiat.",
+    "task": "Feu un discurs final de dues frases sobre què deixeu al cau.",
+    "options": {
+      "A": {
+        "label": "Quedeu-vos la bateria.",
+        "P": 8,
+        "D": 3,
+        "C": -9
+      },
+      "B": {
+        "label": "Compartiu el temps de gravació.",
+        "P": 3,
+        "D": -3,
+        "C": 5
+      },
+      "C": {
+        "label": "Cediu-la i feu el comiat en paper.",
+        "P": -6,
+        "D": 1,
+        "C": 10
+      }
+    },
+    "event": {
+      "choice": "B",
+      "when": "meitat",
+      "target": "tots",
+      "stat": "P",
+      "value": 5,
+      "why": "El muntatge compartit aconsegueix que tothom surti al resum."
+    }
+  }
+]

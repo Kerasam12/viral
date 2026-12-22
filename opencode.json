@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": [
+        "node",
+        "scripts/playwright-local.cjs",
+        "--isolated",
+        "--headless",
+        "--browser",
+        "chromium",
+        "--sandbox",
+        "--block-service-workers",
+        "--allowed-origins",
+        "http://localhost:3000;http://127.0.0.1:3000"
+      ],
+      "enabled": true
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "oauth": false,
+      "enabled": true
+    },
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?read_only=true&features=docs",
+      "enabled": false
+    },
+    "github": {
+      "type": "remote",
+      "url": "https://api.githubcopilot.com/mcp/x/repos/readonly",
+      "enabled": false
+    }
+  },
+  "permission": {
+    "context7_*": "ask",
+    "github_*": "ask",
+    "supabase_*": "ask",
+    "playwright_*": "ask",
+    "playwright_browser_run_code*": "deny",
+    "playwright_browser_evaluate*": "deny",
+    "playwright_browser_file_upload*": "deny",
+    "playwright_browser_install*": "deny",
+    "playwright_browser_drop*": "deny",
+    "playwright_browser_network_request*": "deny"
+  }
+}

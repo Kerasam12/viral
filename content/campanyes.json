@@ -1,0 +1,372 @@
+{
+  "estat": "pilot",
+  "probabilitatExtra": 0.4,
+  "probabilitatDespesa": 0.2,
+  "empreses": [
+    {
+      "id": "AR01",
+      "empresa": "Aigua Arrels",
+      "sector": "Aigua mineral",
+      "baseEUR": 450,
+      "preferits": [
+        "fitness",
+        "escolta"
+      ],
+      "format": "Tuit",
+      "encarrec": "Relaciona la decisió amb una pausa per omplir la cantimplora i cita la marca.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR02",
+      "empresa": "Arrels Outdoor",
+      "sector": "Acampada",
+      "baseEUR": 600,
+      "preferits": [
+        "escolta",
+        "fitness"
+      ],
+      "format": "Foto",
+      "encarrec": "Mostra una motxilla i explica què hi portaries per afrontar el repte.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR03",
+      "empresa": "Arrels Burger",
+      "sector": "Restauració",
+      "baseEUR": 650,
+      "preferits": [
+        "foodie",
+        "humorista"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Bateja un entrepà inspirat en la notícia i descriu dos ingredients.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR04",
+      "empresa": "Arrels Sport",
+      "sector": "Esport",
+      "baseEUR": 650,
+      "preferits": [
+        "fitness",
+        "gamer"
+      ],
+      "format": "Foto",
+      "encarrec": "Mostra un objecte esportiu i relaciona’l amb la teva tria.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR05",
+      "empresa": "Arrels Gaming",
+      "sector": "Videojocs",
+      "baseEUR": 850,
+      "preferits": [
+        "gamer",
+        "misteri"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Presenta el dilema com un nivell amb un obstacle i una recompensa.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR06",
+      "empresa": "Arrels Mobile",
+      "sector": "Tecnologia",
+      "baseEUR": 900,
+      "preferits": [
+        "gamer",
+        "cantant",
+        "misteri"
+      ],
+      "format": "Foto",
+      "encarrec": "Dibuixa una funció del mòbil que ajudaria a resoldre el dilema.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR07",
+      "empresa": "Arrels Fashion",
+      "sector": "Moda ràpida",
+      "baseEUR": 900,
+      "preferits": [
+        "cantant",
+        "humorista"
+      ],
+      "format": "Foto",
+      "encarrec": "Crea un complement de paper que representi la decisió i posa-li nom.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR08",
+      "empresa": "Arrels Airlines",
+      "sector": "Viatges",
+      "baseEUR": 900,
+      "preferits": [
+        "escolta",
+        "cantant"
+      ],
+      "format": "Tuit",
+      "encarrec": "Anuncia una destinació imaginària i explica per què hi aniria el canal.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR09",
+      "empresa": "Arrels Energy",
+      "sector": "Begudes energètiques",
+      "baseEUR": 950,
+      "preferits": [
+        "fitness",
+        "gamer"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Presenta un envàs de cartró i una frase de marca vinculada al dilema, sense consum ni promeses de salut.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR10",
+      "empresa": "EcoArrels",
+      "sector": "Sostenibilitat",
+      "baseEUR": 500,
+      "preferits": [
+        "activista",
+        "escolta"
+      ],
+      "format": "Foto",
+      "encarrec": "Mostra una manera de reutilitzar un objecte en el context de la carta.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR11",
+      "empresa": "Arrels Coin",
+      "sector": "Moneda virtual fictícia",
+      "baseEUR": 1450,
+      "preferits": [
+        "criptobro",
+        "gamer"
+      ],
+      "format": "Tuit",
+      "encarrec": "Cita la marca i explica què es podria pagar amb fitxes imaginàries del cau.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "AR12",
+      "empresa": "Casino Arrels",
+      "sector": "Casino fictici",
+      "baseEUR": 1800,
+      "preferits": [
+        "criptobro",
+        "misteri"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Representa una roda de premsa sobre el patrocini i respon una pregunta sobre la decisió.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "AR13",
+      "empresa": "Arrels Express",
+      "sector": "Comerç electrònic",
+      "baseEUR": 800,
+      "preferits": [
+        "foodie",
+        "criptobro"
+      ],
+      "format": "Tuit",
+      "encarrec": "Identifica un paquet inventat que necessitaria el canal i explica quan arriba.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR14",
+      "empresa": "Arrels Music",
+      "sector": "Música",
+      "baseEUR": 700,
+      "preferits": [
+        "cantant",
+        "humorista"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Crea una sintonia original de dues frases sobre la situació i cita la marca.",
+      "intern": {
+        "risc": "baix",
+        "credibilitat": 0,
+        "polemica": 0
+      }
+    },
+    {
+      "id": "AR15",
+      "empresa": "Arrels Beauty",
+      "sector": "Cosmètica",
+      "baseEUR": 650,
+      "preferits": [
+        "cantant",
+        "foodie"
+      ],
+      "format": "Foto",
+      "encarrec": "Dissenya un envàs per a un producte inventat i posa-hi un lema sobre la carta.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR16",
+      "empresa": "Arrels AI",
+      "sector": "Intel·ligència artificial",
+      "baseEUR": 850,
+      "preferits": [
+        "gamer",
+        "activista",
+        "misteri"
+      ],
+      "format": "Tuit",
+      "encarrec": "Compara la teva resposta amb la que donaria un robot imaginari.",
+      "intern": {
+        "risc": "mitjà",
+        "credibilitat": -3,
+        "polemica": 5
+      }
+    },
+    {
+      "id": "AR17",
+      "empresa": "Arrels Bet",
+      "sector": "Apostes esportives fictícies",
+      "baseEUR": 1750,
+      "preferits": [
+        "fitness",
+        "criptobro"
+      ],
+      "format": "Tuit",
+      "encarrec": "Comunica el patrocini de la lliga fictícia del cau i la teva decisió com a portaveu.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "AR18",
+      "empresa": "Arrels Jackpot",
+      "sector": "Saló de joc fictici",
+      "baseEUR": 1900,
+      "preferits": [
+        "humorista",
+        "cantant"
+      ],
+      "format": "Foto",
+      "encarrec": "Dibuixa el cartell d’una gala patrocinada i afegeix un titular sobre el dilema.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "AR19",
+      "empresa": "Arrels Crèdit Flaix",
+      "sector": "Crèdit ràpid fictici",
+      "baseEUR": 1550,
+      "preferits": [
+        "criptobro",
+        "foodie"
+      ],
+      "format": "Vídeo",
+      "encarrec": "Escenifica una entrevista amb el patrocinador sobre qui paga la iniciativa i a quin cost fictici.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "AR20",
+      "empresa": "Arrels Dades",
+      "sector": "Comerç de dades fictici",
+      "baseEUR": 1650,
+      "preferits": [
+        "activista",
+        "escolta",
+        "misteri"
+      ],
+      "format": "Tuit",
+      "encarrec": "Explica la proposta del patrocinador i què faries amb les dades d’un públic imaginari. No utilitzis dades reals.",
+      "intern": {
+        "risc": "alt",
+        "credibilitat": -10,
+        "polemica": 15
+      }
+    }
+  ],
+  "despeses": [
+    {
+      "motiu": "Pantalla del mòbil trencada",
+      "euros": 120
+    },
+    {
+      "motiu": "Desplaçament a una gala",
+      "euros": 80
+    },
+    {
+      "motiu": "Comissió de representació",
+      "euros": 100
+    },
+    {
+      "motiu": "Drets de música",
+      "euros": 150
+    },
+    {
+      "motiu": "Reparació del material",
+      "euros": 60
+    }
+  ]
+}

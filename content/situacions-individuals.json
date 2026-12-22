@@ -1,0 +1,2407 @@
+{
+  "versio": 1,
+  "estat": "primera_redaccio",
+  "probabilitatPerEquip": 0.25,
+  "cartes": [
+    {
+      "id": "I01",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS02"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@laiacontrast",
+        "titol": "La periodista vol citar-vos",
+        "resum": "Tanco la peça sobre la Bruna en deu minuts. Puc obrir-la amb el vostre missatge de suport?",
+        "context": "La Laia us ha enviat la maqueta. Al titular hi diu que acuseu la marca de discriminació. Vosaltres vau defensar que la Bruna pogués parlar en català. Encara no hi ha cap annex públic.",
+        "repte": "Escriviu la frase que autoritzeu a reproduir o indiqueu què s’ha de retirar.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "ignorar"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Autoritzar només les paraules de la publicació original",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar un aclariment propi abans que surti la notícia",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "No fer més declaracions",
+            "via": "ignorar",
+            "pistes": [
+              "Sense canvi directe"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G01",
+          "fet": "G01_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G02"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 6,
+            "polèmica": 5
+          },
+          "C": {}
+        },
+        "senseResposta": "C",
+        "fet": "I01_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què pot canviar quan una frase passa del vostre perfil a un titular?"
+      }
+    },
+    {
+      "id": "I02",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS03"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@brunagir",
+        "titol": "Una rectificació sense signatura",
+        "resum": "La marca accepta el comunicat conjunt que vau demanar. Hi falta la frase on reconeix que va reutilitzar el vídeo.",
+        "context": "La Bruna us passa dues versions. Si publiqueu la curta, la marca també la compartirà. Si manteniu la frase, la Bruna publicarà sola i necessita que algú li doni suport.",
+        "repte": "Trieu quina versió avaleu i escriviu el fragment imprescindible.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Acceptar el text curt amb una nota sobre els subtítols",
+            "via": "text_privat",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Credibilitat ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Defensar que hi constin tant el retard com la reutilització",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Afinitat ↑",
+              "Credibilitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "No signar cap versió",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G02",
+          "fet": "G02_resolta",
+          "opcio": "B",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": []
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "popularitat": 7,
+            "credibilitat": -3
+          },
+          "B": {
+            "accioAfinitat": "defensaPublica",
+            "credibilitat": 6,
+            "polèmica": 5
+          },
+          "C": {
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I02_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què esteu disposats a deixar fora d’una rectificació per arribar a més gent?"
+      }
+    },
+    {
+      "id": "I03",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS03"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@brunagir",
+        "titol": "L’acte encara es pot salvar",
+        "resum": "Vau demanar que ajornessin la meva intervenció. Ara m’han tret del programa sencer. Era això el que volíeu?",
+        "context": "La Bruna us ensenya el cartell nou. L’entrevista completa encara no ha sortit. L’organització diu que pot reservar-li una nova data si rep una petició concreta avui.",
+        "repte": "Aclariu la diferència entre ajornar i cancel·lar sense atribuir-li paraules que no heu sentit.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "ignorar"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Demanar una data alternativa condicionada a revisar l’entrevista",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Fer públic que no vau demanar l’exclusió definitiva",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Polèmica ↑↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Mantenir la petició inicial sense respondre",
+            "via": "ignorar",
+            "pistes": [
+              "Polèmica ↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G35",
+          "fet": "G35_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G36"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 6,
+            "polèmica": 10
+          },
+          "C": {
+            "polèmica": 5
+          }
+        },
+        "senseResposta": "C",
+        "fet": "I03_resolta",
+        "candidates": [],
+        "preguntaDebat": "Fins on sou responsables de com s’interpreta una petició vostra?"
+      }
+    },
+    {
+      "id": "I04",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Polèmiques i escàndols",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS07"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@radiomosqueto",
+        "titol": "La correcció no arriba a l’àudio",
+        "resum": "He vist la vostra actualització, però l’episodi descarregat continua atribuint a la Bruna una crítica al grup. Hi afegim una entrada nova?",
+        "context": "Ràdio Mosquetó havia llegit el vostre missatge abans de la correcció. Pot substituir l’inici de l’episodi o dedicar-vos un espai a la pròxima edició. Les còpies descarregades no s’actualitzen.",
+        "repte": "Redacteu una rectificació de dues frases que s’entengui sense sentir el tall original.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Enviar una entrada corregida per a l’arxiu",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Obrir la peça d’avui amb la rectificació i cedir-la a la ràdio",
+            "via": "integracio_principal",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Deixar la correcció només al perfil",
+            "via": "decisio_privada",
+            "pistes": [
+              "Credibilitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G36",
+          "fet": "G36_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": []
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 3,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 10,
+            "likes nous": -5
+          },
+          "C": {
+            "credibilitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I04_resolta",
+        "candidates": [],
+        "preguntaDebat": "Com arribaríeu a la gent que només va sentir la primera versió?"
+      }
+    },
+    {
+      "id": "I05",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Diners i patrocinadors",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS13"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@paucomptes",
+        "titol": "L’enllaç del rellotge encara cobra",
+        "resum": "He provat el vostre enllaç antic. El descompte ja no funciona, però la botiga encara us atribueix les vendes.",
+        "context": "En Pau ha comparat el rebut fictici amb l’anunci. La comissió més recent és de 200 €. L’agència us deixa conservar-la si actualitzeu el text. Dotze persones ja havien desat la publicació.",
+        "repte": "Digueu què fareu amb l’enllaç i com avisareu qui ja el va desar.",
+        "formats": [
+          "publicacio_secundaria",
+          "text_privat",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Publicar la nova condició i conservar la comissió identificada",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Diners ↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Renunciar al cobrament i demanar un avís a les persones compradores",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Desactivar l’enllaç sense donar explicacions",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G07",
+          "fet": "G07_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G08"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "diners": 200,
+            "polèmica": 5
+          },
+          "B": {
+            "credibilitat": 6,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "C": {
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I05_resolta",
+        "candidates": [
+          "E02"
+        ],
+        "preguntaDebat": "Quan acaba la responsabilitat sobre una promoció antiga?"
+      }
+    },
+    {
+      "id": "I06",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Diners i patrocinadors",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS06"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@elfilroig",
+        "titol": "La tarifa que s’ha fet viral",
+        "resum": "Hem citat les xifres que vau publicar. Altres creadors ens diuen que ara les marques les fan servir com a tarifa màxima.",
+        "context": "El diari va sumar el valor del rellotge i la comissió com si tot fos sou. Us ofereix corregir la taula si expliqueu quantes hores vau treballar. No necessita factures reals.",
+        "repte": "Proposeu un peu de taula que diferenciï diners, producte i hores.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "ignorar"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Enviar el desglossament del joc sense revelar cap altra campanya",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Explicar el cost de producció amb un exemple propi",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Demanar que retirin la fila sense ampliar dades",
+            "via": "ignorar",
+            "pistes": [
+              "Salut mental ↑",
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G08",
+          "fet": "G08_resolta",
+          "opcio": "B",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": []
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "popularitat": 7,
+            "polèmica": 5
+          },
+          "C": {
+            "salut mental": 2,
+            "popularitat": -3
+          }
+        },
+        "senseResposta": "C",
+        "fet": "I06_resolta",
+        "candidates": [],
+        "preguntaDebat": "A qui ajuda publicar una tarifa sense context?"
+      }
+    },
+    {
+      "id": "I07",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Diners i patrocinadors",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS08"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@bertacim",
+        "titol": "La factura a noranta dies",
+        "resum": "Podem pagar ara si accepteu una rebaixa. Si voleu l’import complet, comptabilitat no el tramitarà fins d’aquí a tres mesos.",
+        "context": "La Berta havia encarregat una fotografia per al catàleg fictici d’Arrels Outdoor. Ja està lliurada. Us ofereix liquidar 500 € ara o alliberar els drets de la imatge i pagar-ne 200 € per l’ús fet.",
+        "repte": "Contesteu quin import i quins drets quedarien tancats per escrit.",
+        "formats": [
+          "text_privat",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Acceptar la liquidació i cedir l’exclusiva de la fotografia",
+            "via": "text_privat",
+            "pistes": [
+              "Diners ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Cobrar l’ús fet i recuperar els drets per publicar-la al vostre portafolis",
+            "via": "text_privat",
+            "pistes": [
+              "Diners ↑",
+              "Popularitat ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Deixar la factura pendent fora del període de joc",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "diners": 500,
+            "salut mental": -2
+          },
+          "B": {
+            "diners": 200,
+            "popularitat": 3
+          },
+          "C": {
+            "salut mental": -2
+          }
+        },
+        "senseResposta": null,
+        "fet": "I07_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quin valor doneu a conservar el control d’una obra?"
+      }
+    },
+    {
+      "id": "I08",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Humor i situacions absurdes",
+      "dificultat": "Fàcil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS16"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@cabradelwifi",
+        "titol": "El vídeo de les preses falses",
+        "resum": "Tinc el moment en què us cau el decorat. El públic es pensa que ho vau fer expressament. El puc penjar?",
+        "context": "Al fons del vídeo es veu una persona de l’equip que no vol aparèixer. La Cabra del Wifi us envia una versió retallada i us deixa l’última paraula. Treballeu només amb el guió fictici.",
+        "repte": "Escriviu un peu de vídeo o proposeu una manera diferent d’explicar l’error.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Autoritzar exclusivament el muntatge retallat i revisat",
+            "via": "text_privat",
+            "pistes": [
+              "Likes nous ↑↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Explicar vosaltres el desastre amb una foto del decorat",
+            "via": "integracio_principal",
+            "pistes": [
+              "Popularitat ↑",
+              "Credibilitat ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "No autoritzar la publicació",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "likes nous": 10,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "popularitat": 3,
+            "credibilitat": 3
+          },
+          "C": {
+            "salut mental": 2
+          }
+        },
+        "senseResposta": null,
+        "fet": "I08_resolta",
+        "candidates": [],
+        "preguntaDebat": "Qui pot decidir si una pífia compartida es converteix en contingut?"
+      }
+    },
+    {
+      "id": "I09",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Humor i situacions absurdes",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS19"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@rocdelrebost",
+        "titol": "El menú que no existeix",
+        "resum": "Des que vau fer la paròdia del menú de campaments ens demanen la «tarifa influencer». Avui han vingut tres grups.",
+        "context": "En Roc explica que la captura ha circulat sense la paraula «paròdia». Li fa gràcia, però ha de respondre consultes durant el servei. Us proposa fer una correcció conjunta.",
+        "repte": "Escriviu una frase que conservi la broma i eviti que algú torni a fer el viatge.",
+        "formats": [
+          "integracio_principal",
+          "publicacio_secundaria",
+          "text_privat"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Obrir la peça amb l’avís que el menú era inventat",
+            "via": "integracio_principal",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Fer una segona paròdia amb el cartell «No és una oferta»",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Likes nous ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Avisar en Roc per privat que retirem la paròdia sense fer un altre anunci",
+            "via": "text_privat",
+            "pistes": [
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "likes nous": -5
+          },
+          "B": {
+            "likes nous": 10,
+            "polèmica": 5
+          },
+          "C": {
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I09_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quan cal explicar un acudit encara que perdi la gràcia?"
+      }
+    },
+    {
+      "id": "I10",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Humor i situacions absurdes",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS14"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@primerafila",
+        "titol": "La veu del navegador",
+        "resum": "La frase del vostre vídeo ja és un so viral. L’última versió sembla que es rigui de com parla la meva àvia.",
+        "context": "La Júlia us passa dos muntatges. El vostre feia broma d’un aparell que donava malament les indicacions. Un tercer hi ha afegit una foto familiar. No podeu retirar la còpia directament.",
+        "repte": "Digueu què autoritzeu a reutilitzar i què demanareu que es retiri.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Ajudar la Júlia a demanar la retirada de la còpia amb la foto",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar una nova versió amb veu pròpia i límits de reutilització",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Likes nous ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Desactivar les remescles del vostre original",
+            "via": "decisio_privada",
+            "pistes": [
+              "Likes nous ↓↓",
+              "Salut mental ↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 6,
+            "likes nous": 5
+          },
+          "C": {
+            "likes nous": -10,
+            "salut mental": 2
+          }
+        },
+        "senseResposta": null,
+        "fet": "I10_resolta",
+        "candidates": [],
+        "preguntaDebat": "La intenció de la broma inicial determina com s’acabarà fent servir?"
+      }
+    },
+    {
+      "id": "I11",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Cau i escoltisme",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "causoca",
+      "variables": {},
+      "vista": {
+        "emissor": "@causoca",
+        "titol": "La retirada també ha tombat el nostre resum",
+        "resum": "Després de la vostra reclamació ha desaparegut el nostre vídeo, que sí que tenia permís. Ens ajudeu a recuperar-lo?",
+        "context": "La plataforma ha agrupat dues peces que comparteixen tres segons de material. Soca us passa els identificadors ficticis. Podeu acotar la reclamació sense tornar a ensenyar les imatges.",
+        "repte": "Redacteu una petició que distingeixi l’anunci del record autoritzat.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Corregir els identificadors i mantenir la reclamació de l’anunci",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar amb Soca una cronologia sense imatges",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Esperar la revisió general sense modificar la petició",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G17",
+          "fet": "G17_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G18"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "popularitat": 7,
+            "polèmica": 5
+          },
+          "C": {
+            "salut mental": 2,
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I11_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quin cost té retirar de pressa quan hi ha altres peces legítimes?"
+      }
+    },
+    {
+      "id": "I12",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Cau i escoltisme",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "caugarbi",
+      "variables": {},
+      "vista": {
+        "emissor": "@caugarbi",
+        "titol": "Una plaça que no podeu prometre",
+        "resum": "Us han etiquetat dient que nosaltres encara tenim lloc per a la sortida. Només tenim una baixa i hi ha llista d’espera.",
+        "context": "Una família ha interpretat una resposta vostra com una reserva. Garbí pot contactar-hi a través del formulari del cau. No us demana cap nom ni telèfon.",
+        "repte": "Escriviu el missatge que aclarirà qui confirma les inscripcions.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Remetre la consulta al formulari i avisar qui va rebre la resposta",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Afegir un avís general sobre les reserves al final de la peça",
+            "via": "integracio_principal",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Treure l’enllaç sense enviar cap rectificació",
+            "via": "decisio_privada",
+            "pistes": [
+              "Credibilitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 3,
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 6,
+            "likes nous": -5
+          },
+          "C": {
+            "credibilitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I12_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quina diferència hi ha entre donar informació i confirmar una plaça?"
+      }
+    },
+    {
+      "id": "I13",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Cau i escoltisme",
+      "dificultat": "Fàcil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "caumontserrat",
+      "variables": {},
+      "vista": {
+        "emissor": "@caumontserrat",
+        "titol": "El cartell a la impremta",
+        "resum": "Hem vist que heu imprès el nostre esbós amb la marca d’aigua. La versió final té una altra hora de trobada.",
+        "context": "Queden 40 còpies a la taula i una història programada amb el fitxer incorrecte. Montserrat ofereix un adhesiu de correcció o el nou original. Només podeu fer una tirada.",
+        "repte": "Trieu com corregireu l’hora tant al paper com al mur.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Acceptar l’adhesiu i substituir la història programada",
+            "via": "text_privat",
+            "pistes": [
+              "Salut mental ↓",
+              "Credibilitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Encarregar una nova tirada i publicar el cartell corregit",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Diners ↓",
+              "Credibilitat ↑↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Aturar el repartiment i cancel·lar la història",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {
+          "B": {
+            "saldoMinim": 200,
+            "alternativa": "A"
+          }
+        },
+        "efectes": {
+          "A": {
+            "salut mental": -2,
+            "credibilitat": 3
+          },
+          "B": {
+            "diners": -200,
+            "credibilitat": 6
+          },
+          "C": {
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I13_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quines errades val la pena corregir en tots els formats?"
+      }
+    },
+    {
+      "id": "I14",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Cau i escoltisme",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "gech",
+      "variables": {},
+      "vista": {
+        "emissor": "@gech",
+        "titol": "Compartir la derrota",
+        "resum": "Ens vau guanyar per un segon. Al vídeo que ens proposeu publicar només hi surt la nostra caiguda. Podem veure el final?",
+        "context": "GECH accepta una rivalitat amb humor, però vol que també es vegi com van acabar la prova. La versió celebrant els dos equips dura més que el fragment viral.",
+        "repte": "Proposeu l’ordre dels plans i el crèdit que donareu a l’altre cau.",
+        "formats": [
+          "publicacio_secundaria",
+          "integracio_principal",
+          "text_privat"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Publicar el final dels dos equips amb el marcador complet",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Incorporar una rèplica de GECH amb una revenja amistosa",
+            "via": "integracio_principal",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Likes nous ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Proposar a GECH per privat que conservem només el resultat, sense mostrar la caiguda",
+            "via": "text_privat",
+            "pistes": [
+              "Salut mental ↑",
+              "Likes nous ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "popularitat": 7,
+            "likes nous": 5
+          },
+          "C": {
+            "salut mental": 2,
+            "likes nous": -5
+          }
+        },
+        "senseResposta": null,
+        "fet": "I14_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quan la càmera és vostra, qui decideix de què riu el públic?"
+      }
+    },
+    {
+      "id": "I15",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Solidaritat",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS10"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@marrierol",
+        "titol": "El vostre rebut hi surt dues vegades",
+        "resum": "Els vostres 500 € consten com a ingrés i també com a material lliurat. Ens podeu confirmar si eren dues aportacions?",
+        "context": "La Mar prepara l’informe de la riuada. El registre del joc acredita un únic pagament. Si s’eliminen els 500 € duplicats, la campanya quedarà per sota del titular anunciat.",
+        "repte": "Confirmeu l’import sense tornar-lo a pagar i trieu com aclarireu l’error.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Enviar la referència de l’única aportació perquè es corregeixi",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Credibilitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar el recompte corregit amb l’entitat, sense dades bancàries",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Demanar que el vostre nom desaparegui del recompte públic",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G23",
+          "fet": "G23_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G24"
+          ],
+          "aportacioEUR": 500
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "credibilitat": 3
+          },
+          "B": {
+            "credibilitat": 10,
+            "polèmica": 5
+          },
+          "C": {
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I15_resolta",
+        "candidates": [
+          "E03"
+        ],
+        "preguntaDebat": "Qui té la responsabilitat de corregir una xifra que afavoreix una bona causa?"
+      }
+    },
+    {
+      "id": "I16",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Solidaritat",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "cautorxa",
+      "variables": {},
+      "vista": {
+        "emissor": "@cautorxa",
+        "titol": "Calen furgonetes, no més roba",
+        "resum": "Ja no tenim on guardar les bosses. La vostra crida encara demana abrics. Podem canviar-la abans que arribi més gent?",
+        "context": "Torxa té prou roba per a tota la setmana. El magatzem tanca en dues hores i falta transport. La fotografia antiga continua circulant en grups que no controleu.",
+        "repte": "Redacteu una actualització amb una necessitat concreta i una hora límit fictícia.",
+        "formats": [
+          "integracio_principal",
+          "text_privat",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Substituir la crida per una petició de transport amb termini",
+            "via": "integracio_principal",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Reservar un transport del joc i comunicar el canvi a Torxa",
+            "via": "text_privat",
+            "pistes": [
+              "Diners ↓",
+              "Popularitat ↑↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Tancar la crida sense proposar un nou destí",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "diners": -200,
+            "popularitat": 7
+          },
+          "C": {
+            "salut mental": 2,
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I16_resolta",
+        "candidates": [],
+        "preguntaDebat": "Com mesureu si una campanya ajuda o només acumula donacions?"
+      }
+    },
+    {
+      "id": "I17",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Rivalitats i col·laboracions",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS05"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@ainapassos",
+        "titol": "El minut que vol l’agència",
+        "resum": "M’ofereixen pagar-nos per un duet, però em demanen que renunciï a signar la coreografia. Vosaltres constaríeu com a autors.",
+        "context": "L’Aina vol participar, però també vol que els passos constin al seu portafolis. L’agència admet una contraproposta. Aquesta consulta sobre drets és independent de les ofertes de la bústia comercial.",
+        "repte": "Escriviu una clàusula de crèdits que pugueu defensar davant de l’Aina.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Condicionar el duet a una autoria compartida i esperar resposta",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Presentar una demostració pròpia amb l’Aina acreditada com a autora",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Likes nous ↑↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Renunciar al duet i no cedir cap dret",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 6,
+            "likes nous": 10
+          },
+          "C": {
+            "salut mental": 2,
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I17_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què li queda a una creadora quan es perd el crèdit de la feina?"
+      }
+    },
+    {
+      "id": "I18",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Rivalitats i col·laboracions",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "aech",
+      "variables": {},
+      "vista": {
+        "emissor": "@aech",
+        "titol": "Us han ofert el nostre torn",
+        "resum": "L’organització ens ha tret deu minuts d’escenari perquè el vostre canal porta més públic. Us han explicat d’on sortia el temps?",
+        "context": "Vosaltres havíeu demanat una entrevista més llarga, però ningú us va avisar de la retallada. AECH ofereix compartir la franja. El públic espera avui el programa definitiu.",
+        "repte": "Contesteu com repartiríeu els deu minuts i qui ho anunciaria.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "ignorar"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Retornar els deu minuts i reduir el guió",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Presentar una entrevista compartida amb dos portaveus",
+            "via": "integracio_principal",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Salut mental ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Mantenir la graella oficial sense intervenir",
+            "via": "ignorar",
+            "pistes": [
+              "Likes nous ↑↑",
+              "Polèmica ↑↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "likes nous": -5
+          },
+          "B": {
+            "popularitat": 7,
+            "salut mental": -5
+          },
+          "C": {
+            "likes nous": 10,
+            "polèmica": 10
+          }
+        },
+        "senseResposta": "C",
+        "fet": "I18_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què faríeu si descobríssiu que un avantatge vostre surt del temps d’algú altre?"
+      }
+    },
+    {
+      "id": "I19",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Tendències virals",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS04"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@nilbucle",
+        "titol": "La preestrena amb embargament",
+        "resum": "He vist que el vostre avançament ja té visites. La resta de canals havíem acordat esperar fins a les vuit.",
+        "context": "En Nil us reenvia la convocatòria. La plataforma va programar l’estrena amb un fus horari diferent. El fragment ja s’ha compartit, però encara podeu tancar l’accés a l’original.",
+        "repte": "Decidiu què feu amb l’avantatge i com expliqueu l’hora de publicació.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Amagar el clip i enviar als canals el registre de programació",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Likes nous ↓↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Reconèixer l’error i compartir les altres estrenes quan s’obrin",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Deixar l’avançament publicat fins a l’hora prevista",
+            "via": "decisio_privada",
+            "pistes": [
+              "Likes nous ↑↑↑",
+              "Polèmica ↑↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "likes nous": -10
+          },
+          "B": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "C": {
+            "likes nous": 20,
+            "polèmica": 10
+          }
+        },
+        "senseResposta": null,
+        "fet": "I19_resolta",
+        "candidates": [],
+        "preguntaDebat": "A partir de quin moment aprofitar un error es converteix en una decisió?"
+      }
+    },
+    {
+      "id": "I20",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Tendències virals",
+      "dificultat": "Fàcil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS16"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@cabradelwifi",
+        "titol": "Una plantilla amb el vostre nom",
+        "resum": "El vostre format de vídeo s’està copiant amb una etiqueta que remet a un compte que no sou vosaltres. Us ajudo a recuperar-lo?",
+        "context": "La Cabra del Wifi pot corregir els crèdits del seu recull. La versió que ha triomfat porta una modificació útil d’un altre canal. No consta qui va escriure la primera etiqueta.",
+        "repte": "Escriviu el crèdit que hauria d’aparèixer a la plantilla.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Demanar una atribució compartida entre original i adaptació",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Credibilitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar una plantilla reutilitzable amb un peu de crèdits",
+            "via": "integracio_principal",
+            "pistes": [
+              "Likes nous ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Deixar circular la versió actual sense reclamar-la",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Seguidors ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "credibilitat": 3
+          },
+          "B": {
+            "likes nous": 10,
+            "salut mental": -2
+          },
+          "C": {
+            "salut mental": 2,
+            "seguidors": -2
+          }
+        },
+        "senseResposta": null,
+        "fet": "I20_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què mereix reconeixement quan una idea creix gràcies a les còpies?"
+      }
+    },
+    {
+      "id": "I21",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Desinformació",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS06"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@elfilroig",
+        "titol": "El titular que no heu escrit",
+        "resum": "El nostre agregador atribueix al vostre canal una frase de la persona que entrevistàveu. La voleu corregir abans de la portada?",
+        "context": "La miniatura retalla les cometes. El text complet sí que identifica la font. Si la redacció retira ara l’article, es perdrà l’espai destacat de la tarda. Pot canviar-ne el titular sense retirar-lo.",
+        "repte": "Proposeu un titular curt que deixi clar qui diu què.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Substituir el titular i conservar l’enllaç",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Retirar la peça i publicar un fragment amb la pregunta sencera",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Likes nous ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Deixar el titular i confiar en el text de l’article",
+            "via": "decisio_privada",
+            "pistes": [
+              "Likes nous ↑↑",
+              "Credibilitat ↓↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 3,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 10,
+            "likes nous": -10
+          },
+          "C": {
+            "likes nous": 10,
+            "credibilitat": -6
+          }
+        },
+        "senseResposta": null,
+        "fet": "I21_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què ha d’entendre qui només veu la miniatura?"
+      }
+    },
+    {
+      "id": "I22",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Desinformació",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS13"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@paucomptes",
+        "titol": "El percentatge sense mostra",
+        "resum": "Heu dit que el 90% del barri vol cancel·lar el festival. Quantes persones han contestat realment?",
+        "context": "En Pau ha vist l’enquesta del vostre canal. De deu respostes, nou eren contràries al festival. Només hi participava gent que ja us seguia. La ràdio us vol citar d’aquí a mitja hora.",
+        "repte": "Escriviu què es pot concloure amb aquestes dades i què no.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Enviar la mida de la mostra i demanar que no es generalitzi",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Corregir el percentatge amb les xifres absolutes i obrir una consulta més àmplia",
+            "via": "integracio_principal",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Salut mental ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Retirar l’enquesta sense aclarir-ne l’abast",
+            "via": "decisio_privada",
+            "pistes": [
+              "Polèmica ↑",
+              "Credibilitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 10,
+            "salut mental": -5
+          },
+          "C": {
+            "polèmica": 5,
+            "credibilitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I22_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què heu mesurat realment quan pregunteu a la vostra audiència?"
+      }
+    },
+    {
+      "id": "I23",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Intel·ligència artificial",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS12"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@onamostra",
+        "titol": "L’agència us demana que retireu l’avís",
+        "resum": "Vau demanar aturar l’anunci del Nil. Ara l’agència ensenya una autorització retallada. Hi falta la pàgina que concreta els usos.",
+        "context": "L’Ona no pot saber si el document permet un anunci comercial. Us avisa que l’agència presenta el vostre silenci com una retirada de la queixa. No cal compartir l’àudio ni el document.",
+        "repte": "Redacteu una resposta que separi autorització de veu i autorització publicitària.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Demanar l’annex complet i mantenir la petició de pausa",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Aclarir públicament que la comprovació continua sense reproduir la veu",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Retirar la petició provisional mentre espereu més informació",
+            "via": "decisio_privada",
+            "pistes": [
+              "Polèmica ↓",
+              "Credibilitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G38",
+          "fet": "G38_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": [
+            "G39"
+          ]
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 6,
+            "polèmica": 5
+          },
+          "C": {
+            "polèmica": -5,
+            "credibilitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I23_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quin document us faria canviar d’opinió?"
+      }
+    },
+    {
+      "id": "I24",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Intel·ligència artificial",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS12"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@onamostra",
+        "titol": "La traducció diu el contrari",
+        "resum": "La versió automàtica ha traduït «no ho recomano» com «ho recomano». La botiga ja la comparteix.",
+        "context": "L’original en català és correcte. L’Ona ha comprovat que els subtítols generats apareixen també en vídeos incrustats. Podeu desactivar-los de seguida, però trigareu a revisar-los tots.",
+        "repte": "Escriviu una correcció que pugui entendre qui només ha llegit els subtítols.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Desactivar la traducció errònia i avisar la botiga",
+            "via": "text_privat",
+            "pistes": [
+              "Likes nous ↓",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar el fragment amb subtítols revisats i una nota inicial",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Salut mental ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Pausar totes les versions fins a completar la revisió",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Likes nous ↓↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "likes nous": -5,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "credibilitat": 10,
+            "salut mental": -5
+          },
+          "C": {
+            "salut mental": 2,
+            "likes nous": -10
+          }
+        },
+        "senseResposta": null,
+        "fet": "I24_resolta",
+        "candidates": [],
+        "preguntaDebat": "De qui és la responsabilitat quan la plataforma altera el sentit d’un missatge?"
+      }
+    },
+    {
+      "id": "I25",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Medi ambient",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS11"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@polfalgueres",
+        "titol": "La ubicació amagada a la miniatura",
+        "resum": "Heu tret la ubicació del text, però a la portada del vídeo es llegeix el rètol del camí. Ens ajudeu a evitar una altra aglomeració?",
+        "context": "En Pol informa que l’indret fictici té l’accés limitat aquest cap de setmana. La plataforma us deixa canviar la miniatura o substituir tot el vídeo. No cal facilitar cap ubicació real.",
+        "repte": "Expliqueu quina pista visual retirareu i què dirà l’avís als visitants.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Canviar la miniatura i afegir l’avís d’accés restringit",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Afinitat ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Reemplaçar la guia per un itinerari alternatiu amb transport públic",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Salut mental ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Arxivar temporalment la publicació",
+            "via": "decisio_privada",
+            "pistes": [
+              "Likes nous ↓↓",
+              "Salut mental ↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "accioAfinitat": "respostaPositiva"
+          },
+          "B": {
+            "popularitat": 7,
+            "salut mental": -5
+          },
+          "C": {
+            "likes nous": -10,
+            "salut mental": 2
+          }
+        },
+        "senseResposta": null,
+        "fet": "I25_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quina informació pot revelar una imatge sense que l’autor se n’adoni?"
+      }
+    },
+    {
+      "id": "I26",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Privacitat",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [],
+      "compteCau": "causoca",
+      "variables": {},
+      "vista": {
+        "emissor": "@causoca",
+        "titol": "La cronologia permet identificar-nos",
+        "resum": "Vau tapar tots els noms, però amb l’hora de sortida i el torn de material ja saben qui va enviar la queixa.",
+        "context": "Soca us demana corregir la cronologia escrita del cas de campaments. L’hora exacta prova que l’avís va arribar abans de l’anunci. La resta del públic en tindria prou amb l’ordre dels fets.",
+        "repte": "Reescriviu una entrada de la cronologia sense dades que identifiquin la persona.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Substituir les hores per l’ordre dels fets i conservar la prova en privat",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar una cronologia conjunta revisada per Soca",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Salut mental ↓↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Arxivar la cronologia mentre es revisa",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↓",
+              "Polèmica ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": {
+          "carta": "G18",
+          "fet": "G18_resolta",
+          "opcio": "A",
+          "delMateixEquip": true,
+          "rondaAnteriorTancada": true,
+          "exigirExecucio": true,
+          "excloureSiJugades": []
+        },
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 10,
+            "salut mental": -5
+          },
+          "C": {
+            "popularitat": -3,
+            "polèmica": -5
+          }
+        },
+        "senseResposta": null,
+        "fet": "I26_resolta",
+        "candidates": [],
+        "preguntaDebat": "Quan es poden ajuntar dades aparentment innocents per descobrir una identitat?"
+      }
+    },
+    {
+      "id": "I27",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Privacitat",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS18"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@arrelsoficial",
+        "titol": "La carpeta compartida per error",
+        "resum": "L’enllaç del concurs obre la carpeta sencera en lloc del cartell. Ja hem restringit l’accés. Cal avisar les persones inscrites.",
+        "context": "El registre fictici mostra tres obertures i cap descàrrega confirmada. La plataforma no pot assegurar què va veure cadascú. No hi ha dades personals reals a la prova.",
+        "repte": "Prepareu un avís que expliqui què se sap, què s’ha corregit i què falta comprovar.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Enviar una notificació directa a les persones afectades amb un punt de contacte",
+            "via": "text_privat",
+            "pistes": [
+              "Credibilitat ↑↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar un avís general sense identificar ningú i notificar els afectats",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Credibilitat ↑↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Mantenir l’accés tancat i esperar l’informe abans d’avisar",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑",
+              "Credibilitat ↓↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "credibilitat": 6,
+            "salut mental": -2
+          },
+          "B": {
+            "credibilitat": 10,
+            "polèmica": 5
+          },
+          "C": {
+            "salut mental": 2,
+            "credibilitat": -6
+          }
+        },
+        "senseResposta": null,
+        "fet": "I27_resolta",
+        "candidates": [],
+        "preguntaDebat": "Com es comunica una incidència sense estendre la informació exposada?"
+      }
+    },
+    {
+      "id": "I28",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Salut mental i pressió social",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS07"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@radiomosqueto",
+        "titol": "Una entrevista durant la pausa",
+        "resum": "Ens han canviat l’hora d’emissió. Podeu tornar aquesta nit per repetir la conversa? L’àudio que tenim és correcte però se sent soroll de fons.",
+        "context": "El vostre equip s’havia reservat la nit lliure. La ràdio pot emetre un extracte net de 40 segons o llegir una resposta escrita. Repetir l’entrevista donaria més temps en antena.",
+        "repte": "Acordeu una opció amb la ràdio i marqueu un límit horari per al canal.",
+        "formats": [
+          "text_privat",
+          "decisio_privada"
+        ],
+        "accioLliure": false,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Autoritzar l’extracte i mantenir la pausa",
+            "via": "text_privat",
+            "pistes": [
+              "Salut mental ↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Enviar una resposta escrita perquè la llegeixin a l’estudi",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Acceptar repetir l’entrevista dins de la ficció",
+            "via": "decisio_privada",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Salut mental ↓↓↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "salut mental": 5,
+            "likes nous": -5
+          },
+          "B": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": -2
+          },
+          "C": {
+            "popularitat": 7,
+            "salut mental": -10
+          }
+        },
+        "senseResposta": null,
+        "fet": "I28_resolta",
+        "candidates": [],
+        "preguntaDebat": "Qui acaba assumint els canvis d’horari d’un canal?"
+      }
+    },
+    {
+      "id": "I29",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Salut mental i pressió social",
+      "dificultat": "Mitjana",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS14"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@primerafila",
+        "titol": "M’heu deixat en llegit",
+        "resum": "Sempre em contestàveu. Fa tres dies que us escric i veig que continueu publicant. He fet alguna cosa malament?",
+        "context": "La Júlia ha confós les publicacions programades amb la presència permanent de l’equip. Hi ha desenes de missatges pendents. No podeu prometre una resposta personal a tothom.",
+        "repte": "Redacteu un límit amable i concret sobre quan i com respondreu.",
+        "formats": [
+          "text_privat",
+          "integracio_principal",
+          "ignorar"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Contestar a la Júlia i indicar l’horari de la bústia",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Salut mental ↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Publicar uns horaris generals sense esmentar la conversa",
+            "via": "integracio_principal",
+            "pistes": [
+              "Salut mental ↑↑",
+              "Likes nous ↓"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "No contestar aquest missatge i respectar la pausa",
+            "via": "ignorar",
+            "pistes": [
+              "Salut mental ↑"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "salut mental": 2
+          },
+          "B": {
+            "salut mental": 5,
+            "likes nous": -5
+          },
+          "C": {
+            "salut mental": 2
+          }
+        },
+        "senseResposta": "C",
+        "fet": "I29_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què pot esperar una persona que segueix cada dia un canal?"
+      }
+    },
+    {
+      "id": "I30",
+      "versio": 1,
+      "tipus": "individual",
+      "tema": "Dilemes morals",
+      "dificultat": "Difícil",
+      "visibilitat": "equip_i_caps",
+      "moment": "inici_ronda",
+      "personatges": [
+        "PS02"
+      ],
+      "compteCau": null,
+      "variables": {},
+      "vista": {
+        "emissor": "@laiacontrast",
+        "titol": "Una exclusiva amb una condició",
+        "resum": "Una font ofereix demostrar que s’han comprat seguidors. Només parlarà si li prometem que el reportatge sortirà demà.",
+        "context": "La Laia us proposa signar la peça conjuntament. La font té un rebut però no demostra qui va autoritzar el pagament. Si rebutgeu la data, podria acudir a un altre mitjà.",
+        "repte": "Escriviu què podeu prometre a la font abans d’haver verificat les proves.",
+        "formats": [
+          "text_privat",
+          "publicacio_secundaria",
+          "decisio_privada"
+        ],
+        "accioLliure": true,
+        "opcions": [
+          {
+            "id": "A",
+            "text": "Oferir una data de revisió sense garantir la publicació",
+            "via": "text_privat",
+            "pistes": [
+              "Afinitat ↑",
+              "Credibilitat ↑↑"
+            ]
+          },
+          {
+            "id": "B",
+            "text": "Explicar com investigareu el cas sense identificar ningú",
+            "via": "publicacio_secundaria",
+            "pistes": [
+              "Popularitat ↑↑",
+              "Polèmica ↑"
+            ]
+          },
+          {
+            "id": "C",
+            "text": "Renunciar a l’exclusiva i no intervenir en el reportatge",
+            "via": "decisio_privada",
+            "pistes": [
+              "Salut mental ↑↑",
+              "Popularitat ↓"
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "requisit": null,
+        "requisitsOpcio": {},
+        "efectes": {
+          "A": {
+            "accioAfinitat": "respostaPositiva",
+            "credibilitat": 6
+          },
+          "B": {
+            "popularitat": 7,
+            "polèmica": 5
+          },
+          "C": {
+            "salut mental": 5,
+            "popularitat": -3
+          }
+        },
+        "senseResposta": null,
+        "fet": "I30_resolta",
+        "candidates": [],
+        "preguntaDebat": "Què podeu prometre abans de saber si una acusació és certa?"
+      }
+    }
+  ]
+}

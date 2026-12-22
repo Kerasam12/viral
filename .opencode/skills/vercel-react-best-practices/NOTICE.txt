@@ -1,0 +1,2 @@
+Source: https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices
+Vercel Labs · MIT (per upstream README)

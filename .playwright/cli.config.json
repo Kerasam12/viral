@@ -1,0 +1,9 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {"headless": true, "chromiumSandbox": true},
+    "contextOptions": {"serviceWorkers":"block"}
+  },
+  "network":{"allowedOrigins":["http://localhost:3000","http://127.0.0.1:3000"]}
+}

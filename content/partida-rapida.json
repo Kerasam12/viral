@@ -1,0 +1,20 @@
+{
+  "versio": 1,
+  "estat": "disseny_pilot",
+  "duradaMinuts": 75,
+  "presets": [
+    {"minuts":60,"entrada":6,"rondes":5,"final":9,"missionsSorpresa":[2,4]},
+    {"minuts":75,"entrada":8,"rondes":6,"final":13,"missionsSorpresa":[3,5]},
+    {"minuts":90,"entrada":8,"rondes":8,"final":10,"missionsSorpresa":[3,6]}
+  ],
+  "segonsRonda":{"noticia":30,"creacio":240,"mur":120,"resolucio":90,"pausa":60},
+  "equips":{"minim":2,"previstos":8,"maxim":9,"principalsPerEquip":1,"dispositiusPerEquip":5},
+  "capsPerPeca":2,
+  "primeraGlobal":"G14",
+  "triaGlobal":"automatica",
+  "recompenses":"normal",
+  "secundaries":{"maxim":2,"factorAbast":0.5},
+  "mitjans":{"activats":false,"videoSegons":20,"videoMB":15,"fotoMB":5,"graciaCarregaSegons":30},
+  "xarxa":{"esperaSenseAvisSegons":10,"consultaSegons":5,"avisTallSegons":30},
+  "privacitat":{"invitacioSegons":120,"enllacFitxerSegons":60,"caducitatSalaHores":4,"netejaHores":24}
+}

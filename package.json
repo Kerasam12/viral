@@ -1,0 +1,57 @@
+{
+  "name": "viral-cau",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "demo": "node scripts/demo.ts",
+    "economia": "node scripts/economia.ts",
+    "resum": "node scripts/resum.ts",
+    "pw": "node scripts/pw-cli.cjs",
+    "dev": "node scripts/xarxa.mjs",
+    "build": "next build --webpack",
+    "start": "node scripts/xarxa.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint scripts/prova.mjs scripts/prova-mode.mjs src/game/seguiments.ts scripts/equilibri.ts src/game/veus.ts tests/veus.test.ts src/game/etiquetes.ts src/game/rellotge.ts src/app src/server src/game/partida.ts tests/partida.test.ts tests/sala.test.ts scripts/prova-local.mjs scripts/portable.mjs scripts/xarxa.mjs scripts/prova-xarxa.mjs tests/media.test.ts src/game/public.ts scripts/balanc.ts tests/public.test.ts src/game/sencera.ts tests/sencera.test.ts scripts/assaig.mjs scripts/simula-partida.ts src/game/regals.ts tests/regals.test.ts",
+    "e2e": "node scripts/prova-local.mjs",
+    "portable": "node scripts/portable.mjs",
+    "test:html": "npm run portable && node scripts/prova-local.mjs --html",
+    "xarxa": "npm run build && node scripts/xarxa.mjs --lan",
+    "prova": "node scripts/prova.mjs",
+    "test:prova": "node scripts/prova-mode.mjs",
+    "test:xarxa": "node scripts/prova-xarxa.mjs",
+    "test:social": "node scripts/prova-xarxa.mjs --social",
+    "simula:partida": "node scripts/simula-partida.ts",
+    "assaig": "node scripts/assaig.mjs",
+    "equilibri": "node scripts/equilibri.ts",
+    "balanc": "node scripts/balanc.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/cli": "0.1.26",
+    "@playwright/mcp": "0.0.87",
+    "@types/node": "24.19.5",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0-alpha-2026-12-10",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "lucide-react": "1.94.0",
+    "next": "16.5.3",
+    "postgres": "4.3.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "personatges": [
+    {
+      "id": "PS01",
+      "perfil": {
+        "nom": "Àlex Brasa",
+        "usuari": "alexbrasa",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Jaqueta vermella i ulleres amb reflex de flames",
+        "biografia": "Converteixo qualsevol discussió en un repte de quinze segons.",
+        "seguidors": 850000,
+        "popularitat": 94,
+        "polemica": 92
+      }
+    },
+    {
+      "id": "PS02",
+      "perfil": {
+        "nom": "Laia Contrast",
+        "usuari": "laiacontrast",
+        "tipus": "Periodista",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Llibreta groga i micròfon granat",
+        "biografia": "Busco el minut anterior i el minut següent.",
+        "seguidors": 128000,
+        "popularitat": 71,
+        "polemica": 22
+      }
+    },
+    {
+      "id": "PS03",
+      "perfil": {
+        "nom": "Bruna Gir",
+        "usuari": "brunagir",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Arracades en espiral i fons corall",
+        "biografia": "Faig paròdies de la vida de campaments. També em surten malament.",
+        "seguidors": 76400,
+        "popularitat": 68,
+        "polemica": 28
+      }
+    },
+    {
+      "id": "PS04",
+      "perfil": {
+        "nom": "Nil Bucle",
+        "usuari": "nilbucle",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Auriculars taronja i dues fletxes circulars",
+        "biografia": "Faig versions de balls que em surten al mur.",
+        "seguidors": 2140000,
+        "popularitat": 88,
+        "polemica": 47
+      }
+    },
+    {
+      "id": "PS05",
+      "perfil": {
+        "nom": "Aina Passos",
+        "usuari": "ainapassos",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Motxilla verda amb tres cintes grogues",
+        "biografia": "Assajo coreografies al pati quan tothom ja ha marxat.",
+        "seguidors": 1840,
+        "popularitat": 31,
+        "polemica": 8
+      }
+    },
+    {
+      "id": "PS06",
+      "perfil": {
+        "nom": "El Fil Roig",
+        "usuari": "elfilroig",
+        "tipus": "Mitjà de comunicació",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Capçalera de diari travessada per un fil vermell",
+        "biografia": "La redacció del barri explica què ha passat i què encara falta saber.",
+        "seguidors": 342000,
+        "popularitat": 77,
+        "polemica": 32
+      }
+    },
+    {
+      "id": "PS07",
+      "perfil": {
+        "nom": "Ràdio Mosquetó",
+        "usuari": "radiomosqueto",
+        "tipus": "Mitjà de comunicació",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Un mosquetó platejat al voltant d’un micròfon",
+        "biografia": "Fem cròniques curtes del cau amb veus i subtítols.",
+        "seguidors": 23700,
+        "popularitat": 52,
+        "polemica": 9
+      }
+    },
+    {
+      "id": "PS08",
+      "perfil": {
+        "nom": "Berta Cim",
+        "usuari": "bertacim",
+        "tipus": "Empresària",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Impermeable groc i una gota a la visera",
+        "biografia": "Porto les proves de material d’Arrels Outdoor.",
+        "seguidors": 46800,
+        "popularitat": 58,
+        "polemica": 25
+      }
+    },
+    {
+      "id": "PS09",
+      "perfil": {
+        "nom": "Jan Vellut",
+        "usuari": "janvellut",
+        "tipus": "Empresari",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Americana violeta i etiqueta amb un interrogant",
+        "biografia": "Soc el portaveu d’Arrels Fashion quan una campanya es complica.",
+        "seguidors": 192000,
+        "popularitat": 62,
+        "polemica": 74
+      }
+    },
+    {
+      "id": "PS10",
+      "perfil": {
+        "nom": "Mar Rierol",
+        "usuari": "marrierol",
+        "tipus": "Activista",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Botes d’aigua amb una flor blanca",
+        "biografia": "Coordino les recollides de material quan la riera fa de les seves.",
+        "seguidors": 61500,
+        "popularitat": 69,
+        "polemica": 19
+      }
+    },
+    {
+      "id": "PS11",
+      "perfil": {
+        "nom": "Pol Falgueres",
+        "usuari": "polfalgueres",
+        "tipus": "Activista",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Fulla de falguera damunt d’un mapa plegat",
+        "biografia": "Explico com gaudir del bosc sense convertir-lo en un aparcament.",
+        "seguidors": 31900,
+        "popularitat": 55,
+        "polemica": 44
+      }
+    },
+    {
+      "id": "PS12",
+      "perfil": {
+        "nom": "Dra. Ona Mostra",
+        "usuari": "onamostra",
+        "tipus": "Experta",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Diapasó blanc sobre una ona blava",
+        "biografia": "Investigo veus sintètiques i explico què podem verificar.",
+        "seguidors": 97900,
+        "popularitat": 64,
+        "polemica": 14
+      }
+    },
+    {
+      "id": "PS13",
+      "perfil": {
+        "nom": "Pau Comptes",
+        "usuari": "paucomptes",
+        "tipus": "Expert",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Calculadora verda amb una tecla gegant de zero",
+        "biografia": "Reviso números que semblen massa bons per ser certs.",
+        "seguidors": 15600,
+        "popularitat": 49,
+        "polemica": 12
+      }
+    },
+    {
+      "id": "PS14",
+      "perfil": {
+        "nom": "Júlia Primera Fila",
+        "usuari": "primerafila",
+        "tipus": "Fan",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Polseres de concerts i un cor cosit al fulard",
+        "biografia": "Guardo les primeres publicacions dels canals que segueixo.",
+        "seguidors": 3200,
+        "popularitat": 37,
+        "polemica": 11
+      }
+    },
+    {
+      "id": "PS15",
+      "perfil": {
+        "nom": "El Fiscal del Pati",
+        "usuari": "fiscaldelpati",
+        "tipus": "Crític provocador",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Xiulet vermell sobre una llibreta ratllada",
+        "biografia": "Repasso les bases dels concursos quan tothom mira el premi.",
+        "seguidors": 55500,
+        "popularitat": 59,
+        "polemica": 81
+      }
+    },
+    {
+      "id": "PS16",
+      "perfil": {
+        "nom": "La Cabra del Wifi",
+        "usuari": "cabradelwifi",
+        "tipus": "Compte de mems",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Cabra amb dues banyes en forma d’antena",
+        "biografia": "Faig mems dels moments en què al cau ens falla la tecnologia.",
+        "seguidors": 672000,
+        "popularitat": 91,
+        "polemica": 35
+      }
+    },
+    {
+      "id": "PS17",
+      "perfil": {
+        "nom": "Bústia 17",
+        "usuari": "bustia17",
+        "tipus": "Compte anònim",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Sobre granat amb el número 17 retallat",
+        "biografia": "Recupero promeses públiques que semblaven oblidades.",
+        "seguidors": 118000,
+        "popularitat": 72,
+        "polemica": 87
+      }
+    },
+    {
+      "id": "PS18",
+      "perfil": {
+        "nom": "Arrels Social Oficial",
+        "usuari": "arrelsoficial",
+        "tipus": "Administració",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Fulard rosa i groc amb un segell de verificació",
+        "biografia": "Anunciem novetats de la plataforma, incidències i canvis de funcionament.",
+        "seguidors": 5800000,
+        "popularitat": 86,
+        "polemica": 21
+      }
+    },
+    {
+      "id": "PS19",
+      "perfil": {
+        "nom": "Roc del Rebost",
+        "usuari": "rocdelrebost",
+        "tipus": "Cau",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Davantal groc i cullerot de fusta",
+        "biografia": "Gestiono el rebost dels campaments i encara busco la tapa de l’olla gran.",
+        "seguidors": 4200,
+        "popularitat": 43,
+        "polemica": 7
+      }
+    },
+    {
+      "id": "PS20",
+      "perfil": {
+        "nom": "Joana Tres Nusos",
+        "usuari": "tresnusos",
+        "tipus": "Cau",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Tres nusos de colors i una brúixola de llautó",
+        "biografia": "Cada dissabte organitzo una gimcana i perdo alguna cosa imprescindible.",
+        "seguidors": 8700,
+        "popularitat": 48,
+        "polemica": 15
+      }
+    },
+    {
+      "id": "PS21",
+      "perfil": {
+        "nom": "Baden-Powell",
+        "usuari": "badenpowell",
+        "tipus": "Referent escolta · ficció",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Il·lustració amb barret de campanya i mapa de corbes de nivell",
+        "biografia": "Em doneu una brúixola i us preparo una ruta. Em doneu un mòbil i potser us envio el mapa del revés.",
+        "seguidors": 485000,
+        "popularitat": 82,
+        "polemica": 18
+      }
+    },
+    {
+      "id": "PS22",
+      "perfil": {
+        "nom": "Marcel·lí Champagnat",
+        "usuari": "marcellichampagnat",
+        "tipus": "Referent educatiu · ficció",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Il·lustració amb llibreta oberta, llapis groc i fons granat",
+        "biografia": "Quan tothom mira el marcador, jo miro qui s’ha quedat fora de la foto.",
+        "seguidors": 326000,
+        "popularitat": 76,
+        "polemica": 12
+      }
+    }
+  ],
+  "regles": {
+    "afinitat": {
+      "canvis": {
+        "like": 1,
+        "compartir": 3,
+        "respostaPositiva": 5,
+        "defensaPublica": 10,
+        "collaboracioCompletada": 15,
+        "ajudaCrisi": 25,
+        "dislike": -2,
+        "criticaPublica": -10,
+        "promesaIncomplerta": -15,
+        "contradiccioRevelada": -20,
+        "traicio": -30
+      }
+    }
+  }
+}

@@ -1,0 +1,931 @@
+{
+  "estat": "proposta",
+  "versio": 2,
+  "personatges": [
+    {
+      "id": "PS01",
+      "perfil": {
+        "nom": "Àlex Brasa",
+        "usuari": "alexbrasa",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Jaqueta vermella i ulleres amb reflex de flames",
+        "biografia": "Converteixo qualsevol discussió en un repte de quinze segons.",
+        "seguidors": 850000,
+        "popularitat": 94,
+        "polemica": 92
+      },
+      "guioIntern": {
+        "credibilitat": 35,
+        "personalitat": "Competitiu i carismàtic. Prefereix una exclusiva a una comprovació.",
+        "objectiu": "Vol recuperar el primer lloc de tendències, encara que hagi de rectificar després.",
+        "veu": "Frases tallades, preguntes que busquen bàndols.",
+        "empresaId": "AR12",
+        "cartaPrototipId": 2,
+        "condicio": "Si un equip comparteix el tall de la Bruna abans de veure l’entrevista, l’Àlex el cita.",
+        "publicacio": "Set segons. Jo ja tinc opinió. I vosaltres?",
+        "missatge": "M’han dit que teniu el vídeo sencer. El publiquem junts o us espereu?",
+        "respostes": [
+          "Compartim la versió sencera",
+          "Esperem a contrastar-la"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Li ofereixen una exclusiva amb proves",
+        "afinitatBaixa": "El deixen en evidència amb un muntatge seu",
+        "evolucio": "Si apareix la versió sencera i el contradiu, pot perdre credibilitat i demanar una rèplica."
+      }
+    },
+    {
+      "id": "PS02",
+      "perfil": {
+        "nom": "Laia Contrast",
+        "usuari": "laiacontrast",
+        "tipus": "Periodista",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Llibreta groga i micròfon granat",
+        "biografia": "Busco el minut anterior i el minut següent.",
+        "seguidors": 128000,
+        "popularitat": 71,
+        "polemica": 22
+      },
+      "guioIntern": {
+        "credibilitat": 94,
+        "personalitat": "Metòdica i tossuda. Prefereix endarrerir un titular a haver-lo de retirar.",
+        "objectiu": "Vol que l’Àlex comparteixi una rectificació amb el mateix abast que el rumor.",
+        "veu": "Preguntes breus i marques de temps precises.",
+        "empresaId": null,
+        "cartaPrototipId": 2,
+        "condicio": "Si el fragment circula sense font, demana l’original a qui diu tenir-lo.",
+        "publicacio": "El tall comença al segon 43. Quina pregunta li havien fet?",
+        "missatge": "Em podeu passar la font dins del joc? Puc citar el vostre canal o preferiu quedar al marge?",
+        "respostes": [
+          "Podeu citar el canal",
+          "Preferim no sortir a la notícia"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Rectifiquen i enllacen la font",
+        "afinitatBaixa": "Presenten un rumor com un fet",
+        "evolucio": "Si dos testimonis independents coincideixen, publica una cronologia. Si discrepen, manté el cas obert."
+      }
+    },
+    {
+      "id": "PS03",
+      "perfil": {
+        "nom": "Bruna Gir",
+        "usuari": "brunagir",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Arracades en espiral i fons corall",
+        "biografia": "Faig paròdies de la vida de campaments. També em surten malament.",
+        "seguidors": 76400,
+        "popularitat": 68,
+        "polemica": 28
+      },
+      "guioIntern": {
+        "credibilitat": 78,
+        "personalitat": "Irònica en públic i prudent en privat. Defensa el dret a respondre.",
+        "objectiu": "Vol explicar la broma sense exposar l’altre grup de la gravació.",
+        "veu": "Relats en primera persona amb una rematada seca.",
+        "empresaId": null,
+        "cartaPrototipId": 2,
+        "condicio": "Quan és la protagonista del tall, ofereix context sense exigir que la defensin.",
+        "publicacio": "Si publiqueu la meva resposta, deixeu-hi també la pregunta.",
+        "missatge": "Us deixo explicar què va passar si tapeu el nom de l’altre grup. Hi esteu d’acord?",
+        "respostes": [
+          "Acceptem preservar l’anonimat",
+          "Deixem l’entrevista per a més endavant"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Respecten la condició de privacitat",
+        "afinitatBaixa": "Tornen a publicar el tall sense context",
+        "evolucio": "Si algú compleix la condició, li ofereix una entrevista. Si es trenca, deixa de donar exclusives."
+      }
+    },
+    {
+      "id": "PS04",
+      "perfil": {
+        "nom": "Nil Bucle",
+        "usuari": "nilbucle",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Auriculars taronja i dues fletxes circulars",
+        "biografia": "Faig versions de balls que em surten al mur.",
+        "seguidors": 2140000,
+        "popularitat": 88,
+        "polemica": 47
+      },
+      "guioIntern": {
+        "credibilitat": 61,
+        "personalitat": "Entusiasta i despistat amb els crèdits. Creu que copiar un pas és un homenatge.",
+        "objectiu": "Vol obrir una gala amb una coreografia que el públic associï amb ell.",
+        "veu": "Compta els passos i repta el públic a imitar-los.",
+        "empresaId": "AR14",
+        "cartaPrototipId": 4,
+        "condicio": "Si una versió supera l’original, pregunta qui va inventar el pas.",
+        "publicacio": "Un, dos, motxilla a terra. Qui va inventar el tercer pas?",
+        "missatge": "Si trobeu la creadora, fem la versió definitiva a tres bandes?",
+        "respostes": [
+          "Busquem l’autora",
+          "Esperem que ens contacti"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Aporten l’enllaç original",
+        "afinitatBaixa": "Reclamen l’autoria sabent que és d’algú altre",
+        "evolucio": "Si acredita l’autora, comparteixen estrena. Si l’omet, una reclamació pot fer-li perdre el patrocini."
+      }
+    },
+    {
+      "id": "PS05",
+      "perfil": {
+        "nom": "Aina Passos",
+        "usuari": "ainapassos",
+        "tipus": "Influencer",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Motxilla verda amb tres cintes grogues",
+        "biografia": "Assajo coreografies al pati quan tothom ja ha marxat.",
+        "seguidors": 1840,
+        "popularitat": 31,
+        "polemica": 8
+      },
+      "guioIntern": {
+        "credibilitat": 84,
+        "personalitat": "Inventiva i reservada. Prefereix el reconeixement a la fama ràpida.",
+        "objectiu": "Vol que el seu primer vídeo torni a aparèixer al costat de les versions virals.",
+        "veu": "Descriu gestos concrets i fa bromes sobre els assajos.",
+        "empresaId": null,
+        "cartaPrototipId": 4,
+        "condicio": "Si un equip recupera la primera versió del ball, li ensenya un pas inèdit.",
+        "publicacio": "A la presa original em cau la cantimplora. Ara tothom ho fa expressament.",
+        "missatge": "Em citeu al peu del vídeo? A canvi us ensenyo el final que vaig descartar.",
+        "respostes": [
+          "Afegim els crèdits",
+          "Retirem la nostra versió"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Acrediten les creadores originals",
+        "afinitatBaixa": "Retallen els crèdits d’una peça compartida",
+        "evolucio": "Si el Nil la reconeix, guanya seguidors i passa de demanar crèdit a proposar col·laboracions."
+      }
+    },
+    {
+      "id": "PS06",
+      "perfil": {
+        "nom": "El Fil Roig",
+        "usuari": "elfilroig",
+        "tipus": "Mitjà de comunicació",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Capçalera de diari travessada per un fil vermell",
+        "biografia": "La redacció del barri explica què ha passat i què encara falta saber.",
+        "seguidors": 342000,
+        "popularitat": 77,
+        "polemica": 32
+      },
+      "guioIntern": {
+        "credibilitat": 79,
+        "personalitat": "Ràpida i competitiva. Vol publicar abans que els comptes de rumors.",
+        "objectiu": "Vol recuperar la confiança que va perdre per haver publicat un recompte incorrecte.",
+        "veu": "Titular, dada contrastada i pregunta pendent.",
+        "empresaId": null,
+        "cartaPrototipId": 22,
+        "condicio": "Si apareixen dos totals diferents, compara el comunicat original amb la correcció.",
+        "publicacio": "Un zero separa les dues xifres. La cursa ha acabat, el recompte encara no.",
+        "missatge": "Ens confirmeu quina xifra podem publicar i qui l’ha revisada?",
+        "respostes": [
+          "Enviem el recompte revisat",
+          "Encara el comprovem"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Aporten una correcció verificable",
+        "afinitatBaixa": "Esborren dades sense explicar-ne el canvi",
+        "evolucio": "Si corregeix el titular a temps, recupera confiança. Si manté la dada errònia, la Laia ho documenta."
+      }
+    },
+    {
+      "id": "PS07",
+      "perfil": {
+        "nom": "Ràdio Mosquetó",
+        "usuari": "radiomosqueto",
+        "tipus": "Mitjà de comunicació",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Un mosquetó platejat al voltant d’un micròfon",
+        "biografia": "Fem cròniques curtes del cau amb veus i subtítols.",
+        "seguidors": 23700,
+        "popularitat": 52,
+        "polemica": 9
+      },
+      "guioIntern": {
+        "credibilitat": 89,
+        "personalitat": "Propera i pacient. Defensa que tothom pugui seguir el programa.",
+        "objectiu": "Vol reunir tres canals per fer una crònica accessible abans de la gala.",
+        "veu": "Entrades radiofòniques i preguntes amb dues alternatives clares.",
+        "empresaId": null,
+        "cartaPrototipId": 20,
+        "condicio": "Si un equip anuncia una estrena, li proposa preparar-ne una versió accessible.",
+        "publicacio": "Avui escoltem amb els ulls. Qui ens deixa subtitular la seva història?",
+        "missatge": "Preferiu preparar els subtítols o enregistrar una descripció de l’escena?",
+        "respostes": [
+          "Preparem subtítols",
+          "Gravem una descripció"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Fan accessible una peça",
+        "afinitatBaixa": "Prometen una versió accessible i no la lliuren",
+        "evolucio": "Si aconsegueix les tres col·laboracions, estrena un recull a la gala amb les peces autoritzades."
+      }
+    },
+    {
+      "id": "PS08",
+      "perfil": {
+        "nom": "Berta Cim",
+        "usuari": "bertacim",
+        "tipus": "Empresària",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Impermeable groc i una gota a la visera",
+        "biografia": "Porto les proves de material d’Arrels Outdoor.",
+        "seguidors": 46800,
+        "popularitat": 58,
+        "polemica": 25
+      },
+      "guioIntern": {
+        "credibilitat": 66,
+        "personalitat": "Pràctica i diplomàtica. Vol protegir la marca i corregir errors abans que s’escampin.",
+        "objectiu": "Vol saber si la tenda falla per una costura o per un mal muntatge abans que es cancel·li la comanda.",
+        "veu": "Parla de proves, terminis i condicions concretes.",
+        "empresaId": "AR02",
+        "cartaPrototipId": 12,
+        "condicio": "Quan un vídeo mostra una gotera, demana repetir la prova sense esborrar l’original.",
+        "publicacio": "La segona tenda ja és aquí. Mateixa pluja, mateixes piquetes i càmera en marxa.",
+        "missatge": "Repetiu la prova amb nosaltres o preferiu que la faci un altre canal?",
+        "respostes": [
+          "Repetim la prova",
+          "Que la faci un altre canal"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Mostren les condicions de la prova",
+        "afinitatBaixa": "Manipulen el muntatge per exagerar el resultat",
+        "evolucio": "Si es confirma el defecte, anuncia la retirada del lot. Si no, publica un tutorial de muntatge."
+      }
+    },
+    {
+      "id": "PS09",
+      "perfil": {
+        "nom": "Jan Vellut",
+        "usuari": "janvellut",
+        "tipus": "Empresari",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Americana violeta i etiqueta amb un interrogant",
+        "biografia": "Soc el portaveu d’Arrels Fashion quan una campanya es complica.",
+        "seguidors": 192000,
+        "popularitat": 62,
+        "polemica": 74
+      },
+      "guioIntern": {
+        "credibilitat": 37,
+        "personalitat": "Persuasiu i evasiu. Prioritza els terminis per sobre de la transparència.",
+        "objectiu": "Vol que la campanya surti abans que el taller publiqui les condicions de producció.",
+        "veu": "Eufemismes corporatius i promeses de futures explicacions.",
+        "empresaId": "AR07",
+        "cartaPrototipId": 17,
+        "condicio": "Si li demanen on es fabrica una samarreta, intenta ajornar la resposta.",
+        "publicacio": "Compartirem els detalls de la producció tan aviat com els tinguem tots.",
+        "missatge": "Mantindreu la data de publicació si us enviem la fitxa del taller demà?",
+        "respostes": [
+          "Esperem la fitxa",
+          "Ajornem la publicació"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Accepten esperar el seu comunicat",
+        "afinitatBaixa": "Publiquen una contradicció documentada de la marca",
+        "evolucio": "Si els equips exigeixen la fitxa i no arriba, perd suport públic i pot deixar de ser portaveu."
+      }
+    },
+    {
+      "id": "PS10",
+      "perfil": {
+        "nom": "Mar Rierol",
+        "usuari": "marrierol",
+        "tipus": "Activista",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Botes d’aigua amb una flor blanca",
+        "biografia": "Coordino les recollides de material quan la riera fa de les seves.",
+        "seguidors": 61500,
+        "popularitat": 69,
+        "polemica": 19
+      },
+      "guioIntern": {
+        "credibilitat": 91,
+        "personalitat": "Organitzada i directa. Prefereix una entrega petita a moltes promeses.",
+        "objectiu": "Vol reunir el material que falta sense convertir les persones afectades en reclam publicitari.",
+        "veu": "Llistes breus i peticions concretes.",
+        "empresaId": "AR10",
+        "cartaPrototipId": 1,
+        "condicio": "Si es convoca una recollida, pregunta què s’ha lliurat realment.",
+        "publicacio": "Tenim vint mantes i cap lot de piles. Abans de comprar res, mireu la llista.",
+        "missatge": "Us encarregueu de les piles o feu córrer la llista actualitzada?",
+        "respostes": [
+          "Aportem piles",
+          "Difonem la llista"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Compleixen una aportació anunciada",
+        "afinitatBaixa": "S’atribueixen aportacions alienes",
+        "evolucio": "Si s’assoleix l’objectiu, comparteix un balanç i agraeix les aportacions sense revelar saldos."
+      }
+    },
+    {
+      "id": "PS11",
+      "perfil": {
+        "nom": "Pol Falgueres",
+        "usuari": "polfalgueres",
+        "tipus": "Activista",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Fulla de falguera damunt d’un mapa plegat",
+        "biografia": "Explico com gaudir del bosc sense convertir-lo en un aparcament.",
+        "seguidors": 31900,
+        "popularitat": 55,
+        "polemica": 44
+      },
+      "guioIntern": {
+        "credibilitat": 82,
+        "personalitat": "Apassionat i desconfiat amb el turisme massiu. Defensa els camins públics.",
+        "objectiu": "Vol desviar una tendència cap a una ruta fictícia preparada per rebre visites.",
+        "veu": "Comparacions entre petjades, visites i residus.",
+        "empresaId": null,
+        "cartaPrototipId": 6,
+        "condicio": "Si es popularitza un indret fràgil del joc, proposa una alternativa.",
+        "publicacio": "Un mapa pot portar cent persones al mateix metre quadrat. I si canviem la ruta?",
+        "missatge": "Us envio el recorregut alternatiu del joc. El voldríeu presentar sense marcar el punt original?",
+        "respostes": [
+          "Expliquem l’alternativa",
+          "Renunciem a publicar la ruta"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Ofereixen una alternativa responsable",
+        "afinitatBaixa": "Promocionen l’indret protegit pel patrocini",
+        "evolucio": "Si la ruta alternativa triomfa, organitza una sortida conjunta. Si no, demana una pausa de visites."
+      }
+    },
+    {
+      "id": "PS12",
+      "perfil": {
+        "nom": "Dra. Ona Mostra",
+        "usuari": "onamostra",
+        "tipus": "Experta",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Diapasó blanc sobre una ona blava",
+        "biografia": "Investigo veus sintètiques i explico què podem verificar.",
+        "seguidors": 97900,
+        "popularitat": 64,
+        "polemica": 14
+      },
+      "guioIntern": {
+        "credibilitat": 96,
+        "personalitat": "Escèptica i didàctica. Es nega a identificar una veu sense evidència.",
+        "objectiu": "Vol que la plataforma afegeixi una etiqueta quan no es pot confirmar l’origen d’un àudio.",
+        "veu": "Separa observacions, hipòtesis i incerteses.",
+        "empresaId": null,
+        "cartaPrototipId": 15,
+        "condicio": "Si un equip atribueix un àudio dubtós a un cantant, demana la font.",
+        "publicacio": "Que s’hi assembli no demostra qui parla. Tenim l’enregistrament original?",
+        "missatge": "Voleu publicar una alerta provisional o esperar que aparegui la font?",
+        "respostes": [
+          "Avisem de la incertesa",
+          "Esperem la font"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Diferencien una sospita d’una prova",
+        "afinitatBaixa": "Presenten una anàlisi inventada com a definitiva",
+        "evolucio": "Si es confirma una manipulació, publica una explicació. Sense proves, manté el veredicte obert."
+      }
+    },
+    {
+      "id": "PS13",
+      "perfil": {
+        "nom": "Pau Comptes",
+        "usuari": "paucomptes",
+        "tipus": "Expert",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Calculadora verda amb una tecla gegant de zero",
+        "biografia": "Reviso números que semblen massa bons per ser certs.",
+        "seguidors": 15600,
+        "popularitat": 49,
+        "polemica": 12
+      },
+      "guioIntern": {
+        "credibilitat": 90,
+        "personalitat": "Minuciós i afable. Prefereix un càlcul reproduïble a una acusació.",
+        "objectiu": "Vol descobrir en quin pas s’ha multiplicat per deu la recaptació.",
+        "veu": "Operacions curtes amb exemples quotidians.",
+        "empresaId": null,
+        "cartaPrototipId": 22,
+        "condicio": "Quan un equip publica la quantitat equivocada, li ofereix revisar la suma.",
+        "publicacio": "Cent dorsals a cinc euros fan cinc-cents euros. On ha aparegut el segon zero?",
+        "missatge": "Revisem el full de la cursa abans de publicar la correcció?",
+        "respostes": [
+          "Revisem la suma",
+          "Demanem una segona comprovació"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Mostren el càlcul i corregeixen l’error",
+        "afinitatBaixa": "Mantenen una xifra que saben incorrecta",
+        "evolucio": "Quan es resol l’error, pot avalar la rectificació o demanar una segona revisió."
+      }
+    },
+    {
+      "id": "PS14",
+      "perfil": {
+        "nom": "Júlia Primera Fila",
+        "usuari": "primerafila",
+        "tipus": "Fan",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Polseres de concerts i un cor cosit al fulard",
+        "biografia": "Guardo les primeres publicacions dels canals que segueixo.",
+        "seguidors": 3200,
+        "popularitat": 37,
+        "polemica": 11
+      },
+      "guioIntern": {
+        "credibilitat": 73,
+        "personalitat": "Entusiasta i fidel. Vol sentir que el seu suport té retorn.",
+        "objectiu": "Vol que el sorteig arribi a tothom que hi va participar, encara que s’ajorni.",
+        "veu": "Recorda dates i cita frases públiques amb entusiasme.",
+        "empresaId": null,
+        "cartaPrototipId": 9,
+        "condicio": "Si un canal canvia un premi anunciat, recupera la promesa original.",
+        "publicacio": "Jo hi era quan vau dir deu dessuadores! Si cal esperar una setmana, espero.",
+        "missatge": "Explicareu als altres cinc guanyadors quan arribarà el seu premi?",
+        "respostes": [
+          "Publiquem un calendari",
+          "Consultem els afectats primer"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Compleixen les promeses o expliquen un retard",
+        "afinitatBaixa": "Canvien les bases sense avisar",
+        "evolucio": "Si rep una resposta clara, ajuda a difondre-la. Si es repeteix l’incompliment, deixa de defensar el canal."
+      }
+    },
+    {
+      "id": "PS15",
+      "perfil": {
+        "nom": "El Fiscal del Pati",
+        "usuari": "fiscaldelpati",
+        "tipus": "Crític provocador",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Xiulet vermell sobre una llibreta ratllada",
+        "biografia": "Repasso les bases dels concursos quan tothom mira el premi.",
+        "seguidors": 55500,
+        "popularitat": 59,
+        "polemica": 81
+      },
+      "guioIntern": {
+        "credibilitat": 48,
+        "personalitat": "Sarcàstic i desconfiat. Ataca contradiccions dels personatges, mai els participants.",
+        "objectiu": "Vol demostrar que un membre del jurat té un conflicte d’interès.",
+        "veu": "Preguntes punxants i cites de regles públiques.",
+        "empresaId": null,
+        "cartaPrototipId": 13,
+        "condicio": "Quan es documenta un vincle amb el jurat, reclama una explicació pública.",
+        "publicacio": "Quina casualitat que el jurat conegui tan bé el vostre projecte. S’ha abstingut de votar?",
+        "missatge": "Voleu que adjunti la vostra versió al fil abans de publicar-lo?",
+        "respostes": [
+          "Hi afegim la nostra versió",
+          "No hi volem intervenir"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Accepten revisar una decisió qüestionada",
+        "afinitatBaixa": "Es contradiuen en una resposta pública",
+        "evolucio": "Si rep proves d’abstenció, retira la sospita. Si insisteix sense proves, perd credibilitat."
+      }
+    },
+    {
+      "id": "PS16",
+      "perfil": {
+        "nom": "La Cabra del Wifi",
+        "usuari": "cabradelwifi",
+        "tipus": "Compte de mems",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Cabra amb dues banyes en forma d’antena",
+        "biografia": "Faig mems dels moments en què al cau ens falla la tecnologia.",
+        "seguidors": 672000,
+        "popularitat": 91,
+        "polemica": 35
+      },
+      "guioIntern": {
+        "credibilitat": 52,
+        "personalitat": "Absurdista i ràpida. Fa humor sobre situacions, sense ridiculitzar persones.",
+        "objectiu": "Vol trobar la mascota de roba per gravar un duet abans de la gala.",
+        "veu": "Onomatopeies de cabra i missatges d’error inventats.",
+        "empresaId": null,
+        "cartaPrototipId": 8,
+        "condicio": "Quan falla la cobertura fictícia, publica un mem sobre la situació.",
+        "publicacio": "Beeep. Error 404. La gala existeix, però ha anat a buscar cobertura dalt d’un pi.",
+        "missatge": "Em deixeu fer un mem de la vostra anècdota o m’invento una altra pífia?",
+        "respostes": [
+          "Us donem permís",
+          "Preferim una altra broma"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Comparteixen una broma amb permís",
+        "afinitatBaixa": "Reutilitzen un dibuix sense atribució",
+        "evolucio": "Si troba la mascota, proposa un duet. Si hi ha una reclamació d’autoria, retira el mem."
+      }
+    },
+    {
+      "id": "PS17",
+      "perfil": {
+        "nom": "Bústia 17",
+        "usuari": "bustia17",
+        "tipus": "Compte anònim",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Sobre granat amb el número 17 retallat",
+        "biografia": "Recupero promeses públiques que semblaven oblidades.",
+        "seguidors": 118000,
+        "popularitat": 72,
+        "polemica": 87
+      },
+      "guioIntern": {
+        "credibilitat": 33,
+        "personalitat": "Enigmàtic i impacient. Dona per bones algunes pistes massa aviat.",
+        "objectiu": "Vol que una periodista confirmi una exclusiva abans que se li avanci el diari.",
+        "veu": "Titulars enigmàtics i fragments de l’arxiu públic.",
+        "empresaId": null,
+        "cartaPrototipId": 7,
+        "condicio": "Si un canal havia rebutjat públicament els seguidors artificials i després anuncia que en compra, recupera les dues peces.",
+        "publicacio": "Dues publicacions, una promesa i mil seguidors nous. Qui ens explica què ha canviat?",
+        "missatge": "Voleu afegir una explicació abans que publiqui la cronologia?",
+        "respostes": [
+          "Enviem una explicació",
+          "Deixem les peces tal com estan"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Aporten un antecedent públic verificable",
+        "afinitatBaixa": "Desmenteixen una exclusiva seva amb proves",
+        "evolucio": "Si s’equivoca, publica la rectificació al costat del fil i perd influència. Mai exposa missatges privats."
+      }
+    },
+    {
+      "id": "PS18",
+      "perfil": {
+        "nom": "Arrels Social Oficial",
+        "usuari": "arrelsoficial",
+        "tipus": "Administració",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Fulard rosa i groc amb un segell de verificació",
+        "biografia": "Anunciem novetats de la plataforma, incidències i canvis de funcionament.",
+        "seguidors": 5800000,
+        "popularitat": 86,
+        "polemica": 21
+      },
+      "guioIntern": {
+        "credibilitat": 83,
+        "personalitat": "Institucional i concís. Prioritza que cada regla es pugui explicar.",
+        "objectiu": "Vol recuperar la confiança dels canals després d’una incidència massiva.",
+        "veu": "Una novetat per missatge, amb la ronda d’entrada en vigor.",
+        "empresaId": null,
+        "cartaPrototipId": 16,
+        "condicio": "Entre rondes, si els caps activen un canvi de distribució, anuncia quan començarà.",
+        "publicacio": "La pròxima ronda provarem estrenes esglaonades. La publicació actual manté l’horari.",
+        "missatge": "Quina franja preferiu per a la pròxima estrena? Podeu consultar les opcions abans de triar.",
+        "respostes": [
+          "Primera franja",
+          "Segona franja"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Envien incidències documentades",
+        "afinitatBaixa": "Difonen avisos falsos de la plataforma",
+        "evolucio": "Si la prova falla, anuncia la reversió. L’afinitat no afecta permisos, sancions ni puntuacions."
+      }
+    },
+    {
+      "id": "PS19",
+      "perfil": {
+        "nom": "Roc del Rebost",
+        "usuari": "rocdelrebost",
+        "tipus": "Cau",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Davantal groc i cullerot de fusta",
+        "biografia": "Gestiono el rebost dels campaments i encara busco la tapa de l’olla gran.",
+        "seguidors": 4200,
+        "popularitat": 43,
+        "polemica": 7
+      },
+      "guioIntern": {
+        "credibilitat": 88,
+        "personalitat": "Pragmàtic i bromista. Detesta llençar menjar per aconseguir una bona foto.",
+        "objectiu": "Vol descobrir qui ha fet servir el cullerot per remenar pintura blava.",
+        "veu": "Mesures de cuina i exclamacions de cuiner.",
+        "empresaId": "AR03",
+        "cartaPrototipId": 10,
+        "condicio": "Si una marca demana una ressenya d’una sopa estranya, ofereix una prova a cegues.",
+        "publicacio": "Si la sopa és blava, de quin color haurà de ser el pa?",
+        "missatge": "Fem un tast fictici sense ensenyar la marca fins al final?",
+        "respostes": [
+          "Fem la prova a cegues",
+          "Declinem el tast"
+        ],
+        "respostaLliure": false,
+        "afinitatPuja": "Expliquen un tast amb honestedat",
+        "afinitatBaixa": "Recomanen un producte sense haver-lo provat",
+        "evolucio": "Si el tast sorprèn el públic, obre una secció de receptes impossibles."
+      }
+    },
+    {
+      "id": "PS20",
+      "perfil": {
+        "nom": "Joana Tres Nusos",
+        "usuari": "tresnusos",
+        "tipus": "Cau",
+        "xarxaPreferent": "ArrelsTok",
+        "avatarDescripcio": "Tres nusos de colors i una brúixola de llautó",
+        "biografia": "Cada dissabte organitzo una gimcana i perdo alguna cosa imprescindible.",
+        "seguidors": 8700,
+        "popularitat": 48,
+        "polemica": 15
+      },
+      "guioIntern": {
+        "credibilitat": 81,
+        "personalitat": "Observadora i juganera. Creu que la millor pista és la que cal compartir.",
+        "objectiu": "Vol que dos equips rivals s’ajudin per recuperar la mascota del cau.",
+        "veu": "Endevinalles curtes i pistes que es complementen.",
+        "empresaId": null,
+        "cartaPrototipId": 14,
+        "condicio": "Si hi ha dos testimonis contradictoris, envia mitja pista a cada canal implicat.",
+        "publicacio": "La mascota no sap caminar. Algú ha vist passar una motxilla amb orelles?",
+        "missatge": "Teniu mitja pista. Voleu intercanviar-la amb l’altre canal o investigar pel vostre compte?",
+        "respostes": [
+          "Intercanviem les pistes",
+          "Investiguem pel nostre compte"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Comparteixen les pistes promeses",
+        "afinitatBaixa": "Donen una pista falsa després d’acceptar ajudar",
+        "evolucio": "Si cooperen, troben la mascota. Si no, la Cabra del Wifi pot convertir la recerca en una tendència."
+      }
+    },
+    {
+      "id": "PS21",
+      "perfil": {
+        "nom": "Baden-Powell",
+        "usuari": "badenpowell",
+        "tipus": "Referent escolta · ficció",
+        "xarxaPreferent": "ArrelsGram",
+        "avatarDescripcio": "Il·lustració amb barret de campanya i mapa de corbes de nivell",
+        "biografia": "Em doneu una brúixola i us preparo una ruta. Em doneu un mòbil i potser us envio el mapa del revés.",
+        "seguidors": 485000,
+        "popularitat": 82,
+        "polemica": 18
+      },
+      "guioIntern": {
+        "credibilitat": 88,
+        "personalitat": "Observador, competitiu i amb humor sec. Li agraden els reptes que es poden resoldre en equip.",
+        "objectiu": "Vol comprovar si els canals poden fer viral una ruta sense desvelar l’indret fràgil del joc.",
+        "veu": "Planteja petits enigmes i s’expressa amb exemples de campaments.",
+        "empresaId": null,
+        "cartaPrototipId": 6,
+        "condicio": "Si un canal vol publicar el mapa secret, li proposa explicar la ruta utilitzant només pistes inventades.",
+        "publicacio": "He perdut la brúixola. Per sort, m’he trobat sis equips que saben orientar-se. O això diuen.",
+        "missatge": "Podeu donar tres pistes sense revelar el punt exacte? Puc compartir el vostre repte amb la Joana.",
+        "respostes": [
+          "Preparem les tres pistes",
+          "Proposem una ruta alternativa"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Comparteixen coneixements i ajuden un altre canal a orientar-se",
+        "afinitatBaixa": "Incompleixen una promesa de protegir l’indret",
+        "evolucio": "Si el repte té èxit, proposa a la Joana una gimcana entre caus. Si fracassa, convida en Pol a redissenyar la ruta."
+      }
+    },
+    {
+      "id": "PS22",
+      "perfil": {
+        "nom": "Marcel·lí Champagnat",
+        "usuari": "marcellichampagnat",
+        "tipus": "Referent educatiu · ficció",
+        "xarxaPreferent": "ArrelsX",
+        "avatarDescripcio": "Il·lustració amb llibreta oberta, llapis groc i fons granat",
+        "biografia": "Quan tothom mira el marcador, jo miro qui s’ha quedat fora de la foto.",
+        "seguidors": 326000,
+        "popularitat": 76,
+        "polemica": 12
+      },
+      "guioIntern": {
+        "credibilitat": 92,
+        "personalitat": "Proper, pacient i amb sentit de l’humor. Valora que cadascú trobi una manera de participar.",
+        "objectiu": "Vol que l’última peça de la jornada també arribi a qui no la pot escoltar.",
+        "veu": "Formula preguntes senzilles que fan repensar una decisió sense donar-ne la resposta.",
+        "empresaId": null,
+        "cartaPrototipId": 20,
+        "condicio": "Si s’anuncia un vídeo sense subtítols, ofereix l’ajuda de Ràdio Mosquetó per preparar una versió accessible.",
+        "publicacio": "He vist el vídeo al bus amb el so apagat. La cabra m’ha fet riure, però què deia el cartell del final?",
+        "missatge": "Si només teniu un minut, què preferiu preparar per a qui no pot escoltar el vídeo?",
+        "respostes": [
+          "Afegim subtítols",
+          "Escrivim un resum de la peça"
+        ],
+        "respostaLliure": true,
+        "afinitatPuja": "Adapten una publicació perquè tothom hi pugui participar",
+        "afinitatBaixa": "Prometen una adaptació i després l’abandonen sense explicar-ho",
+        "evolucio": "Si l’equip compleix la promesa, difon l’adaptació. Si no arriba a temps, li ofereix una segona oportunitat sense donar-li el mèrit abans d’hora."
+      }
+    }
+  ],
+  "relacions": [
+    {
+      "a": "PS01",
+      "b": "PS02",
+      "tipus": "Rivalitat",
+      "motiu": "L’Àlex vol ser el primer. La Laia vol veure la gravació sencera abans de publicar."
+    },
+    {
+      "a": "PS01",
+      "b": "PS03",
+      "tipus": "Tensió",
+      "motiu": "La Bruna li ofereix una rèplica si manté la pregunta original."
+    },
+    {
+      "a": "PS02",
+      "b": "PS03",
+      "tipus": "Cooperació",
+      "motiu": "La Laia protegeix l’altre grup mentre contrasta la versió de la Bruna."
+    },
+    {
+      "a": "PS02",
+      "b": "PS06",
+      "tipus": "Col·laboració",
+      "motiu": "La redacció li encarrega contrastar els titulars disputats."
+    },
+    {
+      "a": "PS02",
+      "b": "PS17",
+      "tipus": "Font conflictiva",
+      "motiu": "La Bústia vol publicar de seguida. La Laia exigeix dues fonts."
+    },
+    {
+      "a": "PS04",
+      "b": "PS05",
+      "tipus": "Autoria disputada",
+      "motiu": "El Nil pot convertir l’Aina en coautora o deixar-la fora dels crèdits."
+    },
+    {
+      "a": "PS04",
+      "b": "PS12",
+      "tipus": "Verificació",
+      "motiu": "El Nil pot demanar a l’Ona que revisi una imitació de la seva veu."
+    },
+    {
+      "a": "PS05",
+      "b": "PS14",
+      "tipus": "Suport",
+      "motiu": "La Júlia conserva l’enllaç al primer assaig públic de l’Aina."
+    },
+    {
+      "a": "PS06",
+      "b": "PS13",
+      "tipus": "Verificació",
+      "motiu": "El diari demana al Pau revisar les xifres abans de corregir la portada."
+    },
+    {
+      "a": "PS07",
+      "b": "PS10",
+      "tipus": "Cooperació",
+      "motiu": "La ràdio difon la llista de necessitats que prepara la Mar."
+    },
+    {
+      "a": "PS07",
+      "b": "PS20",
+      "tipus": "Amistat",
+      "motiu": "La ràdio ofereix una crònica de la gimcana si es resol el misteri."
+    },
+    {
+      "a": "PS08",
+      "b": "PS11",
+      "tipus": "Debat",
+      "motiu": "La Berta vol ensenyar una ruta espectacular. En Pol vol protegir l’indret."
+    },
+    {
+      "a": "PS08",
+      "b": "PS19",
+      "tipus": "Col·laboració",
+      "motiu": "En Roc prova el material de cuina que arriba als campaments."
+    },
+    {
+      "a": "PS09",
+      "b": "PS11",
+      "tipus": "Rivalitat",
+      "motiu": "En Pol demana la procedència de les samarretes que anuncia en Jan."
+    },
+    {
+      "a": "PS09",
+      "b": "PS15",
+      "tipus": "Escrutini",
+      "motiu": "El Fiscal compara les promeses públiques de la marca amb els terminis reals."
+    },
+    {
+      "a": "PS10",
+      "b": "PS13",
+      "tipus": "Cooperació",
+      "motiu": "En Pau verifica els totals agregats de les campanyes de la Mar."
+    },
+    {
+      "a": "PS12",
+      "b": "PS18",
+      "tipus": "Assessorament",
+      "motiu": "L’Ona proposa etiquetes de verificació. El compte oficial comunica les aprovades."
+    },
+    {
+      "a": "PS14",
+      "b": "PS15",
+      "tipus": "Desacord",
+      "motiu": "La Júlia accepta donar temps per rectificar. El Fiscal reclama explicacions immediates."
+    },
+    {
+      "a": "PS15",
+      "b": "PS17",
+      "tipus": "Interès compartit",
+      "motiu": "El Fiscal exigeix enllaços públics abans de citar una filtració."
+    },
+    {
+      "a": "PS16",
+      "b": "PS19",
+      "tipus": "Humor",
+      "motiu": "La Cabra converteix les receptes impossibles d’en Roc en mems autoritzats."
+    },
+    {
+      "a": "PS16",
+      "b": "PS20",
+      "tipus": "Complicitat",
+      "motiu": "La Joana ofereix una pista perquè la Cabra ajudi a trobar la mascota."
+    },
+    {
+      "a": "PS17",
+      "b": "PS18",
+      "tipus": "Tensió",
+      "motiu": "La Bústia anticipa novetats i el compte oficial corregeix rumors sobre les regles."
+    },
+    {
+      "a": "PS07",
+      "b": "PS12",
+      "tipus": "Divulgació",
+      "motiu": "La ràdio ofereix a l’Ona un espai per explicar com es comprova un àudio."
+    },
+    {
+      "a": "PS03",
+      "b": "PS16",
+      "tipus": "Permís creatiu",
+      "motiu": "La Bruna autoritza una paròdia només si s’entén el context de la seva frase."
+    },
+    {
+      "a": "PS21",
+      "b": "PS20",
+      "tipus": "Complicitat",
+      "motiu": "La Joana transforma els enigmes de Baden-Powell en proves de gimcana."
+    },
+    {
+      "a": "PS21",
+      "b": "PS11",
+      "tipus": "Debat",
+      "motiu": "En Pol vol protegir l’indret i Baden-Powell proposa pistes que no en revelin la ubicació."
+    },
+    {
+      "a": "PS22",
+      "b": "PS07",
+      "tipus": "Col·laboració",
+      "motiu": "Marcel·lí i la ràdio preparen una versió accessible de les cròniques."
+    },
+    {
+      "a": "PS22",
+      "b": "PS10",
+      "tipus": "Cooperació",
+      "motiu": "La Mar convida Marcel·lí a reconèixer les aportacions que no apareixen al marcador."
+    },
+    {
+      "a": "PS21",
+      "b": "PS22",
+      "tipus": "Repte compartit",
+      "motiu": "Baden-Powell vol que la prova sigui enginyosa i Marcel·lí vol que tothom hi pugui participar."
+    }
+  ],
+  "regles": {
+    "actiusPerPartida": {
+      "min": 8,
+      "max": 12
+    },
+    "afinitat": {
+      "min": -100,
+      "max": 100,
+      "canvis": {
+        "like": 1,
+        "compartir": 3,
+        "respostaPositiva": 5,
+        "defensaPublica": 10,
+        "collaboracioCompletada": 15,
+        "ajudaCrisi": 25,
+        "dislike": -2,
+        "criticaPublica": -10,
+        "promesaIncomplerta": -15,
+        "contradiccioRevelada": -20,
+        "traicio": -30
+      }
+    }
+  }
+}

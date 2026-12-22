@@ -1,0 +1,235 @@
+{
+  "nom": "Cau Arrels",
+  "causAssociatsORivals": [
+    "Soca",
+    "Garbí",
+    "Montserrat",
+    "AECH",
+    "GECH",
+    "Torxa"
+  ],
+  "caps": null,
+  "mascotaOSimbol": null,
+  "bromesIAnecdotes": null,
+  "espaisIActivitats": null,
+  "comptes": [
+    {
+      "nom": "Soca",
+      "usuari": "causoca",
+      "xarxa": "ArrelsGram",
+      "bio": "Fem cròniques de sortides i cuidem els crèdits de cada imatge.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G17",
+          "accio": "comentari",
+          "text": "El nostre permís cobria el resum de la sortida. Qui ha autoritzat aquesta segona versió?"
+        },
+        {
+          "carta": "G18",
+          "accio": "replica",
+          "text": "Ens afegim a la rectificació si no torneu a publicar les imatges."
+        },
+        {
+          "carta": "G28",
+          "accio": "comentari",
+          "text": "Nosaltres deixaríem l’arxiu amb els dos noms. Què passa amb els crèdits antics?"
+        },
+        {
+          "carta": "G43",
+          "accio": "comentari",
+          "text": "Un record compartit pot deixar de ser públic encara que el vulguem conservar."
+        }
+      ]
+    },
+    {
+      "nom": "Garbí",
+      "usuari": "caugarbi",
+      "xarxa": "ArrelsTok",
+      "bio": "Rutes curtes, transport públic i reptes a l’aire lliure.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G11",
+          "accio": "collaboracio",
+          "text": "Podem fer una ruta de transport compartit si es retira el patrocini?"
+        },
+        {
+          "carta": "G19",
+          "accio": "collaboracio",
+          "text": "Fem una guia conjunta de rutes que admetin grups grans?"
+        },
+        {
+          "carta": "G40",
+          "accio": "replica",
+          "text": "A l’agost el camí no admet més grups. Quines alternatives oferiu?"
+        }
+      ]
+    },
+    {
+      "nom": "Montserrat",
+      "usuari": "caumontserrat",
+      "xarxa": "ArrelsGram",
+      "bio": "Compartim cartells, il·lustracions i el procés que hi ha al darrere.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G01",
+          "accio": "comentari",
+          "text": "Podem preparar els subtítols amb vosaltres. En quina llengua voleu obrir l’acte?"
+        },
+        {
+          "carta": "G13",
+          "accio": "replica",
+          "text": "La il·lustradora accepta mems gratuïts. Vendre dessuadores és un ús diferent."
+        },
+        {
+          "carta": "G20",
+          "accio": "comentari",
+          "text": "Podem ensenyar també qui ha fet el disseny i les inscripcions?"
+        },
+        {
+          "carta": "G49",
+          "accio": "compartir",
+          "text": "Ens agrada separar el premi del públic del premi del jurat."
+        }
+      ]
+    },
+    {
+      "nom": "AECH",
+      "usuari": "aech",
+      "xarxa": "ArrelsX",
+      "bio": "Organitzem desplaçaments i fem preguntes sobre les normes.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G03",
+          "accio": "replica",
+          "text": "Si es manté l’estudi, també es mantenen els llocs de treball? Ho afegiríem a l’entrevista."
+        },
+        {
+          "carta": "G21",
+          "accio": "comentari",
+          "text": "Abans de tancar la llista, podem reservar seients per a qui espera una beca?"
+        },
+        {
+          "carta": "G31",
+          "accio": "compartir",
+          "text": "Compartim la graella d’estrenes. Qui pot avançar la seva mitja hora?"
+        },
+        {
+          "carta": "G50",
+          "accio": "replica",
+          "text": "Podem veure el criteri d’abstenció sense publicar el vot individual?"
+        }
+      ]
+    },
+    {
+      "nom": "GECH",
+      "usuari": "gech",
+      "xarxa": "ArrelsTok",
+      "bio": "Posem a prova reptes virals i expliquem com els hem gravat.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G05",
+          "accio": "comentari",
+          "text": "Quina base canviaríeu abans del proper sorteig?"
+        },
+        {
+          "carta": "G22",
+          "accio": "replica",
+          "text": "Acceptem la revenja. Un sol pla i un rellotge dins del quadre?"
+        },
+        {
+          "carta": "G30",
+          "accio": "collaboracio",
+          "text": "Us oferim l’estrena al nostre perfil si hi apareixen les dues autories."
+        }
+      ]
+    },
+    {
+      "nom": "Torxa",
+      "usuari": "cautorxa",
+      "xarxa": "ArrelsX",
+      "bio": "Connectem les campanyes del barri amb els canals que hi poden donar un cop de mà.",
+      "tipus": "cau_fictici",
+      "jugable": false,
+      "accions": [
+        "like",
+        "dislike",
+        "comentari",
+        "replica",
+        "compartir",
+        "collaboracio"
+      ],
+      "intervencions": [
+        {
+          "carta": "G09",
+          "accio": "compartir",
+          "text": "Compartim també la versió de qui cus les samarretes."
+        },
+        {
+          "carta": "G23",
+          "accio": "compartir",
+          "text": "Difonem l’inventari verificat. On podem consultar els lliuraments pendents?"
+        },
+        {
+          "carta": "G25",
+          "accio": "collaboracio",
+          "text": "Gravem només les mans preparant els lots i publiquem el recompte?"
+        },
+        {
+          "carta": "G42",
+          "accio": "comentari",
+          "text": "Cada bossa duia una etiqueta. Podem refer el recompte sense repetir-les."
+        }
+      ]
+    }
+  ]
+}
